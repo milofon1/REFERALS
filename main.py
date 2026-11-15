@@ -250,9 +250,9 @@ T = {
     "no_coins_new": ("🔒 <b>Нужна свободная монета</b>\n\nЧтобы создать анкету, нужно хотя бы 1 🪙 свободных. Сейчас у вас: {f}.\n\nМонеты дают за чужие задания: откройте каталог, выполните задание, и после подтверждения автора монета ваша.",
                      "🔒 <b>Потрібна вільна монета</b>\n\nЩоб створити анкету, потрібно хоча б 1 🪙 вільних. Зараз у вас: {f}.\n\nМонети дають за чужі завдання: відкрийте каталог, виконайте завдання, і після підтвердження автора монета ваша.",
                      "🔒 <b>You need an available coin</b>\n\nTo create a listing you need at least 1 🪙 available. You have: {f}.\n\nYou earn coins by doing other people's tasks: open the catalog, complete a task, and the coin is yours once the author confirms."),
-    "rules_text": ("⚖️ <b>Правила взаимных рефералов</b>\n\n1. Задание — реальная регистрация по ссылке автора. Фейки запрещены.\n2. За выполненное задание вы получаете монеты 🪙, за задания по вашим анкетам — платите. Без свободных монет анкета на паузе, а новую не создать.\n3. У автора {hours} ч. на ответ. Без ответа заявка засчитывается сама.\n4. Фейк, подтверждённый администратором: штраф −{pen} 🪙.\n5. Выполнять задания самому себе со второго аккаунта нельзя: за это бан.\n\nНажимая «Согласен», вы принимаете эти правила.",
-                   "⚖️ <b>Правила взаємних рефералів</b>\n\n1. Завдання — реальна реєстрація за посиланням автора. Фейки заборонені.\n2. За виконане завдання ви отримуєте монети 🪙, за завдання за вашими анкетами — платите. Без вільних монет анкета на паузі, а нову не створити.\n3. Автор має {hours} год. на відповідь. Без відповіді заявка зараховується сама.\n4. Фейк, підтверджений адміністратором: штраф −{pen} 🪙.\n5. Виконувати завдання самому собі з другого акаунта не можна: за це бан.\n\nНатискаючи «Погоджуюсь», ви приймаєте ці правила.",
-                   "⚖️ <b>Mutual referral rules</b>\n\n1. A task is a real sign-up through the author's link. Fakes are not allowed.\n2. You earn coins 🪙 for completed tasks and pay coins for tasks done on your listings. With no available coins your listing pauses and you can't create a new one.\n3. The author has {hours} hours to answer. No answer and the claim counts automatically.\n4. A fake confirmed by an admin: penalty −{pen} 🪙.\n5. Doing tasks for yourself from a second account is not allowed and leads to a ban.\n\nBy tapping “I agree” you accept these rules."),
+    "rules_text": ("⚖️ <b>Правила взаимных рефералов</b>\n\n1. Задание — реальная регистрация по ссылке автора. Фейки запрещены.\n2. За выполненное задание вы получаете монеты 🪙, за задания по вашим анкетам — платите. Без свободных монет анкета на паузе, а новую не создать.\n3. У автора {hours} ч. на ответ. Без ответа заявка засчитывается сама.\n4. Фейк, подтверждённый администратором: штраф −{pen} 🪙.\n5. Выполнять задания самому себе со второго аккаунта нельзя: за это бан.{sub}\n\nНажимая «Согласен», вы принимаете эти правила.",
+                   "⚖️ <b>Правила взаємних рефералів</b>\n\n1. Завдання — реальна реєстрація за посиланням автора. Фейки заборонені.\n2. За виконане завдання ви отримуєте монети 🪙, за завдання за вашими анкетами — платите. Без вільних монет анкета на паузі, а нову не створити.\n3. Автор має {hours} год. на відповідь. Без відповіді заявка зараховується сама.\n4. Фейк, підтверджений адміністратором: штраф −{pen} 🪙.\n5. Виконувати завдання самому собі з другого акаунта не можна: за це бан.{sub}\n\nНатискаючи «Погоджуюсь», ви приймаєте ці правила.",
+                   "⚖️ <b>Mutual referral rules</b>\n\n1. A task is a real sign-up through the author's link. Fakes are not allowed.\n2. You earn coins 🪙 for completed tasks and pay coins for tasks done on your listings. With no available coins your listing pauses and you can't create a new one.\n3. The author has {hours} hours to answer. No answer and the claim counts automatically.\n4. A fake confirmed by an admin: penalty −{pen} 🪙.\n5. Doing tasks for yourself from a second account is not allowed and leads to a ban.{sub}\n\nBy tapping “I agree” you accept these rules."),
     "rt_main": ("👤 <b>Ваш профиль</b>\n\n🪙 Монеты: <b>{c}</b> · свободно {f}\n🏆 Рейтинг (выполнено заданий): {r}\n👍 Подтверждаете работы: {p}\n⚠️ Фейков: {fk}",
                 "👤 <b>Ваш профіль</b>\n\n🪙 Монети: <b>{c}</b> · вільно {f}\n🏆 Рейтинг (виконано завдань): {r}\n👍 Погоджуєте роботи: {p}\n⚠️ Фейків: {fk}",
                 "👤 <b>Your profile</b>\n\n🪙 Coins: <b>{c}</b> · available {f}\n🏆 Rating (tasks completed): {r}\n👍 You approve: {p}\n⚠️ Fakes: {fk}"),
@@ -265,9 +265,9 @@ T = {
     "coins_warn": ("\n\n⏸ Свободных монет нет: анкеты на паузе. Выполните задание из каталога.",
                    "\n\n⏸ Вільних монет немає: анкети на паузі. Виконайте завдання з каталогу.",
                    "\n\n⏸ No available coins: your listings are paused. Complete a task from the catalog."),
-    "coins_how": ("❓ <b>Как работают монеты</b>\n\n🪙 Вы получаете монеты, когда выполняете чужие задания и автор их подтверждает (или заявка засчитывается автоматически).\n💸 Вы платите тем, кто выполнил ваше задание. Цену 1–{mx} 🪙 вы выбираете в «Мои анкеты».\n🔒 Когда на вашу анкету подают заявку, оплата резервируется. Если заявку признают фейком, монеты вернутся.\n⏸ Если свободных монет меньше цены, анкета на паузе и вернётся в каталог сама после пополнения.\n➕ Новую анкету можно создать, только если есть свободная монета.\n⚠️ За фейк — штраф −{pen} 🪙.{boost}{invite}{fee}",
-                  "❓ <b>Як працюють монети</b>\n\n🪙 Ви отримуєте монети, коли виконуєте чужі завдання і автор їх підтверджує (або заявка зараховується автоматично).\n💸 Ви платите тим, хто виконав ваше завдання. Ціну 1–{mx} 🪙 ви обираєте в «Мої анкети».\n🔒 Коли на вашу анкету подають заявку, оплата резервується. Якщо заявку визнають фейком, монети повернуться.\n⏸ Якщо вільних монет менше за ціну, анкета на паузі й повернеться в каталог сама після поповнення.\n➕ Нову анкету можна створити, лише якщо є вільна монета.\n⚠️ За фейк — штраф −{pen} 🪙.{boost}{invite}{fee}",
-                  "❓ <b>How coins work</b>\n\n🪙 You earn coins when you complete other people's tasks and the author confirms (or the claim counts automatically).\n💸 You pay those who complete your task. Set the price, 1–{mx} 🪙, in “My listings”.\n🔒 When someone claims your listing, the payment is reserved. If the claim is ruled fake, the coins come back.\n⏸ If your available coins are below the price, the listing pauses and returns to the catalog on its own after a top-up.\n➕ You can create a new listing only with an available coin.\n⚠️ A fake costs −{pen} 🪙.{boost}{invite}{fee}"),
+    "coins_how": ("❓ <b>Как работают монеты</b>\n\n🪙 Вы получаете монеты, когда выполняете чужие задания и автор их подтверждает (или заявка засчитывается автоматически).\n💸 Вы платите тем, кто выполнил ваше задание. Цену 1–{mx} 🪙 вы выбираете в «Мои анкеты».\n🔒 Когда на вашу анкету подают заявку, оплата резервируется. Если заявку признают фейком, монеты вернутся.\n⏸ Если свободных монет меньше цены, анкета на паузе и вернётся в каталог сама после пополнения.\n➕ Новую анкету можно создать, только если есть свободная монета.\n⚠️ За фейк — штраф −{pen} 🪙.{boost}{invite}{fee}{sub}",
+                  "❓ <b>Як працюють монети</b>\n\n🪙 Ви отримуєте монети, коли виконуєте чужі завдання і автор їх підтверджує (або заявка зараховується автоматично).\n💸 Ви платите тим, хто виконав ваше завдання. Ціну 1–{mx} 🪙 ви обираєте в «Мої анкети».\n🔒 Коли на вашу анкету подають заявку, оплата резервується. Якщо заявку визнають фейком, монети повернуться.\n⏸ Якщо вільних монет менше за ціну, анкета на паузі й повернеться в каталог сама після поповнення.\n➕ Нову анкету можна створити, лише якщо є вільна монета.\n⚠️ За фейк — штраф −{pen} 🪙.{boost}{invite}{fee}{sub}",
+                  "❓ <b>How coins work</b>\n\n🪙 You earn coins when you complete other people's tasks and the author confirms (or the claim counts automatically).\n💸 You pay those who complete your task. Set the price, 1–{mx} 🪙, in “My listings”.\n🔒 When someone claims your listing, the payment is reserved. If the claim is ruled fake, the coins come back.\n⏸ If your available coins are below the price, the listing pauses and returns to the catalog on its own after a top-up.\n➕ You can create a new listing only with an available coin.\n⚠️ A fake costs −{pen} 🪙.{boost}{invite}{fee}{sub}"),
     "how_boost": ("\n🚀 Монеты можно потратить на подъём анкеты в топ: {n} 🪙 за {h} ч.", "\n🚀 Монети можна витратити на підняття анкети в топ: {n} 🪙 за {h} год.",
                   "\n🚀 Spend coins to boost a listing to the top: {n} 🪙 for {h} h."),
     "how_invite": ("\n🤝 Пригласите друга: +{n} 🪙, когда его задания подтвердят другие авторы, кроме вас (нужно авторов: {k}).",
@@ -309,6 +309,67 @@ T = {
                   "💰 Pay: <b>{n} 🪙</b>\n🏆 Author rating: {r} · 👍 Approves: {p}\n📸 Screenshots: {s}"),
     "shots_1": ("1 (после выполнения)", "1 (після виконання)", "1 (after completing)"),
     "shots_2": ("2 (до запуска и после)", "2 (до запуску і після)", "2 (before and after)"),
+    "saved_ver": ("✅ Анкета опубликована!\n\n🤖 Бот — администратор канала, поэтому подписку проверяет он сам: исполнитель получает оплату сразу, без скриншотов и вашего подтверждения.{w}\n\nЗа каждое выполненное задание вы платите {p} 🪙. Цену можно изменить в «Мои анкеты».",
+                  "✅ Анкету опубліковано!\n\n🤖 Бот — адміністратор каналу, тож підписку перевіряє він сам: виконавець отримує оплату одразу, без скриншотів і вашого підтвердження.{w}\n\nЗа кожне виконане завдання ви платите {p} 🪙. Ціну можна змінити в «Мої анкети».",
+                  "✅ Listing published!\n\n🤖 The bot is an admin of the channel, so it checks the subscription itself: the executor is paid right away, with no screenshots and no confirmation from you.{w}\n\nYou pay {p} 🪙 for each completed task. Change the price in “My listings”."),
+    "ver_watch": (" Если исполнитель отпишется в течение {d} дн., оплата вернётся вам.",
+                  " Якщо виконавець відпишеться протягом {d} дн., оплата повернеться вам.",
+                  " If the executor unsubscribes within {d} days, the payment comes back to you."),
+    "chan_hint": ("📢 Чтобы подписки проверял бот, сделайте его администратором канала и нажмите «Проверить бота» в «Мои анкеты». Пока исполнители присылают скриншоты.",
+                  "📢 Щоб підписки перевіряв бот, зробіть його адміністратором каналу й натисніть «Перевірити бота» в «Мої анкети». Поки виконавці надсилають скриншоти.",
+                  "📢 To have the bot check subscriptions, make it an admin of the channel and tap “Check the bot” in “My listings”. Until then executors send screenshots."),
+    "b_recheck": ("🔄 Проверить бота в канале", "🔄 Перевірити бота в каналі", "🔄 Check the bot in the channel"),
+    "recheck_ok": ("✅ Бот — админ канала. Теперь подписки проверяются автоматически.",
+                   "✅ Бот — адмін каналу. Тепер підписки перевіряються автоматично.",
+                   "✅ The bot is an admin of the channel. Subscriptions are now checked automatically."),
+    "recheck_no": ("Бот не нашёл себя среди админов. Канал должен быть публичным, а бот — администратором. Проверьте и повторите.",
+                   "Бот не знайшов себе серед адмінів. Канал має бути публічним, а бот — адміністратором. Перевірте й повторіть.",
+                   "The bot could not find itself among the admins. The channel must be public and the bot an administrator. Check and try again."),
+    "tag_bot": ("🤖 подписку проверяет бот", "🤖 підписку перевіряє бот", "🤖 bot checks the subscription"),
+    "shots_bot": ("0 (подписку проверяет бот)", "0 (підписку перевіряє бот)", "0 (the bot checks the subscription)"),
+    "dup_link": ("Анкета с этой ссылкой уже есть. Дубликаты не допускаются.",
+                 "Анкета з цим посиланням уже є. Дублікати не допускаються.",
+                 "A listing with this link already exists. Duplicates are not allowed."),
+    "listings_max": ("Лимит анкет: {n}. Удалите одну из существующих, чтобы создать новую.",
+                     "Ліміт анкет: {n}. Видаліть одну з наявних, щоб створити нову.",
+                     "Listing limit: {n}. Delete an existing one to create a new one."),
+    "claim_unsub_block": ("Вы слишком часто отписывались от каналов ({n}). Задания на подписку для вас закрыты.",
+                          "Ви надто часто відписувалися від каналів ({n}). Завдання на підписку для вас закриті.",
+                          "You unsubscribed from channels too often ({n}). Subscription tasks are closed for you."),
+    "chan_not_sub": ("Подписка не найдена. Откройте ссылку, подпишитесь и нажмите «Выполнить» ещё раз.",
+                     "Підписку не знайдено. Відкрийте посилання, підпишіться й натисніть «Виконати» ще раз.",
+                     "Subscription not found. Open the link, subscribe and tap “Complete” again."),
+    "chan_err": ("Не удалось проверить подписку. Попробуйте через минуту.",
+                 "Не вдалося перевірити підписку. Спробуйте через хвилину.",
+                 "Could not check the subscription. Try again in a minute."),
+    "chan_off_now": ("Автопроверка этого канала только что отключилась. Нажмите «Выполнить» ещё раз: понадобится скриншот.",
+                     "Автоперевірка цього каналу щойно вимкнулась. Натисніть «Виконати» ще раз: знадобиться скриншот.",
+                     "Automatic checking for this channel just switched off. Tap “Complete” again: a screenshot is needed."),
+    "sub_paid": ("✅ Подписка подтверждена: +{n} 🪙.{w}", "✅ Підписку підтверджено: +{n} 🪙.{w}",
+                 "✅ Subscription confirmed: +{n} 🪙.{w}"),
+    "sub_watch": ("\n\n⚠️ Не отписывайтесь {d} дн.: иначе монеты спишут и добавят штраф {p} 🪙.",
+                  "\n\n⚠️ Не відписуйтесь {d} дн.: інакше монети знімуть і додадуть штраф {p} 🪙.",
+                  "\n\n⚠️ Don't unsubscribe for {d} days: otherwise the coins are taken back plus a {p} 🪙 penalty."),
+    "ver_note": (" (подписку проверил бот)", " (підписку перевірив бот)", " (subscription verified by the bot)"),
+    "n_unsub": ("↩️ Вы отписались от канала по заданию «{t}». Снято {r} 🪙, штраф {p} 🪙. Свободно: {f} 🪙.{x}",
+                "↩️ Ви відписалися від каналу за завданням «{t}». Знято {r} 🪙, штраф {p} 🪙. Вільно: {f} 🪙.{x}",
+                "↩️ You unsubscribed from the channel for the task “{t}”. {r} 🪙 taken back, penalty {p} 🪙. Available: {f} 🪙.{x}"),
+    "n_unsub_refund": ("↩️ Исполнитель отписался от канала по анкете «{t}». Оплата {n} 🪙 вернулась вам. Свободно: {f} 🪙.",
+                       "↩️ Виконавець відписався від каналу за анкетою «{t}». Оплата {n} 🪙 повернулась вам. Вільно: {f} 🪙.",
+                       "↩️ The executor unsubscribed from the channel on your listing “{t}”. The payment of {n} 🪙 is back to you. Available: {f} 🪙."),
+    "n_unsub_block": ("\n\n🚫 Слишком много отписок ({n}): задания на подписку для вас закрыты.",
+                      "\n\n🚫 Забагато відписок ({n}): завдання на підписку для вас закриті.",
+                      "\n\n🚫 Too many unsubscribes ({n}): subscription tasks are closed for you."),
+    "n_chan_lost": ("⚠️ Бот потерял права администратора в канале анкеты «{t}». Автопроверка подписок выключена, заявки идут по скриншотам. Верните боту права и нажмите «Проверить бота» в «Мои анкеты».",
+                    "⚠️ Бот втратив права адміністратора в каналі анкети «{t}». Автоперевірку підписок вимкнено, заявки йдуть зі скриншотами. Поверніть боту права й натисніть «Перевірити бота» в «Мої анкети».",
+                    "⚠️ The bot lost its admin rights in the channel of the listing “{t}”. Automatic checking is off and claims go through screenshots. Give the bot its rights back and tap “Check the bot” in “My listings”."),
+    "tk_unsub": ("↩️ Отписка (монеты сняты)", "↩️ Відписка (монети знято)", "↩️ Unsubscribed (coins taken back)"),
+    "rules_sub": ("\n6. Подписка на канал: если бот — админ канала, он проверяет её сам и платит сразу. Отписались в течение {d} дн. — монеты снимаются и добавляется штраф −{p} 🪙. После {l} отписок задания на подписку закрываются.",
+                  "\n6. Підписка на канал: якщо бот — адмін каналу, він перевіряє її сам і платить одразу. Відписалися протягом {d} дн. — монети знімаються і додається штраф −{p} 🪙. Після {l} відписок завдання на підписку закриваються.",
+                  "\n6. Channel subscription: if the bot is an admin of the channel, it checks the subscription itself and pays at once. Unsubscribe within {d} days and the coins are taken back plus a −{p} 🪙 penalty. After {l} unsubscribes subscription tasks are closed."),
+    "how_sub": ("\n📢 Подписки на каналы проверяет бот (если он админ канала): оплата сразу. Отписка в течение {d} дн.: монеты снимаются, штраф −{p} 🪙, автору возвращается оплата.",
+                "\n📢 Підписки на канали перевіряє бот (якщо він адмін каналу): оплата одразу. Відписка протягом {d} дн.: монети знімаються, штраф −{p} 🪙, автору повертається оплата.",
+                "\n📢 The bot checks channel subscriptions (if it is an admin of the channel): paid at once. Unsubscribing within {d} days: coins are taken back, penalty −{p} 🪙, the payment returns to the author."),
 }
 
 # Coin transaction labels for the history screens
@@ -321,6 +382,9 @@ TX = {
     "invite": ("бонус за друга", "бонус за друга", "friend bonus"),
     "start": ("стартовый бонус", "стартовий бонус", "welcome bonus"),
     "migrate": ("перенос баланса", "перенесення балансу", "balance transfer"),
+    "unsub": ("отписка: монеты сняты", "відписка: монети знято", "unsubscribed: coins taken back"),
+    "unsub_fine": ("штраф за отписку", "штраф за відписку", "unsubscribe penalty"),
+    "unsub_refund": ("возврат за отписку", "повернення за відписку", "unsubscribe refund"),
 }
 
 # Notification categories a user can turn off. Everything else is critical and always delivered.
@@ -342,10 +406,12 @@ DEFAULTS = {"ttl_days": "30", "report_threshold": "3", "sub_required": "0", "sub
             "claim_hours": "12", "open_claims_max": "3", "pair_cooldown_days": "7",
             "penalty_per_strike": "3", "disputes_per_10": "5",
             "price_max": "3", "start_coins": "0", "fee_pct": "0", "boost_price": "3", "boost_hours": "24",
-            "invite_bonus": "1", "invite_tasks": "3", "new_days": "3", "new_daily_claims": "5"}
+            "invite_bonus": "1", "invite_tasks": "3", "new_days": "3", "new_daily_claims": "5",
+            "watch_days": "3", "unsub_penalty": "2", "unsub_limit": "3", "listings_max": "5"}
 NUM_KEYS = ("ttl_days", "report_threshold", "claim_hours", "open_claims_max", "pair_cooldown_days",
             "penalty_per_strike", "disputes_per_10", "price_max", "start_coins", "fee_pct", "boost_price",
-            "boost_hours", "invite_bonus", "invite_tasks", "new_days", "new_daily_claims")
+            "boost_hours", "invite_bonus", "invite_tasks", "new_days", "new_daily_claims",
+            "watch_days", "unsub_penalty", "unsub_limit", "listings_max")
 _set_cache, _set_ts = {}, 0.0
 
 
@@ -554,7 +620,24 @@ create table if not exists broadcasts(id bigserial primary key, admin_id bigint 
   created timestamptz not null default now(), finished timestamptz);
 """
 
-MIGRATIONS = [M1_BASE, M2_COINS, M3_SAFETY]
+# Subscription check by the bot (watch after payment), unsubscribe counter, admin journal, duplicate-link index.
+M4_WATCH = r"""
+alter table listings add column if not exists chan_id bigint;
+alter table listings add column if not exists chan_check boolean not null default false;
+alter table claims add column if not exists verified boolean not null default false;
+alter table claims add column if not exists chan_id bigint;
+alter table claims add column if not exists watch_until timestamptz;
+alter table claims add column if not exists watch_checked timestamptz;
+alter table claims add column if not exists watch_done boolean not null default true;
+alter table users add column if not exists unsubs int not null default 0;
+create index if not exists claims_watch on claims(watch_checked) where verified and not watch_done;
+create index if not exists listings_linkkey on listings((regexp_replace(lower(rtrim(link, '/')), '^https?://(www\.)?', '')));
+create table if not exists admin_log(id bigserial primary key, admin_id bigint not null, kind text not null,
+  target text, note text, created timestamptz not null default now());
+create index if not exists admin_log_id on admin_log(id desc);
+"""
+
+MIGRATIONS = [M1_BASE, M2_COINS, M3_SAFETY, M4_WATCH]
 
 
 async def migrate():
@@ -626,7 +709,7 @@ async def invite_due(con, uid, need):
     return await con.fetchval("""select u.invited_by from users u join users i on i.id=u.invited_by and not i.banned
         where u.id=$1 and not u.invite_paid and (
           select count(distinct c.receiver) from claims c join users r on r.id=c.receiver
-          where c.giver=u.id and c.status='confirmed' and c.receiver<>u.invited_by
+          where c.giver=u.id and c.status='confirmed' and c.watch_done and c.receiver<>u.invited_by
             and r.invited_by is distinct from u.invited_by) >= $2""", uid, need)
 
 
@@ -702,8 +785,12 @@ async def claim_block_reason(uid, x, lang):
         (select count(*) from claims where giver=$1 and status in ('pending','disputed')) open_n,
         (select max(decided) from claims where giver=$1 and receiver=$2 and status='confirmed') last_ok,
         (select created from users where id=$1) ucreated,
-        (select count(*) from claims where giver=$1 and created > now() - interval '1 day') day_n""",
+        (select count(*) from claims where giver=$1 and created > now() - interval '1 day') day_n,
+        (select unsubs from users where id=$1) unsubs""",
                           uid, x["owner"], x["id"])
+    ulim = await num("unsub_limit")
+    if ulim and (x["category"] == "channel" or x["chan_id"] is not None) and (r["unsubs"] or 0) >= ulim:
+        return t(lang, "claim_unsub_block", n=ulim)
     if r["pair"]:
         return t(lang, "claim_pair")
     if r["rep"]:
@@ -727,7 +814,7 @@ async def claim_block_reason(uid, x, lang):
 async def owner_stats(uid):
     """How often the owner approves (confirms by hand) versus declines (opens a dispute)."""
     r = await db.fetchrow("""select
-        count(*) filter (where status='confirmed' and disputed_at is null and not auto) ok,
+        count(*) filter (where status='confirmed' and disputed_at is null and not auto and not verified) ok,
         count(*) filter (where disputed_at is not null) nope
         from claims where receiver=$1""", uid)
     total = r["ok"] + r["nope"]
@@ -750,15 +837,20 @@ async def owner_state(uid, bot):
         await notify(bot, uid, "n_low", cat="coins", f=1)
 
 
-async def apply_confirmed(bot, cid, auto=False, forced=False):
+async def apply_confirmed(bot, cid, auto=False, forced=False, verified=False):
     """Pays for a task: the author's reserved coins go to the executor (minus the bot fee).
     Guarded by status, so a double tap or a race cannot pay twice. forced = decided by an admin in a dispute."""
     fee, bonus, need = await num("fee_pct"), await num("invite_bonus"), max(1, await num("invite_tasks"))
     inviter = None
+    wd = await num("watch_days") if verified else 0  # verified = the bot checked the subscription; it keeps watching for wd days
     async with db.acquire() as con:
         async with con.transaction():
-            row = await con.fetchrow("""update claims set status='confirmed', decided=now(), auto=$2
-                where id=$1 and status in ('pending','disputed') returning giver, receiver, price, listing_id""", cid, auto)
+            row = await con.fetchrow("""update claims set status='confirmed', decided=now(), auto=$2, verified=$3,
+                    watch_until = case when $4 > 0 then now() + make_interval(days => $4) end,
+                    watch_checked = case when $4 > 0 then now() end,
+                    watch_done = not ($4 > 0)
+                where id=$1 and status in ('pending','disputed') returning giver, receiver, price, listing_id""",
+                                     cid, auto, verified, wd)
             if not row:
                 return False
             g, rc, price = row["giver"], row["receiver"], row["price"]
@@ -776,10 +868,12 @@ async def apply_confirmed(bot, cid, auto=False, forced=False):
                     await add_coins(con, inviter, bonus, "invite", cid)
                 else:
                     inviter = None
-    await notify(bot, g, "claim_ok", cat=None if forced else "claims", t=esc(title), n=reward, f=await free_coins(g))
+    if not verified:  # a verified executor sees the result on the screen of the claim itself
+        await notify(bot, g, "claim_ok", cat=None if forced else "claims", t=esc(title), n=reward, f=await free_coins(g))
     lang_rc = await user_lang(rc)
+    note = t(lang_rc, "auto_note") if auto else (t(lang_rc, "ver_note") if verified else "")
     await notify(bot, rc, "claim_paid", cat=None if forced else "coins", n=price, who=await who_label(g), t=esc(title),
-                 auto=t(lang_rc, "auto_note") if auto else "", f=await free_coins(rc))
+                 auto=note, f=await free_coins(rc))
     if inviter:
         await notify(bot, inviter, "n_invite", cat="coins", n=bonus)
         await refresh_owner(inviter, bot)
@@ -876,8 +970,247 @@ async def claims_expiry(bot):
         log.exception("claims expiry failed")
 
 
+# ---------- SUBSCRIPTION CHECK (bot is an admin of the channel) ----------
+LINK_KEY_SQL = r"regexp_replace(lower(rtrim(link, '/')), '^https?://(www\.)?', '')"
+_TME_HOSTS = ("t.me", "telegram.me", "telegram.dog", "www.t.me")
+_NOT_USERNAME = {"joinchat", "c", "s", "addstickers", "addemoji", "addtheme", "share", "proxy", "socks", "iv", "login",
+                 "boost", "setlanguage", "bg", "invoice", "confirmphone"}
+WATCH_EVERY = 1800  # the watch loop runs every 30 minutes
+
+
+class _Repeat(Exception):
+    pass
+
+
+def link_key(link):
+    """Same text as LINK_KEY_SQL: scheme, www, case and a trailing slash do not make a link 'different'."""
+    return re.sub(r"^https?://(www\.)?", "", link.lower().rstrip("/"))
+
+
+def channel_ref(link):
+    """Username of a public channel/group from a link, or None. Private invite links (t.me/+..., joinchat) can't be resolved."""
+    p = urlparse(link)
+    name = None
+    if p.scheme in ("http", "https") and p.netloc in _TME_HOSTS:
+        parts = [x for x in p.path.split("/") if x]
+        if parts and not parts[0].startswith("+") and parts[0].lower() not in _NOT_USERNAME:
+            name = parts[0]
+    elif p.scheme == "tg" and p.netloc.lower() == "resolve":
+        name = dict(parse_qsl(p.query)).get("domain")
+    if name and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{3,31}", name):
+        return name
+    return None
+
+
+async def bot_is_admin(bot, chan_id):
+    """True/False, or None when Telegram could not answer (network, flood limit)."""
+    try:
+        me = await bot.me()
+        m = await bot.get_chat_member(chan_id, me.id)
+        return m.status == "administrator"
+    except (TelegramBadRequest, TelegramForbiddenError):
+        return False
+    except Exception:
+        return None
+
+
+async def probe_channel(bot, link):
+    """(chat id, bot is admin) for a link to a public channel or supergroup, otherwise (None, False)."""
+    name = channel_ref(link)
+    if not name:
+        return None, False
+    try:
+        chat = await bot.get_chat("@" + name)
+    except Exception as e:
+        log.info("channel probe for %s failed: %s", name, e)
+        return None, False
+    if chat.type not in ("channel", "supergroup"):
+        return None, False
+    return chat.id, (await bot_is_admin(bot, chat.id)) is True
+
+
+async def chan_status(bot, chan_id, uid):
+    """'in', 'left' or 'kicked' for a user. Raises when Telegram refuses."""
+    m = await bot.get_chat_member(chan_id, uid)
+    if m.status in ("creator", "administrator", "member"):
+        return "in"
+    if m.status == "restricted":
+        return "in" if getattr(m, "is_member", True) else "left"
+    return "kicked" if m.status == "kicked" else "left"
+
+
+async def disable_check(bot, chan_id):
+    """The bot lost its rights in the channel: stop the automatic check, close the watch, tell the authors.
+    Their listings keep working with screenshots."""
+    rows = await db.fetch("update listings set chan_check=false where chan_id=$1 and chan_check returning id, owner, title", chan_id)
+    await db.execute("update claims set watch_done=true where chan_id=$1 and verified and not watch_done", chan_id)
+    for x in rows:
+        await notify(bot, x["owner"], "n_chan_lost", t=esc(x["title"]))
+
+
+async def check_member(bot, chan_id, uid):
+    """'in' / 'left' / 'kicked', 'lost' (the bot is no longer an admin: the check is switched off) or 'error' (try later)."""
+    try:
+        return await chan_status(bot, chan_id, uid)
+    except TelegramRetryAfter as e:
+        await asyncio.sleep(min(e.retry_after, 30))
+        return "error"
+    except (TelegramBadRequest, TelegramForbiddenError):
+        if await bot_is_admin(bot, chan_id) is False:
+            await disable_check(bot, chan_id)
+            return "lost"
+        return "error"
+    except Exception as e:
+        log.warning("subscription check failed: %s", e)
+        return "error"
+
+
+async def pay_invite(bot, uid):
+    """Friend bonus once the friend's tasks stopped being watched (the claim that finished the watch may be the last one)."""
+    bonus, need = await num("invite_bonus"), max(1, await num("invite_tasks"))
+    if bonus <= 0:
+        return
+    async with db.acquire() as con:
+        async with con.transaction():
+            inviter = await invite_due(con, uid, need)
+            if not (inviter and await con.fetchval(
+                    "update users set invite_paid=true where id=$1 and not invite_paid returning id", uid)):
+                return
+            await add_coins(con, inviter, bonus, "invite")
+    await notify(bot, inviter, "n_invite", cat="coins", n=bonus)
+    await refresh_owner(inviter, bot)
+
+
+async def unsub_reverse(bot, cid):
+    """The executor left the channel during the watch: take the reward back, charge the penalty, give the payment back to the author.
+    Guarded by status and watch_done, so it happens once."""
+    pen, lim = await num("unsub_penalty"), await num("unsub_limit")
+    async with db.acquire() as con:
+        async with con.transaction():
+            row = await con.fetchrow("""update claims set status='unsub', decided=now(), watch_done=true
+                where id=$1 and status='confirmed' and verified and not watch_done
+                returning giver, receiver, price, reward, listing_id""", cid)
+            if not row:
+                return False
+            title = await con.fetchval("select title from listings where id=$1", row["listing_id"]) or "—"
+            reward = row["reward"] if row["reward"] is not None else row["price"]
+            await add_coins(con, row["giver"], -reward, "unsub", cid)
+            if pen:
+                await add_coins(con, row["giver"], -pen, "unsub_fine", cid)
+            await add_coins(con, row["receiver"], row["price"], "unsub_refund", cid)
+            n = await con.fetchval("update users set rating=greatest(rating-1, 0), unsubs=unsubs+1 where id=$1 returning unsubs",
+                                   row["giver"])
+    lang = await user_lang(row["giver"])
+    extra = t(lang, "n_unsub_block", n=lim) if lim and n >= lim else ""
+    await notify(bot, row["giver"], "n_unsub", t=esc(title), r=reward, p=pen, f=await free_coins(row["giver"]), x=extra)
+    await notify(bot, row["receiver"], "n_unsub_refund", cat="coins", t=esc(title), n=row["price"],
+                 f=await free_coins(row["receiver"]))
+    await refresh_owner(row["giver"], bot)
+    await refresh_owner(row["receiver"], bot)
+    return True
+
+
+async def watch_subscriptions(bot):
+    """Checks executors of verified subscription tasks until their watch ends.
+    left -> reverse the payment; kicked by the channel admins -> no penalty, the watch just ends; still in after watch_days -> done."""
+    rows = await db.fetch("""select id, giver, chan_id, watch_until from claims
+        where status='confirmed' and verified and not watch_done and chan_id is not null
+          and (watch_checked is null or watch_checked < now() - interval '25 minutes' or watch_until <= now())
+        order by watch_checked nulls first limit 200""")
+    lost = set()
+    for x in rows:
+        if x["chan_id"] in lost:
+            continue
+        st = await check_member(bot, x["chan_id"], x["giver"])
+        if st == "lost":
+            lost.add(x["chan_id"])
+        elif st == "in":
+            if x["watch_until"] <= datetime.now(timezone.utc):
+                if await db.fetchval("update claims set watch_done=true where id=$1 and status='confirmed' and not watch_done returning id", x["id"]):
+                    await pay_invite(bot, x["giver"])
+            else:
+                await db.execute("update claims set watch_checked=now() where id=$1", x["id"])
+        elif st == "kicked":
+            if await db.fetchval("update claims set watch_done=true where id=$1 and status='confirmed' and not watch_done returning id", x["id"]):
+                await pay_invite(bot, x["giver"])
+        elif st == "left":
+            await unsub_reverse(bot, x["id"])
+        await asyncio.sleep(0.05)
+
+
+async def watch_loop(bot):
+    while True:
+        try:
+            await watch_subscriptions(bot)
+        except Exception:
+            log.exception("subscription watch failed")
+        await asyncio.sleep(WATCH_EVERY)
+
+
+async def sub_note(lang, key):
+    """Rules/coins text about the subscription watch (empty when the watch is turned off)."""
+    d = await num("watch_days")
+    if d <= 0:
+        return ""
+    return t(lang, key, d=d, p=await num("unsub_penalty"), l=await num("unsub_limit"))
+
+
+async def claim_by_subscription(c: CallbackQuery, lang, x):
+    """Listing with a channel where the bot is an admin: the bot checks the subscription itself and pays at once."""
+    uid = c.from_user.id
+    st = await check_member(c.bot, x["chan_id"], uid)
+    if st == "lost":
+        return await c.answer(t(lang, "chan_off_now"), show_alert=True)
+    if st == "error":
+        return await c.answer(t(lang, "chan_err"), show_alert=True)
+    if st != "in":
+        return await c.answer(t(lang, "chan_not_sub"), show_alert=True)
+    try:
+        async with db.acquire() as con:
+            async with con.transaction():
+                # the author's row is locked, so two quick taps can't both pass the checks below
+                await con.execute("select 1 from users where id=$1 for update", x["owner"])
+                if await free_coins(x["owner"], con) < x["price"]:
+                    raise _NoCoins()
+                if await con.fetchval("select exists(select 1 from claims where giver=$1 and listing_id=$2 and status <> 'expired')",
+                                      uid, x["id"]):
+                    raise _Repeat()
+                cid = await con.fetchval(
+                    """insert into claims(listing_id, giver, receiver, proof, price, verified, chan_id)
+                       values($1,$2,$3,'subscription',$4,true,$5) returning id""",
+                    x["id"], uid, x["owner"], x["price"], x["chan_id"])
+    except asyncpg.UniqueViolationError:
+        return await c.answer(t(lang, "claim_pair"), show_alert=True)
+    except _NoCoins:
+        return await c.answer(t(lang, "claim_nocoins"), show_alert=True)
+    except _Repeat:
+        return await c.answer(t(lang, "claim_repeat"), show_alert=True)
+    try:
+        paid = await apply_confirmed(c.bot, cid, verified=True)
+    except Exception:
+        log.exception("paying a verified claim failed")
+        await db.execute("update claims set status='expired', decided=now() where id=$1 and status='pending'", cid)
+        return await c.answer(t(lang, "chan_err"), show_alert=True)
+    if not paid:
+        return await c.answer(t(lang, "claim_done"), show_alert=True)
+    wd = await num("watch_days")
+    w = t(lang, "sub_watch", d=wd, p=await num("unsub_penalty")) if wd > 0 else ""
+    await send_menu(c, lang, t(lang, "sub_paid", n=calc_reward(x["price"], await num("fee_pct")), w=w))
+    await c.answer()
+
+
+async def alog(aid, kind, target=None, note=None):
+    """Admin journal: who changed what."""
+    try:
+        await db.execute("insert into admin_log(admin_id, kind, target, note) values($1,$2,$3,$4)", aid, kind,
+                         None if target is None else str(target), (note or "")[:300] or None)
+    except Exception:
+        log.exception("admin journal write failed")
+
+
 async def rules_caption(lang):
-    return t(lang, "rules_text", hours=await setting("claim_hours"), pen=await setting("penalty_per_strike"))
+    return t(lang, "rules_text", hours=await setting("claim_hours"), pen=await setting("penalty_per_strike"),
+             sub=await sub_note(lang, "rules_sub"))
 
 
 async def rating_text(uid, lang):
@@ -1074,6 +1407,8 @@ class Adm(StatesGroup):
     chat = State()
     find = State()
     coins = State()
+    lfind = State()
+    ledit = State()
 
 
 class Claim(StatesGroup):
@@ -1161,6 +1496,10 @@ async def new(c: CallbackQuery, lang, state: FSMContext):
     if f < 1:
         await screen(c, "nocoins", t(lang, "no_coins_new", f=f), no_coins_kb(lang))
         return await c.answer()
+    mx = await num("listings_max")
+    if mx and await db.fetchval("select count(*) from listings where owner=$1 and status in ('active','hidden')",
+                                c.from_user.id) >= mx:
+        return await c.answer(t(lang, "listings_max", n=mx), show_alert=True)
     await screen(c, "new", t(lang, "new_head"), cat_kb(lang, lambda k: "nc:" + k))
     await c.answer()
 
@@ -1203,20 +1542,36 @@ async def new_link(m: Message, lang, state: FSMContext):
     link = normalize_link(m.text)
     if not link:
         return await m.answer(t(lang, "bad"), reply_markup=cancel_kb(lang))
+    if await db.fetchval(f"select exists(select 1 from listings where {LINK_KEY_SQL}=$1 and status<>'deleted')", link_key(link)):
+        return await m.answer(t(lang, "dup_link"), reply_markup=cancel_kb(lang))
     d = await state.get_data()
     if "cat" not in d or "title" not in d:
         await state.clear()
         return await send_menu(m, lang)
+    mx = await num("listings_max")
+    if mx and await db.fetchval("select count(*) from listings where owner=$1 and status in ('active','hidden')",
+                                m.from_user.id) >= mx:
+        await state.clear()
+        return await m.answer(t(lang, "listings_max", n=mx), reply_markup=home_kb())
     f = await free_coins(m.from_user.id)
     if f < 1:  # coins could have gone into a reserve while the form was being filled
         await state.clear()
         return await send_screen(m.bot, m.chat.id, "nocoins", t(lang, "no_coins_new", f=f), no_coins_kb(lang))
-    await db.execute("insert into listings(owner,category,title,descr,link,price) values($1,$2,$3,$4,$5,1)",
-                     m.from_user.id, d["cat"], d["title"], d.get("desc", ""), link)
+    # a link to a public channel where this bot is an admin gets the automatic subscription check
+    chan_id, chan_ok = await probe_channel(m.bot, link)
+    await db.execute("insert into listings(owner,category,title,descr,link,price,chan_id,chan_check) values($1,$2,$3,$4,$5,1,$6,$7)",
+                     m.from_user.id, d["cat"], d["title"], d.get("desc", ""), link, chan_id, chan_ok)
     await log_event(m.from_user.id, "create")
     await refresh_owner(m.from_user.id)
     await state.clear()
-    await send_menu(m, lang, t(lang, "saved", p=1), "saved")
+    wd = await num("watch_days")
+    if chan_ok:
+        text = t(lang, "saved_ver", p=1, w=t(lang, "ver_watch", d=wd) if wd > 0 else "")
+    else:
+        text = t(lang, "saved", p=1)
+        if d["cat"] == "channel" or chan_id:
+            text += "\n\n" + t(lang, "chan_hint")
+    await send_menu(m, lang, text, "saved")
 
 
 @r.message(StateFilter(New.title, New.desc, New.link))
@@ -1244,6 +1599,9 @@ async def show_page(c, lang, cat_, p):
     n_uid = len(args)
     cond += (f" and not exists (select 1 from skips s where s.uid=${n_uid} and s.listing_id=l.id)"
              f" and not exists (select 1 from claims cl where cl.giver=${n_uid} and cl.listing_id=l.id and cl.status <> 'expired')")
+    ulim = await num("unsub_limit")
+    if ulim and await db.fetchval("select unsubs from users where id=$1", c.from_user.id) >= ulim:
+        cond += " and l.category <> 'channel' and l.chan_id is null"  # subscription tasks are closed for serial unsubscribers
     n = await db.fetchval(f"select count(*) from listings l join users u on u.id=l.owner where {cond}", *args)
     if not n:
         await screen(c, "empty", t(lang, "empty"), home_kb())
@@ -1261,7 +1619,7 @@ async def show_page(c, lang, cat_, p):
     await log_event(c.from_user.id, "view")
     s = await owner_stats(x["owner"])
     pct = t(lang, "pct_fmt", p=s["pct"], n=s["total"]) if s["total"] else t(lang, "pct_none")
-    shots = t(lang, "shots_2") if x["proof_mode"] == 2 else t(lang, "shots_1")
+    shots = t(lang, "shots_bot") if x["chan_check"] else (t(lang, "shots_2") if x["proof_mode"] == 2 else t(lang, "shots_1"))
     reward = calc_reward(x["price"], await num("fee_pct"))
     info = t(lang, "card_info", n=reward, r=x["rating"], p=pct, s=shots)
     text = f"{'🚀 ' if x['boosted'] else ''}{t(lang, 'c_' + x['category'])}\n<b>{esc(x['title'])}</b>"
@@ -1351,6 +1709,8 @@ async def listing_view(x, lang, free, p=0, n=1):
         st.append(t(lang, "paused_tag", p=x["price"]))
     if x["boosted_until"] and x["boosted_until"] > datetime.now(timezone.utc):
         st.append(t(lang, "boosted_tag", d=f"{x['boosted_until']:%d.%m %H:%M} UTC"))
+    if x["chan_check"]:
+        st.append(t(lang, "tag_bot"))
     status = ("\n" + " · ".join(st)) if st else ""
     shown = x["link"] if len(x["link"]) <= 60 else x["link"][:59] + "…"
     descr = f"{esc(x['descr'])}\n" if x["descr"] else ""
@@ -1359,8 +1719,10 @@ async def listing_view(x, lang, free, p=0, n=1):
             f"🔗 <a href='{esc(x['link'])}'>{esc(shown)}</a>")
     rows = [[B(text=t(lang, "renew"), callback_data=f"lr:{x['id']}:m"), B(text=t(lang, "delete"), callback_data=f"ld:{x['id']}")],
             [B(text=t(lang, "open_link"), url=x["link"])],
-            [B(text=t(lang, "b_price", n=x["price"]), callback_data=f"lp:{x['id']}"),
-             B(text=t(lang, "b_pm", n=x["proof_mode"]), callback_data=f"pm:{x['id']}")]]
+            [B(text=t(lang, "b_price", n=x["price"]), callback_data=f"lp:{x['id']}")]
+            + ([] if x["chan_check"] else [B(text=t(lang, "b_pm", n=x["proof_mode"]), callback_data=f"pm:{x['id']}")])]
+    if not x["chan_check"] and (x["category"] == "channel" or x["chan_id"] is not None):
+        rows.append([B(text=t(lang, "b_recheck"), callback_data=f"lv:{x['id']}")])
     bp = await num("boost_price")
     if bp > 0:
         rows.append([B(text=t(lang, "b_boost", n=bp), callback_data=f"lb:{x['id']}")])
@@ -1487,6 +1849,18 @@ async def boost(c: CallbackQuery, lang):
     await c.answer(t(lang, "boost_ok", h=hours, n=price), show_alert=True)
 
 
+@r.callback_query(F.data.startswith("lv:"))
+async def recheck_chan(c: CallbackQuery, lang):
+    lid = int(c.data[3:])
+    x = await db.fetchrow("select link from listings where id=$1 and owner=$2 and status<>'deleted'", lid, c.from_user.id)
+    if not x:
+        return await c.answer()
+    chan_id, ok = await probe_channel(c.bot, x["link"])
+    await db.execute("update listings set chan_id=$2, chan_check=$3 where id=$1", lid, chan_id, ok)
+    await refresh_listing_msg(c, lid, lang)
+    await c.answer(t(lang, "recheck_ok" if ok else "recheck_no"), show_alert=True)
+
+
 # --- shared inputs: cancel and skip buttons ---
 def cancel_kb(lang):
     return KB(inline_keyboard=[[B(text=t(lang, "b_cancel"), callback_data="cancel")]])
@@ -1511,7 +1885,7 @@ def normalize_link(raw):
         return None
     if re.fullmatch(r"@[A-Za-z0-9_]{4,32}", s):
         return f"https://t.me/{s[1:]}"
-    if re.fullmatch(r"tg://\S{3,250}", s, re.IGNORECASE):
+    if re.fullmatch(r"tg://(?:resolve|join)\?\S{2,250}", s, re.IGNORECASE):  # other tg:// actions (proxy, login...) are refused
         return s
     if not re.match(r"https?://", s, re.IGNORECASE):
         if not re.match(r"[\w.-]+\.[a-z]{2,}(/\S*)?$", s, re.IGNORECASE):
@@ -1537,9 +1911,11 @@ async def tasks_text(uid, lang):
         more = "\n" + t(lang, "tk_more", n=len(items) - 4) if len(items) > 4 else ""
         return f"<b>{t(lang, label)} ({len(items)})</b>\n{body}{more}"
 
-    return "\n\n".join([block(("pending", "disputed"), "tk_pending"),
-                         block(("confirmed",), "tk_done"),
-                         block(("rejected", "expired"), "tk_rejected")])
+    blocks = [block(("pending", "disputed"), "tk_pending"), block(("confirmed",), "tk_done")]
+    if any(x["status"] == "unsub" for x in rows):
+        blocks.append(block(("unsub",), "tk_unsub"))
+    blocks.append(block(("rejected", "expired"), "tk_rejected"))
+    return "\n\n".join(blocks)
 
 
 @r.callback_query(F.data == "tasks")
@@ -1607,7 +1983,7 @@ async def coins_how(c: CallbackQuery, lang):
     text = t(lang, "coins_how", mx=max(1, await num("price_max")), pen=await setting("penalty_per_strike"),
              boost=t(lang, "how_boost", n=bp, h=bh) if bp > 0 else "",
              invite=t(lang, "how_invite", n=inv, k=max(1, await num("invite_tasks"))) if inv > 0 else "",
-             fee=t(lang, "how_fee", n=fee) if fee > 0 else "")
+             fee=t(lang, "how_fee", n=fee) if fee > 0 else "", sub=await sub_note(lang, "how_sub"))
     await screen(c, "coins", text, sub_kb(lang, back="coins"))
     await c.answer()
 
@@ -1665,7 +2041,7 @@ async def proof_used(file_uid):
 
 
 async def claim_create(m: Message, lang, lid, proof, mid, before=None, mid_before=None, proof_uid=None, before_uid=None):
-    x = await db.fetchrow("select id, owner, price from listings where id=$1 and status='active'", lid)
+    x = await db.fetchrow("select id, owner, price, category, chan_id from listings where id=$1 and status='active'", lid)
     if not x:
         return await m.answer(t(lang, "claim_gone"), reply_markup=home_kb())
     reason = await claim_block_reason(m.from_user.id, x, lang)
@@ -1696,7 +2072,7 @@ async def claim_create(m: Message, lang, lid, proof, mid, before=None, mid_befor
 @r.callback_query(F.data.startswith("cl:"))
 async def claim_start(c: CallbackQuery, lang, state: FSMContext):
     lid = int(c.data[3:])
-    x = await db.fetchrow("select id, owner, proof_mode, price from listings where id=$1 and status='active'", lid)
+    x = await db.fetchrow("select id, owner, proof_mode, price, category, chan_id, chan_check from listings where id=$1 and status='active'", lid)
     if not x:
         return await c.answer(t(lang, "claim_gone"), show_alert=True)
     if x["owner"] == c.from_user.id:
@@ -1704,6 +2080,8 @@ async def claim_start(c: CallbackQuery, lang, state: FSMContext):
     reason = await claim_block_reason(c.from_user.id, x, lang)
     if reason:
         return await c.answer(reason, show_alert=True)
+    if x["chan_check"]:  # the bot checks the subscription itself: no screenshots, no author confirmation
+        return await claim_by_subscription(c, lang, x)
     if x["proof_mode"] == 2:
         await state.set_state(Claim.before)
         ask = "claim_before_ask"
@@ -1883,6 +2261,10 @@ SET_NAMES = {"ttl_days": "Термін життя анкети (дні)", "repor
              "new_days": "Скільки днів акаунт вважається новим",
              "new_daily_claims": "Ліміт заявок на добу для нових акаунтів (0 = вимк.)",
              "disputes_per_10": "Макс. спорів автора на 10 останніх заявок (0 = вимк.)",
+             "watch_days": "Скільки днів бот стежить за підпискою після виплати (0 = не стежити)",
+             "unsub_penalty": "Штраф за відписку (монет)",
+             "unsub_limit": "Після скількох відписок завдання на підписку закриваються (0 = вимк.)",
+             "listings_max": "Макс. активних анкет на користувача (0 = без ліміту)",
              "welcome_ru": "Привітання RU", "welcome_uk": "Привітання UK", "welcome_en": "Привітання EN"}
 
 NOT_CMD = F.func(lambda m: not (m.text or "").startswith("/"))  # commands always reach their handlers
@@ -1896,6 +2278,7 @@ def admin_kb():
     rows = [[("📊 Статистика", "adm:stats"), ("👥 Користувачі", "adm:users")],
             [("⚖️ Спори", "adm:disp"), ("💬 Чати", "adm:chats")],
             [("⚠️ Скарги", "adm:rep"), ("📣 Розсилка", "adm:bc")],
+            [("📋 Каталог", "adm:cat"), ("📜 Журнал", "adm:log")],
             [("⚙️ Налаштування", "adm:set")]]
     return KB(inline_keyboard=[[B(text=a, callback_data=b) for a, b in row] for row in rows])
 
@@ -1918,6 +2301,7 @@ async def ban(m, command: CommandObject):
     if not (command.args or "").strip().isdigit():
         return await m.answer("Використання: /ban ID")
     await ban_user(int(command.args))
+    await alog(m.from_user.id, "ban", command.args.strip())
     await m.answer("Забанено, анкети видалено, відкриті заявки скасовано.")
 
 
@@ -1927,7 +2311,305 @@ async def unban(m, command: CommandObject):
         return await m.answer("Використання: /unban ID")
     await db.execute("update users set banned=false where id=$1", int(command.args))
     _seen.pop(int(command.args), None)
+    await alog(m.from_user.id, "unban", command.args.strip())
     await m.answer("Розбанено.")
+
+
+# ---------- ADMIN: LISTINGS CATALOG AND JOURNAL ----------
+LST_PAGE = 8
+LOG_PAGE = 12
+_adm_ctx = {}  # admin id -> (status filter, type filter, page) of the last list, so "back" returns to the same list
+ST_LABEL = {"a": "Усі", "v": "Активні", "h": "Приховані"}
+CAT_LABEL = {"all": "Усі типи", "bot": "🤖 Боти", "channel": "📢 Канали", "other": "📦 Інше", "ver": "✅ Автоперевірка"}
+LOG_KINDS = {"ban": "🚫 Бан", "unban": "✅ Розбан", "coins": "🪙 Монети", "giveall": "🎁 Монети всім",
+             "setting": "⚙️ Налаштування", "dispute": "⚖️ Спір", "rep_ok": "⚠️ Скарга: повернуто",
+             "rep_del": "⚠️ Скарга: видалено", "listing_del": "🗑 Видалено анкету", "listing_hide": "🙈 Приховано анкету",
+             "listing_show": "👁 Показано анкету", "listing_edit": "✏️ Змінено анкету", "listing_wipe": "🗑 Усі анкети автора",
+             "unsub_reset": "↩️ Скинуто відписки", "broadcast": "📣 Розсилка"}
+
+
+async def admin_show(c: CallbackQuery, text, kb):
+    """Updates the admin's current message; falls back to a new one (e.g. when the old one is a photo)."""
+    try:
+        await c.message.edit_text(text, reply_markup=kb)
+    except TelegramBadRequest as e:
+        if "message is not modified" not in str(e):
+            await c.message.answer(text, reply_markup=kb)
+
+
+def lst_where(st, cat):
+    cond = {"v": "l.status='active'", "h": "l.status='hidden'"}.get(st, "l.status in ('active','hidden')")
+    if cat in ("bot", "channel", "other"):  # cat is validated by the caller
+        cond += f" and l.category='{cat}'"
+    elif cat == "ver":
+        cond += " and l.chan_check"
+    return cond
+
+
+def lst_btn(x):
+    who = f"@{x['username']}" if x["username"] else str(x["owner"])
+    icon = ("🙈" if x["status"] == "hidden" else "🟢") + ("🤖" if x["chan_check"] else "")
+    return [B(text=f"#{x['id']} {icon} {x['title'][:22]} · {who}"[:60], callback_data=f"kv:{x['id']}")]
+
+
+async def show_list(c: CallbackQuery, st, cat, p):
+    st = st if st in ST_LABEL else "a"
+    cat = cat if cat in CAT_LABEL else "all"
+    where = lst_where(st, cat)
+    total = await db.fetchval(f"select count(*) from listings l where {where}")
+    pages = max(1, -(-total // LST_PAGE))
+    p = max(0, min(p, pages - 1))
+    _adm_ctx[c.from_user.id] = (st, cat, p)
+    rows = await db.fetch(f"""select l.id, l.title, l.status, l.chan_check, l.owner, u.username
+        from listings l join users u on u.id=l.owner where {where}
+        order by l.id desc offset {p * LST_PAGE} limit {LST_PAGE}""")
+    kb = [lst_btn(x) for x in rows]
+    kb.append([B(text=("● " if k == st else "") + v, callback_data=f"kl:{k}:{cat}:0") for k, v in ST_LABEL.items()])
+    cats = list(CAT_LABEL.items())
+    for part in (cats[:3], cats[3:]):
+        kb.append([B(text=("● " if k == cat else "") + v, callback_data=f"kl:{st}:{k}:0") for k, v in part])
+    nav = []
+    if p > 0:
+        nav.append(B(text="◀️", callback_data=f"kl:{st}:{cat}:{p - 1}"))
+    nav.append(B(text=f"{p + 1}/{pages}", callback_data="noop"))
+    if p < pages - 1:
+        nav.append(B(text="▶️", callback_data=f"kl:{st}:{cat}:{p + 1}"))
+    kb.append(nav)
+    kb.append([B(text="🔎 Пошук", callback_data="kq"), B(text="🚪 Адмін-панель", callback_data="adm")])
+    body = f"📋 <b>Каталог анкет</b>\nЗнайдено: {total}" + ("" if rows else "\n\nНічого немає.")
+    await admin_show(c, body, KB(inline_keyboard=kb))
+
+
+async def last_list(c: CallbackQuery):
+    st, cat, p = _adm_ctx.get(c.from_user.id, ("a", "all", 0))
+    await show_list(c, st, cat, p)
+
+
+async def find_listings(q):
+    base = ("select l.id, l.title, l.status, l.chan_check, l.owner, u.username from listings l "
+            "join users u on u.id=l.owner where l.status<>'deleted' and ")
+    q = q.strip()
+    if q.lstrip("-").isdigit():
+        return await db.fetch(base + "(l.id=$1::bigint or l.owner=$1::bigint) order by l.id desc limit 15", int(q))
+    if q.startswith("@"):
+        return await db.fetch(base + "lower(u.username)=lower($1) order by l.id desc limit 15", q[1:])
+    return await db.fetch(base + """(strpos(lower(l.title), lower($1)) > 0 or strpos(lower(l.link), lower($1)) > 0
+        or strpos(lower(coalesce(u.username, '')), lower($1)) > 0) order by l.id desc limit 15""", q)
+
+
+async def listing_card(lid):
+    x = await db.fetchrow("""select l.*, u.username,
+        (select count(*) from reports where listing_id=l.id) rc,
+        (select count(*) from claims where listing_id=l.id) cn,
+        (select count(*) from claims where listing_id=l.id and status='unsub') un
+        from listings l join users u on u.id=l.owner where l.id=$1""", lid)
+    if not x or x["status"] == "deleted":
+        return None, None
+    st = "🙈 прихована" if x["status"] == "hidden" else "🟢 активна"
+    check = ("✅ підписку перевіряє бот" if x["chan_check"]
+             else ("📸 скриншоти (бот не адмін каналу)" if x["category"] == "channel" or x["chan_id"] else "📸 скриншоти"))
+    descr = f"{esc(x['descr'])}\n" if x["descr"] else ""
+    text = (f"📋 <b>Анкета #{lid}</b> · {st}\n{t('uk', 'c_' + x['category'])} · {check}\n\n<b>{esc(x['title'])}</b>\n{descr}"
+            f"🔗 <a href='{esc(x['link'])}'>{esc(x['link'][:80])}</a>\n\n"
+            f"Автор: <code>{x['owner']}</code> @{esc(x['username'] or '—')} · ціна {x['price']} {COIN}\n"
+            f"Скарг: {x['rc']} · заявок: {x['cn']} (відписок: {x['un']})\n"
+            f"Створено {x['created']:%d.%m.%Y} · оновлено {x['updated']:%d.%m.%Y}")
+    kb = KB(inline_keyboard=[
+        [B(text="🗑 Видалити", callback_data=f"kd:{lid}"),
+         B(text="👁 Показати" if x["status"] == "hidden" else "🙈 Приховати", callback_data=f"kh:{lid}")],
+        [B(text="✏️ Назва", callback_data=f"ke:{lid}:t"), B(text="✏️ Опис", callback_data=f"ke:{lid}:d"),
+         B(text="✏️ Посилання", callback_data=f"ke:{lid}:l")],
+        [B(text="👤 Автор", callback_data=f"uc:{x['owner']}"),
+         B(text="🗑 Усі анкети автора", callback_data=f"kw:{x['owner']}")],
+        [B(text="◀️ До списку", callback_data="adm:cat")]])
+    return text, kb
+
+
+@ar.callback_query(F.data == "adm:cat")
+async def cat_menu(c: CallbackQuery, state: FSMContext):
+    await state.clear()
+    await last_list(c)
+    await c.answer()
+
+
+@ar.callback_query(F.data.regexp(r"^kl:[avh]:[a-z]+:\d+$"))
+async def cat_list(c: CallbackQuery):
+    _, st, cat, p = c.data.split(":")
+    await show_list(c, st, cat, int(p))
+    await c.answer()
+
+
+@ar.callback_query(F.data.regexp(r"^kv:\d+$"))
+async def cat_view(c: CallbackQuery, state: FSMContext):
+    await state.clear()
+    text, kb = await listing_card(int(c.data[3:]))
+    if text is None:
+        return await c.answer("Анкету не знайдено", show_alert=True)
+    await admin_show(c, text, kb)
+    await c.answer()
+
+
+@ar.callback_query(F.data == "kq")
+async def cat_search_ask(c: CallbackQuery, state: FSMContext):
+    await state.set_state(Adm.lfind)
+    await c.message.answer("🔎 Надішліть ID анкети, ID або @username автора чи частину назви / посилання:",
+                           reply_markup=cancel_kb("uk"))
+    await c.answer()
+
+
+@ar.message(Adm.lfind, NOT_CMD)
+async def cat_search(m: Message, state: FSMContext):
+    q = (m.text or "").strip()
+    if not q:
+        return await m.answer("Надішліть текст для пошуку.")
+    rows = await find_listings(q)
+    await state.clear()
+    if not rows:
+        return await m.answer("Нічого не знайдено.", reply_markup=KB(inline_keyboard=[
+            [B(text="🔎 Ще раз", callback_data="kq"), B(text="📋 Каталог", callback_data="adm:cat")]]))
+    kb = [lst_btn(x) for x in rows] + [[B(text="📋 Каталог", callback_data="adm:cat")]]
+    await m.answer(f"🔎 Знайдено: {len(rows)}", reply_markup=KB(inline_keyboard=kb))
+
+
+@ar.callback_query(F.data.regexp(r"^kd:\d+$"))
+async def cat_del_ask(c: CallbackQuery):
+    lid = int(c.data[3:])
+    await c.message.answer(f"Видалити анкету #{lid}?", reply_markup=KB(inline_keyboard=[
+        [B(text="🗑 Так, видалити", callback_data=f"kdy:{lid}"), B(text="Ні", callback_data=f"kv:{lid}")]]))
+    await c.answer()
+
+
+@ar.callback_query(F.data.regexp(r"^kdy:\d+$"))
+async def cat_del(c: CallbackQuery):
+    lid = int(c.data[4:])
+    owner = await db.fetchval("update listings set status='deleted' where id=$1 and status<>'deleted' returning owner", lid)
+    if owner is None:
+        return await c.answer("Вже видалено", show_alert=True)
+    await purge_deleted()
+    await refresh_owner(owner, c.bot)
+    await alog(c.from_user.id, "listing_del", lid, f"автор {owner}")
+    await c.answer("Видалено")
+    await last_list(c)
+
+
+@ar.callback_query(F.data.regexp(r"^kh:\d+$"))
+async def cat_hide(c: CallbackQuery):
+    lid = int(c.data[3:])
+    row = await db.fetchrow("""update listings set status = case when status='hidden' then 'active' else 'hidden' end
+        where id=$1 and status in ('active','hidden') returning status, owner""", lid)
+    if not row:
+        return await c.answer("Анкету не знайдено", show_alert=True)
+    shown = row["status"] == "active"
+    if shown:  # old reports would hide it again at the very next one
+        await db.execute("delete from reports where listing_id=$1", lid)
+    await refresh_owner(row["owner"], c.bot)
+    await alog(c.from_user.id, "listing_show" if shown else "listing_hide", lid)
+    text, kb = await listing_card(lid)
+    await admin_show(c, text, kb)
+    await c.answer("Показано" if shown else "Приховано")
+
+
+@ar.callback_query(F.data.regexp(r"^ke:\d+:[tdl]$"))
+async def cat_edit_ask(c: CallbackQuery, state: FSMContext):
+    _, lid, f = c.data.split(":")
+    ask = {"t": "нову назву (до 60 символів)", "d": "новий опис (до 300 символів, «-» щоб очистити)", "l": "нове посилання"}[f]
+    await state.set_state(Adm.ledit)
+    await state.update_data(lid=int(lid), f=f)
+    await c.message.answer(f"✏️ Надішліть {ask} для анкети #{lid}:", reply_markup=cancel_kb("uk"))
+    await c.answer()
+
+
+@ar.message(Adm.ledit, F.text, NOT_CMD)
+async def cat_edit_save(m: Message, state: FSMContext):
+    d = await state.get_data()
+    lid, f = d.get("lid"), d.get("f")
+    if not lid or f not in ("t", "d", "l"):
+        await state.clear()
+        return await m.answer("Сесію редагування втрачено.", reply_markup=admin_kb())
+    v = m.text.strip()
+    if f == "t":
+        v = v[:60]
+        if not v:
+            return await m.answer("Назва не може бути порожньою.")
+        await db.execute("update listings set title=$2 where id=$1 and status<>'deleted'", lid, v)
+    elif f == "d":
+        v = "" if v == "-" else v[:300]
+        await db.execute("update listings set descr=$2 where id=$1 and status<>'deleted'", lid, v)
+    else:
+        link = normalize_link(v)
+        if not link:
+            return await m.answer("Не розпізнав посилання. Надішліть інше або «Відмінити».")
+        if await db.fetchval(f"select exists(select 1 from listings where {LINK_KEY_SQL}=$1 and status<>'deleted' and id<>$2)",
+                             link_key(link), lid):
+            return await m.answer("Анкета з таким посиланням уже є.")
+        chan_id, ok = await probe_channel(m.bot, link)
+        await db.execute("update listings set link=$2, chan_id=$3, chan_check=$4 where id=$1 and status<>'deleted'",
+                         lid, link, chan_id, ok)
+        v = link
+    await state.clear()
+    await alog(m.from_user.id, "listing_edit", lid, f"{ {'t': 'назва', 'd': 'опис', 'l': 'посилання'}[f] }: {v[:80]}")
+    text, kb = await listing_card(lid)
+    await m.answer(("Збережено ✅\n\n" + text) if text else "Анкету не знайдено.", reply_markup=kb or admin_kb())
+
+
+@ar.callback_query(F.data.regexp(r"^kw:\d+$"))
+async def cat_wipe_ask(c: CallbackQuery):
+    uid = int(c.data[3:])
+    n = await db.fetchval("select count(*) from listings where owner=$1 and status<>'deleted'", uid)
+    await c.message.answer(f"Видалити всі анкети автора <code>{uid}</code> ({n})?", reply_markup=KB(inline_keyboard=[
+        [B(text="🗑 Так, видалити всі", callback_data=f"kwy:{uid}"), B(text="Ні", callback_data=f"uc:{uid}")]]))
+    await c.answer()
+
+
+@ar.callback_query(F.data.regexp(r"^kwy:\d+$"))
+async def cat_wipe(c: CallbackQuery):
+    uid = int(c.data[4:])
+    ids = await db.fetch("update listings set status='deleted' where owner=$1 and status<>'deleted' returning id", uid)
+    await purge_deleted()
+    await refresh_owner(uid, c.bot)
+    await alog(c.from_user.id, "listing_wipe", uid, f"{len(ids)} анкет")
+    await c.answer(f"Видалено: {len(ids)}", show_alert=True)
+    await last_list(c)
+
+
+@ar.callback_query(F.data.regexp(r"^ur:\d+$"))
+async def unsub_reset(c: CallbackQuery):
+    uid = int(c.data[3:])
+    await db.execute("update users set unsubs=0 where id=$1", uid)
+    await alog(c.from_user.id, "unsub_reset", uid)
+    await show_card(c, uid, "Відписки скинуто")
+
+
+# --- journal ---
+async def show_log(c: CallbackQuery, p):
+    total = await db.fetchval("select count(*) from admin_log")
+    pages = max(1, -(-total // LOG_PAGE))
+    p = max(0, min(p, pages - 1))
+    rows = await db.fetch(f"select * from admin_log order by id desc offset {p * LOG_PAGE} limit {LOG_PAGE}")
+    body = "\n".join(
+        f"{x['created']:%d.%m %H:%M} · <code>{x['admin_id']}</code> · {LOG_KINDS.get(x['kind'], esc(x['kind']))}"
+        f"{(' · ' + esc(x['target'])) if x['target'] else ''}{(' · ' + esc(x['note'][:90])) if x['note'] else ''}"
+        for x in rows) or "Журнал порожній."
+    nav = []
+    if p > 0:
+        nav.append(B(text="◀️", callback_data=f"lg:{p - 1}"))
+    nav.append(B(text=f"{p + 1}/{pages}", callback_data="noop"))
+    if p < pages - 1:
+        nav.append(B(text="▶️", callback_data=f"lg:{p + 1}"))
+    await admin_show(c, f"📜 <b>Журнал</b> (час UTC)\n\n{body}",
+                     KB(inline_keyboard=[nav, [B(text="🚪 Адмін-панель", callback_data="adm")]]))
+
+
+@ar.callback_query(F.data == "adm:log")
+async def log_open(c: CallbackQuery):
+    await show_log(c, 0)
+    await c.answer()
+
+
+@ar.callback_query(F.data.regexp(r"^lg:\d+$"))
+async def log_page(c: CallbackQuery):
+    await show_log(c, int(c.data[3:]))
+    await c.answer()
 
 
 # ---------- STATS (admin, sent as an image) ----------
@@ -2111,13 +2793,16 @@ async def rep_action(c: CallbackQuery):
     if act == "ao":
         await db.execute("update listings set status='active' where id=$1", lid)
         await db.execute("delete from reports where listing_id=$1", lid)
+        await alog(c.from_user.id, "rep_ok", lid)
     elif act == "ad":
         await db.execute("update listings set status='deleted' where id=$1", lid)
         await purge_deleted()
+        await alog(c.from_user.id, "rep_del", lid)
     else:
         owner = await db.fetchval("select owner from listings where id=$1", lid)
         if owner:
             await ban_user(owner)
+            await alog(c.from_user.id, "ban", owner, f"за скаргами на анкету #{lid}")
     await c.answer("Готово")
     await next_report(c.message)
 
@@ -2140,6 +2825,7 @@ async def settings_menu(c: CallbackQuery):
 async def sub_toggle(c: CallbackQuery):
     new = "0" if await setting("sub_required") == "1" else "1"
     await set_setting("sub_required", new)
+    await alog(c.from_user.id, "setting", "sub_required", new)
     await settings_menu(c)
 
 
@@ -2170,7 +2856,10 @@ async def setting_save(m, state: FSMContext):
         return await m.answer("Комісія не може бути більшою за 90%.")
     if k in ("price_max", "claim_hours", "boost_hours") and int(v) < 1:
         return await m.answer("Потрібно щонайменше 1.")
+    if k == "watch_days" and int(v) > 30:
+        return await m.answer("Не більше 30 днів.")
     await set_setting(k, v)
+    await alog(m.from_user.id, "setting", k, v[:100] or "(порожньо)")
     await state.clear()
     await m.answer("Збережено ✅", reply_markup=admin_kb())
 
@@ -2265,6 +2954,7 @@ async def bc_go(c: CallbackQuery, state: FSMContext):
     total = await db.fetchval(f"select count(*) from users where {BC_RECIPIENTS}")
     bid = await db.fetchval("""insert into broadcasts(admin_id, text, total, runner, heartbeat)
         values($1,$2,$3,$4,now()) returning id""", c.from_user.id, text, total, INSTANCE)
+    await alog(c.from_user.id, "broadcast", bid, f"отримувачів: {total}")
     await c.answer("Розсилаю...")
     _bg(broadcast(c.bot, bid))
 
@@ -2288,6 +2978,8 @@ async def disp_queue(c: CallbackQuery):
 async def dispute_decide(c: CallbackQuery):
     _, cid, act = c.data.split(":")
     ok = await (apply_confirmed(c.bot, int(cid), forced=True) if act == "ok" else reject_claim(c.bot, int(cid)))
+    if ok:
+        await alog(c.from_user.id, "dispute", cid, "зараховано" if act == "ok" else "фейк")
     await c.answer("Готово" if ok else "Вже розглянуто")
     await next_dispute(c.message)
 
@@ -2404,7 +3096,7 @@ async def user_card(uid, aid):
             f"🪙 Монет: <b>{u['coins']}</b> · у резерві: {u['coins'] - u['f']} · вільно: <b>{u['f']}</b>"
             f"{' · ⏸ анкети на паузі' if u['locked'] else ''}\n"
             f"🏆 Рейтинг: {u['rating']} · ⚠️ Фейків: {u['fakes']} · 👍 Погоджує: {pct}\n"
-            f"📋 Анкет: {l['n']} (активних {l['a']}) · відкритих заявок: {open_n}\n"
+            f"📋 Анкет: {l['n']} (активних {l['a']}) · відкритих заявок: {open_n} · відписок: {u['unsubs']}\n"
             f"🤝 Запросив: {invited} · запрошений: {('<code>' + str(u['invited_by']) + '</code>') if u['invited_by'] else '—'}\n"
             f"🔕 Вимкнені сповіщення: {off}\n"
             f"📅 З нами з {u['created']:%d.%m.%Y} · був: {seen}\n"
@@ -2420,6 +3112,7 @@ async def user_card(uid, aid):
         [B(text=f"{'🔔' if on else '🔕'} Повідомляти користувача про зміну монет: {'так' if on else 'ні'}",
            callback_data=f"un:{uid}")],
         [B(text="✉️ Написати", callback_data=f"chw:{uid}"), B(text="💬 Історія чату", callback_data=f"ch:{uid}")],
+        *([[B(text=f"↩️ Скинути відписки ({u['unsubs']})", callback_data=f"ur:{uid}")]] if u["unsubs"] else []),
         [B(text="✅ Розбанити" if u["banned"] else "🚫 Забанити", callback_data=f"ub:{uid}")],
         [B(text="🔄 Оновити", callback_data=f"uc:{uid}"), B(text="🚪 Адмін-панель", callback_data="adm")]])
     return text, kb
@@ -2508,6 +3201,7 @@ async def admin_adjust(bot, aid, uid, delta, note=None):
             if not await con.fetchval("select exists(select 1 from users where id=$1)", uid):
                 return False
             await add_coins(con, uid, delta, "admin", admin_id=aid, note=note)
+    await alog(aid, "coins", uid, f"{delta:+d}" + (f" {note}" if note else ""))
     if await adm_notify_on(aid):
         lang = await user_lang(uid)
         await notify(bot, uid, "n_admin_add" if delta > 0 else "n_admin_sub", n=abs(delta), f=await free_coins(uid),
@@ -2561,6 +3255,7 @@ async def user_ban_ask(c: CallbackQuery):
     if await db.fetchval("select banned from users where id=$1", uid):
         await db.execute("update users set banned=false where id=$1", uid)
         _seen.pop(uid, None)
+        await alog(c.from_user.id, "unban", uid)
         return await show_card(c, uid, "Розбанено")
     await c.message.answer(f"Забанити <code>{uid}</code>? Анкети буде видалено, відкриті заявки скасовано.",
                            reply_markup=KB(inline_keyboard=[[B(text="🚫 Так, забанити", callback_data=f"ubc:{uid}"),
@@ -2572,6 +3267,7 @@ async def user_ban_ask(c: CallbackQuery):
 async def user_ban_do(c: CallbackQuery):
     uid = int(c.data[4:])
     await ban_user(uid)
+    await alog(c.from_user.id, "ban", uid)
     await show_card(c, uid, "Забанено")
 
 
@@ -2581,6 +3277,7 @@ async def give_all(m: Message, command: CommandObject):
     if not mt or int(mt.group(1)) == 0:
         return await m.answer("Використання: /giveall N [причина], наприклад <code>/giveall 2 старт монет</code>")
     d, note = int(mt.group(1)), (mt.group(2) or "").strip()[:200] or None
+    await alog(m.from_user.id, "giveall", "усі", f"{d:+d}" + (f" {note}" if note else ""))
     await m.answer(f"Нараховую {d:+d} {COIN} усім незабаненим…")
     _bg(give_all_task(m.bot, m.from_user.id, d, note))
 
@@ -2690,6 +3387,7 @@ async def on_startup(bot: Bot, dispatcher: Dispatcher):
                           allowed_updates=dispatcher.resolve_used_update_types())
     _bg(cleanup_loop(bot))
     _bg(resume_broadcasts(bot))
+    _bg(watch_loop(bot))
     log.info("bot started (instance %s)", INSTANCE)
 
 
