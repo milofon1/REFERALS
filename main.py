@@ -487,11 +487,14 @@ class PgStorage(BaseStorage):
         return self._cache[k]
 
     async def set_state(self, key, state=None):
+        await self.set_step(key, state)
+
+    async def set_step(self, key, state, /, **data):
+        """Save the next form state and any new fields in one write."""
         k = self._k(key)
-        s = state.state if isinstance(state, State) else state
         row = await self._row(k)
-        row["state"] = s
-        await self._save(k, row)
+        s = state.state if isinstance(state, State) else state
+        await self._save(k, {"state": s, "data": {**row["data"], **data}})
 
     async def get_state(self, key):
         return (await self._row(self._k(key)))["state"]
@@ -499,8 +502,7 @@ class PgStorage(BaseStorage):
     async def set_data(self, key, data):
         k = self._k(key)
         row = await self._row(k)
-        row["data"] = dict(data)
-        await self._save(k, row)
+        await self._save(k, {"state": row["state"], "data": dict(data)})
 
     async def get_data(self, key):
         return dict((await self._row(self._k(key)))["data"])
@@ -509,18 +511,17 @@ class PgStorage(BaseStorage):
         k = self._k(key)
         row = await self._row(k)
         if row["state"] is not None or row["data"]:
-            await db.execute("delete from fsm where k=$1", k)
-            self._cache[k] = {"state": None, "data": {}}
+            await self._save(k, {"state": None, "data": {}})
 
     async def _save(self, k, row):
         if row["state"] is None and not row["data"]:
             await db.execute("delete from fsm where k=$1", k)
-            self._cache.pop(k, None)
-            self._used.pop(k, None)
-            return
-        await db.execute("""insert into fsm(k, state, data, updated) values($1,$2,$3::jsonb,now())
-            on conflict(k) do update set state=excluded.state, data=excluded.data, updated=now()""",
-                         k, row["state"], json.dumps(row["data"], ensure_ascii=False))
+        else:
+            await db.execute("""insert into fsm(k, state, data, updated) values($1,$2,$3::jsonb,now())
+                on conflict(k) do update set state=excluded.state, data=excluded.data, updated=now()""",
+                             k, row["state"], json.dumps(row["data"], ensure_ascii=False))
+        self._cache[k] = row
+        self._used[k] = time.monotonic()
 
     def prune(self, idle=3600):
         """Drops entries nobody touched for an hour. Safe: every write already went to Postgres."""
@@ -1321,16 +1322,16 @@ async def screen(event, name, text, kb=None):
 
 async def _render_screen(event, name, text, kb=None):
     """Updates the bot's current message in place: one API call, nothing deleted.
-    Switching between photo and text can't be done in place, so those cases send a new message."""
+    If a photo caption would be too long, send the screen as a new text message."""
     if not isinstance(event, CallbackQuery):
         return await send_screen(event.bot, event.chat.id, name, text, kb)
     msg = event.message
     path = find_img(name)
     fits = len(text) <= 1024
     try:
-        if path and fits and msg.photo:
+        if path and fits and (msg.photo or msg.text is not None):
             fid = _file_ids.get(name)
-            if fid == msg.photo[-1].file_id:
+            if msg.photo and fid == msg.photo[-1].file_id:
                 return await msg.edit_caption(caption=text, reply_markup=kb)
             res = await msg.edit_media(InputMediaPhoto(media=fid or FSInputFile(path), caption=text), reply_markup=kb)
             if not fid and res is not True:
@@ -1513,7 +1514,7 @@ async def start(m, lang, state: FSMContext):
 
 @r.message(Command("cancel"))
 async def cancel(m, lang, state: FSMContext):
-    await state.clear()
+    await storage.clear(state.key)
     await send_menu(m, lang)
 
 
@@ -1571,8 +1572,7 @@ async def new(c: CallbackQuery, lang, state: FSMContext):
 
 @r.callback_query(F.data.startswith("nc:"))
 async def new_cat(c: CallbackQuery, lang, state: FSMContext):
-    await state.update_data(cat=c.data[3:])
-    await state.set_state(New.title)
+    await storage.set_step(state.key, New.title, cat=c.data[3:])
     await c.message.answer(t(lang, "q_title"), reply_markup=cancel_kb(lang))
     await c.answer()
 
@@ -1582,22 +1582,19 @@ async def new_title(m: Message, lang, state: FSMContext):
     title = m.text.strip()[:60]
     if not title:
         return await m.answer(t(lang, "q_title"), reply_markup=cancel_kb(lang))
-    await state.update_data(title=title)
-    await state.set_state(New.desc)
+    await storage.set_step(state.key, New.desc, title=title)
     await m.answer(t(lang, "q_desc"), reply_markup=skip_cancel_kb(lang))
 
 
 @r.message(New.desc, F.text)
 async def new_desc(m: Message, lang, state: FSMContext):
-    await state.update_data(desc=m.text.strip()[:300])
-    await state.set_state(New.link)
+    await storage.set_step(state.key, New.link, desc=m.text.strip()[:300])
     await m.answer(t(lang, "q_link"), reply_markup=cancel_kb(lang))
 
 
 @r.callback_query(F.data == "nskip", StateFilter(New.desc))
 async def new_desc_skip(c: CallbackQuery, lang, state: FSMContext):
-    await state.update_data(desc="")
-    await state.set_state(New.link)
+    await storage.set_step(state.key, New.link, desc="")
     await c.message.answer(t(lang, "q_link"), reply_markup=cancel_kb(lang))
     await c.answer()
 
@@ -1611,16 +1608,16 @@ async def new_link(m: Message, lang, state: FSMContext):
         return await m.answer(t(lang, "dup_link"), reply_markup=cancel_kb(lang))
     d = await state.get_data()
     if "cat" not in d or "title" not in d:
-        await state.clear()
+        await storage.clear(state.key)
         return await send_menu(m, lang)
     mx = await num("listings_max")
     if mx and await db.fetchval("select count(*) from listings where owner=$1 and status in ('active','hidden')",
                                 m.from_user.id) >= mx:
-        await state.clear()
+        await storage.clear(state.key)
         return await m.answer(t(lang, "listings_max", n=mx), reply_markup=home_kb())
     f = await free_coins(m.from_user.id)
     if f < 1:  # coins could have gone into a reserve while the form was being filled
-        await state.clear()
+        await storage.clear(state.key)
         return await send_screen(m.bot, m.chat.id, "nocoins", t(lang, "no_coins_new", f=f), no_coins_kb(lang))
     # a link to a public channel where this bot is an admin gets the automatic subscription check
     chan_id, chan_ok = await probe_channel(m.bot, link)
@@ -1628,7 +1625,7 @@ async def new_link(m: Message, lang, state: FSMContext):
                      m.from_user.id, d["cat"], d["title"], d.get("desc", ""), link, chan_id, chan_ok)
     await log_event(m.from_user.id, "create")
     await refresh_owner(m.from_user.id)
-    await state.clear()
+    await storage.clear(state.key)
     wd = await num("watch_days")
     if chan_ok:
         text = t(lang, "saved_ver", p=1, w=t(lang, "ver_watch", d=wd) if wd > 0 else "")
@@ -1947,7 +1944,7 @@ def skip_cancel_kb(lang):
 
 @r.callback_query(F.data == "cancel")
 async def cancel_cb(c: CallbackQuery, lang, state: FSMContext):
-    await state.clear()
+    await storage.clear(state.key)
     await send_menu(c, lang)
     await c.answer()
 
@@ -2161,12 +2158,12 @@ async def claim_start(c: CallbackQuery, lang, state: FSMContext):
     if x["chan_check"]:  # the bot checks the subscription itself: no screenshots, no author confirmation
         return await claim_by_subscription(c, lang, x)
     if x["proof_mode"] == 2:
-        await state.set_state(Claim.before)
+        step = Claim.before
         ask = "claim_before_ask"
     else:
-        await state.set_state(Claim.proof)
+        step = Claim.proof
         ask = "claim_ask"
-    await state.update_data(lid=lid)
+    await storage.set_step(state.key, step, lid=lid)
     await send_screen(c.bot, c.message.chat.id, "proof", t(lang, ask), cancel_kb(lang))
     await c.answer()
 
@@ -2176,8 +2173,7 @@ async def claim_before(m: Message, lang, state: FSMContext):
     puid = m.photo[-1].file_unique_id
     if await proof_used(puid):
         return await m.answer(t(lang, "proof_dup"), reply_markup=cancel_kb(lang))
-    await state.update_data(before=m.photo[-1].file_id, before_uid=puid, mid_before=m.message_id)
-    await state.set_state(Claim.after)
+    await storage.set_step(state.key, Claim.after, before=m.photo[-1].file_id, before_uid=puid, mid_before=m.message_id)
     await m.answer(t(lang, "claim_after_ask"), reply_markup=cancel_kb(lang))
 
 
@@ -2185,14 +2181,14 @@ async def claim_before(m: Message, lang, state: FSMContext):
 async def claim_after(m: Message, lang, state: FSMContext):
     d = await state.get_data()
     if "lid" not in d:
-        await state.clear()
+        await storage.clear(state.key)
         return await send_menu(m, lang)
     puid = m.photo[-1].file_unique_id
     if puid == d.get("before_uid"):
         return await m.answer(t(lang, "proof_same"), reply_markup=cancel_kb(lang))
     if await proof_used(puid):
         return await m.answer(t(lang, "proof_dup"), reply_markup=cancel_kb(lang))
-    await state.clear()
+    await storage.clear(state.key)
     await claim_create(m, lang, d["lid"], m.photo[-1].file_id, m.message_id, d.get("before"), d.get("mid_before"),
                        puid, d.get("before_uid"))
 
@@ -2201,12 +2197,12 @@ async def claim_after(m: Message, lang, state: FSMContext):
 async def claim_proof(m: Message, lang, state: FSMContext):
     d = await state.get_data()
     if "lid" not in d:
-        await state.clear()
+        await storage.clear(state.key)
         return await send_menu(m, lang)
     puid = m.photo[-1].file_unique_id
     if await proof_used(puid):
         return await m.answer(t(lang, "proof_dup"), reply_markup=cancel_kb(lang))
-    await state.clear()
+    await storage.clear(state.key)
     await claim_create(m, lang, d["lid"], m.photo[-1].file_id, m.message_id, proof_uid=puid)
 
 
@@ -2237,8 +2233,7 @@ async def claim_answer(c: CallbackQuery, lang, state: FSMContext):
         if used >= lim:
             return await c.answer(t(lang, "dispute_limit", n=used), show_alert=True)
     # The buttons stay on the claim until the reason is sent: if the author cancels, they can still decide.
-    await state.set_state(Reason.text)
-    await state.update_data(cid=cid, amid=c.message.message_id)
+    await storage.set_step(state.key, Reason.text, cid=cid, amid=c.message.message_id)
     await c.message.answer(t(lang, "reason_ask"), reply_markup=cancel_kb(lang))
     await c.answer()
 
@@ -2250,7 +2245,7 @@ async def reason_text(m: Message, lang, state: FSMContext):
         return await m.answer(t(lang, "reason_ask"), reply_markup=cancel_kb(lang))
     d = await state.get_data()
     cid, amid = d.get("cid"), d.get("amid")
-    await state.clear()
+    await storage.clear(state.key)
     row = await db.fetchrow("""update claims set status='disputed', disputed_at=now(), reason=$2
         where id=$1 and status='pending' and receiver=$3 returning giver""", cid, reason, m.from_user.id)
     if amid:  # the claim is decided either way now: remove its buttons
@@ -2307,7 +2302,7 @@ async def support_msg(m: Message, lang, state: FSMContext):
 
 @r.callback_query(F.data == "supdone")
 async def support_done(c: CallbackQuery, lang, state: FSMContext):
-    await state.clear()
+    await storage.clear(state.key)
     await db.execute("update chats set status='closed', updated=now() where uid=$1", c.from_user.id)
     for a in ADMIN_IDS:
         try:
@@ -2363,13 +2358,13 @@ def admin_kb():
 
 @ar.message(Command("admin"))
 async def admin(m, state: FSMContext):
-    await state.clear()
+    await storage.clear(state.key)
     await m.answer(ADMIN_HELP, reply_markup=admin_kb())
 
 
 @ar.callback_query(F.data == "adm")
 async def admin_cb(c: CallbackQuery, state: FSMContext):
-    await state.clear()
+    await storage.clear(state.key)
     await c.message.answer(ADMIN_HELP, reply_markup=admin_kb())
     await c.answer()
 
@@ -2505,7 +2500,7 @@ async def listing_card(lid):
 
 @ar.callback_query(F.data == "adm:cat")
 async def cat_menu(c: CallbackQuery, state: FSMContext):
-    await state.clear()
+    await storage.clear(state.key)
     await last_list(c)
     await c.answer()
 
@@ -2519,7 +2514,7 @@ async def cat_list(c: CallbackQuery):
 
 @ar.callback_query(F.data.regexp(r"^kv:\d+$"))
 async def cat_view(c: CallbackQuery, state: FSMContext):
-    await state.clear()
+    await storage.clear(state.key)
     text, kb = await listing_card(int(c.data[3:]))
     if text is None:
         return await c.answer("Анкету не знайдено", show_alert=True)
@@ -2541,7 +2536,7 @@ async def cat_search(m: Message, state: FSMContext):
     if not q:
         return await m.answer("Надішліть текст для пошуку.")
     rows = await find_listings(q)
-    await state.clear()
+    await storage.clear(state.key)
     if not rows:
         return await m.answer("Нічого не знайдено.", reply_markup=KB(inline_keyboard=[
             [B(text="🔎 Ще раз", callback_data="kq"), B(text="📋 Каталог", callback_data="adm:cat")]]))
@@ -2591,8 +2586,7 @@ async def cat_hide(c: CallbackQuery):
 async def cat_edit_ask(c: CallbackQuery, state: FSMContext):
     _, lid, f = c.data.split(":")
     ask = {"t": "нову назву (до 60 символів)", "d": "новий опис (до 300 символів, «-» щоб очистити)", "l": "нове посилання"}[f]
-    await state.set_state(Adm.ledit)
-    await state.update_data(lid=int(lid), f=f)
+    await storage.set_step(state.key, Adm.ledit, lid=int(lid), f=f)
     await c.message.answer(f"✏️ Надішліть {ask} для анкети #{lid}:", reply_markup=cancel_kb("uk"))
     await c.answer()
 
@@ -2602,7 +2596,7 @@ async def cat_edit_save(m: Message, state: FSMContext):
     d = await state.get_data()
     lid, f = d.get("lid"), d.get("f")
     if not lid or f not in ("t", "d", "l"):
-        await state.clear()
+        await storage.clear(state.key)
         return await m.answer("Сесію редагування втрачено.", reply_markup=admin_kb())
     v = m.text.strip()
     if f == "t":
@@ -2624,7 +2618,7 @@ async def cat_edit_save(m: Message, state: FSMContext):
         await db.execute("update listings set link=$2, chan_id=$3, chan_check=$4 where id=$1 and status<>'deleted'",
                          lid, link, chan_id, ok)
         v = link
-    await state.clear()
+    await storage.clear(state.key)
     await alog(m.from_user.id, "listing_edit", lid, f"{ {'t': 'назва', 'd': 'опис', 'l': 'посилання'}[f] }: {v[:80]}")
     text, kb = await listing_card(lid)
     await m.answer(("Збережено ✅\n\n" + text) if text else "Анкету не знайдено.", reply_markup=kb or admin_kb())
@@ -2697,47 +2691,51 @@ FONT_BOLD = ROOT_DIR / "DejaVuSans-Bold.ttf"
 
 
 async def stats_data():
-    u = await db.fetchrow("""select count(*) total,
-      count(*) filter (where banned) banned,
-      count(*) filter (where created > now()-interval '1 day') n1,
-      count(*) filter (where created > now()-interval '7 days') n7,
-      count(*) filter (where created > now()-interval '30 days') n30,
-      count(*) filter (where last_seen > now()-interval '1 day') a1,
-      count(*) filter (where last_seen > now()-interval '7 days') a7,
-      coalesce(sum(coins) filter (where not banned), 0) coins,
-      count(*) filter (where coins < 0 and not banned) debtors,
-      count(*) filter (where locked and not banned) paused
-      from users""")
-    l = await db.fetchrow("""select count(*) filter (where status='active') active,
-      count(*) filter (where status='hidden') hidden
-      from listings""")
-    e = await db.fetchrow("""select
-      count(*) filter (where kind='view' and created > now()-interval '1 day') v1,
-      count(*) filter (where kind='view' and created > now()-interval '7 days') v7,
-      count(*) filter (where kind='view') vall,
-      count(*) filter (where kind='report' and created > now()-interval '7 days') r7
-      from events""")
-    tx = await db.fetchrow("""select coalesce(sum(delta) filter (where kind='earn'), 0) earn7,
-      count(*) filter (where kind='earn') tasks7,
-      coalesce(-sum(delta) filter (where kind='boost'), 0) boost7,
-      coalesce(sum(delta) filter (where kind in ('admin','invite','start')), 0) gift7
-      from coin_tx where created > now()-interval '7 days'""")
-    held = await db.fetchval("select coalesce(sum(price), 0) from claims where status in ('pending','disputed')")
-    days = await db.fetch("""select date_trunc('day', created) d, count(*) n from users
-      where created > now()-interval '7 days' group by d""")
+    row = await db.fetchrow(f"""with user_totals as (
+        select count(*) total,
+            count(*) filter (where banned) banned,
+            count(*) filter (where created > now()-interval '1 day') n1,
+            count(*) filter (where created > now()-interval '7 days') n7,
+            count(*) filter (where created > now()-interval '30 days') n30,
+            count(*) filter (where last_seen > now()-interval '1 day') a1,
+            count(*) filter (where last_seen > now()-interval '7 days') a7,
+            coalesce(sum(coins) filter (where not banned), 0) coins,
+            count(*) filter (where coins < 0 and not banned) debtors,
+            count(*) filter (where locked and not banned) paused
+        from users
+    ), listing_totals as (
+        select count(*) filter (where status='active') active,
+            count(*) filter (where status='hidden') hidden,
+            count(*) filter (where created > now()-interval '7 days') l7
+        from listings
+    ), event_totals as (
+        select count(*) filter (where kind='view' and created > now()-interval '1 day') v1,
+            count(*) filter (where kind='view' and created > now()-interval '7 days') v7,
+            count(*) filter (where kind='view') vall,
+            count(*) filter (where kind='report' and created > now()-interval '7 days') r7
+        from events
+    ), coin_totals as (
+        select coalesce(sum(delta) filter (where kind='earn'), 0) earn7,
+            count(*) filter (where kind='earn') tasks7,
+            coalesce(-sum(delta) filter (where kind='boost'), 0) boost7,
+            coalesce(sum(delta) filter (where kind in ('admin','invite','start')), 0) gift7
+        from coin_tx where created > now()-interval '7 days'
+    ), signups_by_day as (
+        select date_trunc('day', created)::date d, count(*) n
+        from users where created > now()-interval '7 days' group by d
+    )
+    select user_totals.*, listing_totals.*, event_totals.*, coin_totals.*,
+        (select coalesce(sum(price), 0) from claims where status in ('pending','disputed')) held,
+        (select jsonb_object_agg(category, n) from ({CAT_COUNTS_SQL}) category_counts) cats,
+        (select jsonb_object_agg(to_char(d, 'YYYY-MM-DD'), n) from signups_by_day) days
+    from user_totals cross join listing_totals cross join event_totals cross join coin_totals""")
+    result = dict(row)
     today = datetime.now(timezone.utc).date()
-    by_day = {x["d"].date(): x["n"] for x in days}
+    by_day = json.loads(result["days"] or "{}")
     week = [today - timedelta(days=i) for i in range(6, -1, -1)]
-    return {
-        "total": u["total"], "banned": u["banned"], "n1": u["n1"], "n7": u["n7"], "n30": u["n30"],
-        "a1": u["a1"], "a7": u["a7"], "active": l["active"], "hidden": l["hidden"],
-        "l7": await db.fetchval("select count(*) from listings where created > now()-interval '7 days'"),
-        "cats": await cat_counts(),
-        "v1": e["v1"], "v7": e["v7"], "vall": e["vall"], "r7": e["r7"],
-        "days": [(d.strftime("%d.%m"), by_day.get(d, 0)) for d in week],
-        "coins": u["coins"], "held": held, "debtors": u["debtors"], "paused": u["paused"],
-        "earn7": tx["earn7"], "tasks7": tx["tasks7"], "boost7": tx["boost7"], "gift7": tx["gift7"],
-    }
+    result["days"] = [(d.strftime("%d.%m"), by_day.get(d.isoformat(), 0)) for d in week]
+    result["cats"] = json.loads(result["cats"] or "{}")
+    return result
 
 
 def coins_text(s):
@@ -2836,7 +2834,7 @@ def render_stats(s):
 async def stats(c: CallbackQuery):
     s = await stats_data()
     try:
-        png = render_stats(s)
+        png = await asyncio.to_thread(render_stats, s)
         await c.message.answer_photo(BufferedInputFile(png, filename="stats.png"), caption=coins_text(s), reply_markup=admin_kb())
     except Exception:
         log.exception("stats image failed, sending text instead")
@@ -2912,8 +2910,7 @@ async def setting_ask(c: CallbackQuery, state: FSMContext):
     k = c.data[3:]
     if k not in SET_NAMES:
         return await c.answer()
-    await state.set_state(Adm.val)
-    await state.update_data(key=k)
+    await storage.set_step(state.key, Adm.val, key=k)
     await c.message.answer(f"Надішліть нове значення для «{SET_NAMES[k]}» (або «-», щоб очистити):",
                            reply_markup=cancel_kb("uk"))
     await c.answer()
@@ -2923,7 +2920,7 @@ async def setting_ask(c: CallbackQuery, state: FSMContext):
 async def setting_save(m, state: FSMContext):
     k = (await state.get_data()).get("key")
     if k not in SET_NAMES:
-        await state.clear()
+        await storage.clear(state.key)
         return await m.answer("Сесію налаштування втрачено, відкрийте її знову.", reply_markup=admin_kb())
     v = "" if m.text.strip() == "-" else m.text.strip()
     if k in NUM_KEYS and not v.isdigit():
@@ -2938,7 +2935,7 @@ async def setting_save(m, state: FSMContext):
         return await m.answer("Не більше 30 днів.")
     await set_setting(k, v)
     await alog(m.from_user.id, "setting", k, v[:100] or "(порожньо)")
-    await state.clear()
+    await storage.clear(state.key)
     await m.answer("Збережено ✅", reply_markup=admin_kb())
 
 
@@ -3024,7 +3021,7 @@ async def resume_broadcasts(bot):
 @ar.callback_query(F.data == "bc:go")
 async def bc_go(c: CallbackQuery, state: FSMContext):
     text = (await state.get_data()).get("text")
-    await state.clear()
+    await storage.clear(state.key)
     if not text:
         return await c.answer("Немає тексту")
     if await db.fetchval("select exists(select 1 from broadcasts where status='running')"):
@@ -3108,8 +3105,7 @@ async def chat_open(c: CallbackQuery):
 @ar.callback_query(F.data.regexp(r"^chw:\d+$"))
 async def chat_write(c: CallbackQuery, state: FSMContext):
     uid = int(c.data[4:])
-    await state.set_state(Adm.chat)
-    await state.update_data(uid=uid)
+    await storage.set_step(state.key, Adm.chat, uid=uid)
     await c.message.answer(f"✍️ Пишіть повідомлення для <code>{uid}</code>: текст, фото, відео чи файл. "
                            f"Кожне піде користувачу з кнопкою «Відповісти». «🚪 Вийти» — завершити.",
                            reply_markup=chat_kb(uid))
@@ -3120,7 +3116,7 @@ async def chat_write(c: CallbackQuery, state: FSMContext):
 async def chat_send(m: Message, state: FSMContext):
     uid = (await state.get_data()).get("uid")
     if not uid:
-        await state.clear()
+        await storage.clear(state.key)
         return await m.answer("Чат не обрано.", reply_markup=admin_kb())
     lang = await user_lang(uid)
     support_open = await db.fetchval("select status='open' from chats where uid=$1", uid)
@@ -3248,7 +3244,7 @@ async def users_find(m: Message, state: FSMContext):
     if not rows:
         return await m.answer("Нікого не знайдено. Спробуйте ще раз або натисніть «🚪 Адмін-панель».", reply_markup=users_kb([]))
     if len(rows) == 1:
-        await state.clear()
+        await storage.clear(state.key)
         text, kb = await user_card(rows[0]["id"], m.from_user.id)
         return await m.answer(text, reply_markup=kb)
     await m.answer("Знайдено кілька, оберіть:", reply_markup=users_kb(rows))
@@ -3268,7 +3264,7 @@ async def user_info(m: Message, command: CommandObject):
 @ar.callback_query(F.data.regexp(r"^uc:\d+$"))
 async def user_card_cb(c: CallbackQuery, state: FSMContext):
     if await state.get_state() == Adm.find.state:
-        await state.clear()
+        await storage.clear(state.key)
     await show_card(c, int(c.data[3:]))
 
 
@@ -3305,8 +3301,7 @@ async def user_notify_toggle(c: CallbackQuery):
 @ar.callback_query(F.data.regexp(r"^uq:\d+$"))
 async def user_custom_ask(c: CallbackQuery, state: FSMContext):
     uid = int(c.data[3:])
-    await state.set_state(Adm.coins)
-    await state.update_data(uid=uid)
+    await storage.set_step(state.key, Adm.coins, uid=uid)
     await c.message.answer(f"✏️ Надішліть суму для <code>{uid}</code> і, за бажанням, причину. Приклади:\n"
                            f"<code>+20 бонус за активність</code>\n<code>-3 фейкові скріни</code>\n\n"
                            f"Причину користувач побачить, якщо сповіщення увімкнено.", reply_markup=cancel_kb("uk"))
@@ -3320,7 +3315,7 @@ async def user_custom_save(m: Message, state: FSMContext):
     if not uid or not mt or int(mt.group(1)) == 0:
         return await m.answer("Формат: <code>+20 причина</code> або <code>-3</code>. Сума не може бути 0.",
                               reply_markup=cancel_kb("uk"))
-    await state.clear()
+    await storage.clear(state.key)
     d, note = int(mt.group(1)), (mt.group(2) or "").strip()[:200] or None
     ok = await admin_adjust(m.bot, m.from_user.id, uid, d, note)
     text, kb = await user_card(uid, m.from_user.id)
