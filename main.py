@@ -689,8 +689,12 @@ async def log_event(uid, kind):
     await db.execute("insert into events(uid, kind) values($1, $2)", uid, kind)
 
 
+CAT_COUNTS_SQL = f"""select l.category, count(*) n
+    from listings l join users u on u.id=l.owner where {VISIBLE} group by l.category"""
+
+
 async def cat_counts():
-    rows = await db.fetch(f"select l.category, count(*) n from listings l join users u on u.id=l.owner where {VISIBLE} group by l.category")
+    rows = await db.fetch(CAT_COUNTS_SQL)
     return {x["category"]: x["n"] for x in rows}
 
 
@@ -1643,9 +1647,13 @@ async def new_not_text(m: Message, lang):
 # --- catalog ---
 @r.callback_query(F.data == "cat", flags={"navigation_feedback": True})
 async def cat(c: CallbackQuery, lang):
-    if not await db.fetchval("select rules_ok from users where id=$1", c.from_user.id):
+    rows = await db.fetch(f"""select viewer.rules_ok, counts.category, counts.n
+        from users viewer left join lateral (
+            select * from ({CAT_COUNTS_SQL}) totals where viewer.rules_ok
+        ) counts on true where viewer.id=$1""", c.from_user.id)
+    if not rows or not rows[0]["rules_ok"]:
         return await screen(c, "rules", await rules_caption(lang), rules_kb(lang))
-    counts = await cat_counts()
+    counts = {row["category"]: row["n"] for row in rows if row["category"] is not None}
     await screen(c, "catalog", t(lang, "cat_head"), cat_kb(lang, lambda k: f"p:{k}:0", counts))
 
 
@@ -1806,7 +1814,8 @@ async def listing_view(x, lang, free, p=0, n=1):
 
 
 async def my_rows(uid):
-    return await db.fetch("select * from listings where owner=$1 and status<>'deleted' order by id desc", uid)
+    return await db.fetch("""select l.*, (select coalesce(free_coins($1), 0)) free
+        from listings l where owner=$1 and status<>'deleted' order by id desc""", uid)
 
 
 async def show_my(c, lang, p=0, lid=None):
@@ -1819,7 +1828,7 @@ async def show_my(c, lang, p=0, lid=None):
     if lid is not None:
         p = next((i for i, x in enumerate(rows) if x["id"] == lid), p)
     p = max(0, min(p, len(rows) - 1))
-    text, kb = await listing_view(rows[p], lang, await free_coins(uid), p, len(rows))
+    text, kb = await listing_view(rows[p], lang, rows[p]["free"], p, len(rows))
     await screen(c, "my", text, kb)
 
 
