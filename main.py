@@ -831,15 +831,21 @@ async def claim_block_reason(uid, x, lang):
     return None
 
 
-async def owner_stats(uid):
-    """How often the owner approves (confirms by hand) versus declines (opens a dispute)."""
-    r = await db.fetchrow("""select
-        count(*) filter (where status='confirmed' and disputed_at is null and not auto and not verified) ok,
-        count(*) filter (where disputed_at is not null) nope
-        from claims where receiver=$1""", uid)
+OWNER_STATS_SQL = """select
+    count(*) filter (where status='confirmed' and disputed_at is null and not auto and not verified) ok,
+    count(*) filter (where disputed_at is not null) nope
+    from claims where receiver=$1"""
+
+
+def approval_stats(r):
     total = r["ok"] + r["nope"]
     return {"ok": r["ok"], "nope": r["nope"], "total": total,
             "pct": round(100 * r["ok"] / total) if total else None}
+
+
+async def owner_stats(uid):
+    """How often the owner approves by hand versus opening a dispute."""
+    return approval_stats(await db.fetchrow(OWNER_STATS_SQL, uid))
 
 
 async def claim_card(cid):
@@ -1234,8 +1240,9 @@ async def rules_caption(lang):
 
 
 async def rating_text(uid, lang):
-    u = await db.fetchrow("select coins, rating, fakes, free_coins(id) f from users where id=$1", uid)
-    s = await owner_stats(uid)
+    u = await db.fetchrow(f"""select coins, rating, fakes, free_coins(id) f, stats.ok, stats.nope
+        from users cross join ({OWNER_STATS_SQL}) stats where id=$1""", uid)
+    s = approval_stats(u)
     pct = t(lang, "pct_fmt", p=s["pct"], n=s["total"]) if s["total"] else t(lang, "pct_none")
     return t(lang, "rt_main", c=u["coins"], f=u["f"], r=u["rating"], p=pct, fk=u["fakes"])
 
@@ -1496,9 +1503,11 @@ r = Router()
 r.callback_query.middleware(NavigationFeedback())
 
 
-async def send_menu(target, lang, text=None, img="welcome"):
+async def send_menu(target, lang, text=None, img="welcome", *, balance=None):
     uid = target.from_user.id
-    body = t(lang, "menu", f=await free_coins(uid))
+    if balance is None:
+        balance = await free_coins(uid)
+    body = t(lang, "menu", f=balance)
     if text:
         body = f"{text}\n\n{body}"
     await screen(target, img, body, menu_kb(lang, uid in ADMIN_IDS))
@@ -1533,19 +1542,22 @@ async def lang_choose(c: CallbackQuery):
     await screen(c, "lang", t("ru", "choose"), lang_kb())
 
 
-@r.callback_query(F.data.startswith("sl:"))
+@r.callback_query(F.data.startswith("sl:"), flags={"navigation_feedback": True})
 async def lang_set(c: CallbackQuery):
     lang, uid = c.data[3:], c.from_user.id
     if lang in LANGS:
-        first = await db.fetchval("select lang is null from users where id=$1", uid)
-        await db.execute("update users set lang=$2 where id=$1", uid, lang)
+        row = await db.fetchrow("""with previous as materialized (
+                select lang from users where id=$1 for update
+            )
+            update users as u set lang=$2 from previous where u.id=$1
+            returning coalesce(free_coins(u.id), 0) f,
+                case when previous.lang is null then (
+                    select delta from coin_tx where uid=$1 and kind='start' order by id limit 1
+                ) end bonus""", uid, lang)
         seen_set(uid, lang=lang)
-        await send_menu(c, lang)
-        if first:
-            bonus = await db.fetchval("select delta from coin_tx where uid=$1 and kind='start' order by id limit 1", uid)
-            if bonus:
-                await notify(c.bot, uid, "n_start", n=bonus)
-    await c.answer()
+        await send_menu(c, lang, balance=row["f"])
+        if row["bonus"]:
+            await notify(c.bot, uid, "n_start", n=row["bonus"])
 
 
 # --- create listing (needs at least one free coin) ---
@@ -1556,14 +1568,17 @@ def no_coins_kb(lang):
 
 @r.callback_query(F.data == "new")
 async def new(c: CallbackQuery, lang, state: FSMContext):
-    await state.clear()
-    f = await free_coins(c.from_user.id)
+    await storage.clear(state.key)
+    mx = await num("listings_max")
+    row = await db.fetchrow("""with balance as materialized (select coalesce(free_coins($1), 0) f)
+        select f, case when $2::boolean and f >= 1 then (
+            select count(*) from listings where owner=$1 and status in ('active','hidden')
+        ) else 0 end listing_count from balance""", c.from_user.id, bool(mx))
+    f = row["f"]
     if f < 1:
         await screen(c, "nocoins", t(lang, "no_coins_new", f=f), no_coins_kb(lang))
         return await c.answer()
-    mx = await num("listings_max")
-    if mx and await db.fetchval("select count(*) from listings where owner=$1 and status in ('active','hidden')",
-                                c.from_user.id) >= mx:
+    if mx and row["listing_count"] >= mx:
         return await c.answer(t(lang, "listings_max", n=mx), show_alert=True)
     await screen(c, "new", t(lang, "new_head"), cat_kb(lang, lambda k: "nc:" + k))
     await c.answer()
