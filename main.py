@@ -16,7 +16,7 @@ from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.storage.base import BaseStorage
 from aiogram.exceptions import TelegramAPIError, TelegramBadRequest, TelegramForbiddenError, TelegramRetryAfter
 from aiogram.types import (BufferedInputFile, CallbackQuery, FSInputFile, InlineKeyboardButton as B,
-                           InlineKeyboardMarkup as KB, InputMediaPhoto, Message)
+                           InlineKeyboardMarkup as KB, InputMediaPhoto, Message, Update)
 from aiogram.webhook.aiohttp_server import SimpleRequestHandler, setup_application
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -1279,7 +1279,7 @@ def menu_kb(lang, is_admin=False):
 ROOT_DIR = Path(__file__).parent
 IMG_DIRS = [ROOT_DIR / "img", ROOT_DIR]  # img/ first; images next to main.py keep working
 _file_ids = {}
-_callback_timing = ContextVar("callback_timing", default=None)
+_screen_timing = ContextVar("screen_timing", default=None)
 
 
 def find_img(name):
@@ -1308,7 +1308,7 @@ async def send_screen(bot, chat_id, name, text, kb=None):
 
 
 async def screen(event, name, text, kb=None):
-    timing = _callback_timing.get() if isinstance(event, CallbackQuery) else None
+    timing = _screen_timing.get()
     started = time.monotonic()
     if timing is not None:
         timing.setdefault("before_screen_ms", round(1000 * (started - timing["started"])))
@@ -1364,11 +1364,11 @@ SEEN_TTL = 300  # last_seen is written at most once per 5 minutes per user
 class CallbackTiming(BaseMiddleware):
     async def __call__(self, handler, event, data):
         timing = {"started": time.monotonic()}
-        token = _callback_timing.set(timing)
+        token = _screen_timing.set(timing)
         try:
             return await handler(event, data)
         finally:
-            _callback_timing.reset(token)
+            _screen_timing.reset(token)
             elapsed = round(1000 * (time.monotonic() - timing["started"]))
             if elapsed >= 500:
                 action = (event.data or "").partition(":")[0]
@@ -1505,10 +1505,19 @@ async def send_menu(target, lang, text=None, img="welcome"):
 
 
 @r.message(CommandStart())
-async def start(m, lang, state: FSMContext):
-    await state.clear()
-    w = await setting("welcome_" + lang)
-    await send_menu(m, lang, w or t(lang, "welcome"))
+async def start(m, lang, state: FSMContext, event_update: Update):
+    timing = {"started": time.monotonic()}
+    token = _screen_timing.set(timing)
+    welcome_cached = "welcome" in _file_ids
+    try:
+        await storage.clear(state.key)
+        w = await setting("welcome_" + lang)
+        await send_menu(m, lang, w or t(lang, "welcome"))
+    finally:
+        _screen_timing.reset(token)
+        log.info("start timing update_id=%s handler_ms=%s before_screen_ms=%s screen_ms=%s welcome_cached=%s",
+                 event_update.update_id, round(1000 * (time.monotonic() - timing["started"])),
+                 timing.get("before_screen_ms", "-"), timing.get("screen_ms", "-"), welcome_cached)
 
 
 @r.message(Command("cancel"))
