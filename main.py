@@ -1297,6 +1297,8 @@ async def screen(event, name, text, kb=None):
     try:
         if path and fits and msg.photo:
             fid = _file_ids.get(name)
+            if fid == msg.photo[-1].file_id:
+                return await msg.edit_caption(caption=text, reply_markup=kb)
             res = await msg.edit_media(InputMediaPhoto(media=fid or FSInputFile(path), caption=text), reply_markup=kb)
             if not fid and res is not True:
                 _file_ids[name] = res.photo[-1].file_id
@@ -1600,25 +1602,35 @@ async def show_page(c, lang, cat_, p):
     cond += (f" and not exists (select 1 from skips s where s.uid=${n_uid} and s.listing_id=l.id)"
              f" and not exists (select 1 from claims cl where cl.giver=${n_uid} and cl.listing_id=l.id and cl.status <> 'expired')")
     ulim = await num("unsub_limit")
-    if ulim and await db.fetchval("select unsubs from users where id=$1", c.from_user.id) >= ulim:
-        cond += " and l.category <> 'channel' and l.chan_id is null"  # subscription tasks are closed for serial unsubscribers
-    n = await db.fetchval(f"select count(*) from listings l join users u on u.id=l.owner where {cond}", *args)
-    if not n:
-        await screen(c, "empty", t(lang, "empty"), home_kb())
-        return await c.answer()
-    p = max(0, min(int(p), n - 1))
+    if ulim:
+        args.append(ulim)
+        cond += (f" and ((select unsubs from users where id=${n_uid}) < ${len(args)}"
+                 " or (l.category <> 'channel' and l.chan_id is null))")
+    args.append(max(0, p) + 1)
+    # Select the requested card and its totals from the same database snapshot.
     x = await db.fetchrow(
-        f"""select l.*, u.username, u.rating, coalesce(l.boosted_until > now(), false) boosted
-            from listings l join users u on u.id=l.owner where {cond}
-            order by boosted desc, l.price desc, l.updated desc, l.id offset {p} limit 1""", *args)
-    if not x:  # the listing disappeared between the two queries
-        if p:
-            return await show_page(c, lang, cat_, 0)
+        f"""with visible as (
+                select l.*, u.username, u.rating, coalesce(l.boosted_until > now(), false) boosted
+                from listings l join users u on u.id=l.owner where {cond}
+            ), ranked as (
+                select visible.*, count(*) over () as page_total,
+                       row_number() over (order by boosted desc, price desc, updated desc, id) as page_number
+                from visible
+            )
+            select card.*, stats.ok, stats.nope
+            from ranked card
+            cross join lateral (
+                select count(*) filter (where status='confirmed' and disputed_at is null and not auto and not verified) ok,
+                       count(*) filter (where disputed_at is not null) nope
+                from claims where receiver=card.owner
+            ) stats
+            where card.page_number = least(${len(args)}::bigint, card.page_total)""", *args)
+    if not x:
         await screen(c, "empty", t(lang, "empty"), home_kb())
         return await c.answer()
-    await log_event(c.from_user.id, "view")
-    s = await owner_stats(x["owner"])
-    pct = t(lang, "pct_fmt", p=s["pct"], n=s["total"]) if s["total"] else t(lang, "pct_none")
+    p, n = x["page_number"] - 1, x["page_total"]
+    total = x["ok"] + x["nope"]
+    pct = t(lang, "pct_fmt", p=round(100 * x["ok"] / total), n=total) if total else t(lang, "pct_none")
     shots = t(lang, "shots_bot") if x["chan_check"] else (t(lang, "shots_2") if x["proof_mode"] == 2 else t(lang, "shots_1"))
     reward = calc_reward(x["price"], await num("fee_pct"))
     info = t(lang, "card_info", n=reward, r=x["rating"], p=pct, s=shots)
@@ -1648,7 +1660,7 @@ async def show_page(c, lang, cat_, p):
         nav.append(B(text="▶️", callback_data=f"p:{cat_}:{p + 1}"))
     kb = KB(inline_keyboard=rows + [nav, [B(text="🏠", callback_data="menu")]])
     await screen(c, "browse", text, kb)
-    await c.answer()
+    await asyncio.gather(c.answer(), log_event(c.from_user.id, "view"))
 
 
 @r.callback_query(F.data.startswith("p:"))
