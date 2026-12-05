@@ -135,14 +135,13 @@ T = {
                          "✅ Адміністратор закрив питання. Якщо потрібно, напишіть знову.",
                          "✅ An admin closed the issue. Write again if needed."),
     "b_tasks": ("📋 Мои задания", "📋 Мої завдання", "📋 My tasks"),
-    "tasks_head": ("📋 <b>Мои задания</b>\n\nЗдесь видно, что вы уже сделали и что ждёт подтверждения автора.",
-                   "📋 <b>Мої завдання</b>\n\nТут видно, що ви вже зробили і що чекає підтвердження автора.",
-                   "📋 <b>My tasks</b>\n\nSee what you have already done and what is waiting for the author's confirmation."),
+    "tasks_head": ("📋 <b>Мои задания</b>\n\nОткройте заявку, чтобы узнать её статус и сроки.",
+                   "📋 <b>Мої завдання</b>\n\nВідкрийте заявку, щоб побачити її статус і строки.",
+                   "📋 <b>My tasks</b>\n\nOpen a claim to see its status and deadlines."),
     "tk_pending": ("⏳ На просмотре у заказчика", "⏳ На перегляді у замовника", "⏳ Waiting for the author"),
     "tk_done": ("✅ Выполнено", "✅ Виконано", "✅ Done"),
     "tk_rejected": ("❌ Не засчитано", "❌ Не зараховано", "❌ Not counted"),
     "tk_empty": ("—", "—", "—"),
-    "tk_more": ("… ещё {n}", "… ще {n}", "… {n} more"),
     "b_cancel": ("❌ Отменить", "❌ Відмінити", "❌ Cancel"),
     "open_link": ("🔗 Открыть ссылку", "🔗 Відкрити посилання", "🔗 Open link"),
     "b_skip": ("⏭ Пропустить", "⏭ Пропустити", "⏭ Skip"),
@@ -379,6 +378,40 @@ T = {
     "how_sub": ("\n📢 Подписки на каналы проверяет бот (если он админ канала): оплата сразу. Отписка в течение {d} дн.: монеты снимаются, штраф −{p} 🪙, автору возвращается оплата.",
                 "\n📢 Підписки на канали перевіряє бот (якщо він адмін каналу): оплата одразу. Відписка протягом {d} дн.: монети знімаються, штраф −{p} 🪙, автору повертається оплата.",
                 "\n📢 The bot checks channel subscriptions (if it is an admin of the channel): paid at once. Unsubscribing within {d} days: coins are taken back, penalty −{p} 🪙, the payment returns to the author."),
+    "draft_head": ("👀 Предпросмотр анкеты", "👀 Попередній перегляд анкети", "👀 Listing preview"),
+    "draft_price": ("Оплата: {p} 🪙 за задание. Анкета появится в каталоге после публикации.", "Оплата: {p} 🪙 за завдання. Анкета з’явиться в каталозі після публікації.", "Payment: {p} 🪙 per task. The listing appears in the catalog when you publish it."),
+    "b_publish": ("✅ Опубликовать", "✅ Опублікувати", "✅ Publish"),
+    "draft_old": ("Этот предпросмотр больше не актуален.", "Цей попередній перегляд уже неактуальний.", "This preview is no longer current."),
+    "draft_no_coins": ("Для публикации нужна хотя бы 1 🪙 свободная. Черновик сохранён.",
+                       "Для публікації потрібна хоча б 1 🪙 вільна. Чернетку збережено.",
+                       "You need at least 1 🪙 available to publish. Your draft is saved."),
+    "edit_title": ("✏️ Название", "✏️ Назва", "✏️ Title"),
+    "edit_desc": ("✏️ Описание", "✏️ Опис", "✏️ Description"),
+    "edit_link": ("✏️ Ссылка", "✏️ Посилання", "✏️ Link"),
+    "ask_title": ("Отправьте название (до 60 символов).", "Надішліть назву (до 60 символів).", "Send the title (up to 60 characters)."),
+    "ask_desc": ("Отправьте описание (до 300 символов) или «-», чтобы очистить его.", "Надішліть опис (до 300 символів) або «-», щоб очистити його.", "Send the description (up to 300 characters), or “-” to clear it."),
+    "ask_link": ("Отправьте новую реферальную ссылку.", "Надішліть нове реферальне посилання.", "Send the new referral link."),
+    "mine_button": ("📋 К моим анкетам", "📋 До моїх анкет", "📋 Back to my listings"),
+    "owner_pause": ("⏸ Поставить на паузу", "⏸ Поставити на паузу", "⏸ Pause"),
+    "owner_resume": ("▶️ Снять с паузы", "▶️ Зняти з паузи", "▶️ Resume"),
+    "owner_paused": ("⏸ Пауза владельца", "⏸ Пауза власника", "⏸ Paused by owner"),
+    "listing_uneditable": ("Эта анкета сейчас недоступна для изменений.", "Ця анкета зараз недоступна для змін.", "This listing cannot be changed right now."),
+    "listing_link_busy": ("Ссылку можно изменить, когда открытые заявки будут рассмотрены.", "Посилання можна змінити, коли відкриті заявки розглянуть.", "The link can be changed after the open claims are resolved."),
+    "listing_edited": ("✅ Анкета обновлена.", "✅ Анкету оновлено.", "✅ Listing updated."),
+    "task_id": ("Заявка #{n}", "Заявка №{n}", "Claim #{n}"),
+    "task_disputed": ("⚖️ На рассмотрении администратора", "⚖️ На розгляді адміністратора", "⚖️ Waiting for an administrator"),
+    "task_watching": ("🔎 Подписка под наблюдением", "🔎 Підписка під наглядом", "🔎 Subscription under review"),
+    "task_expired": ("⌛ Срок заявки истёк", "⌛ Строк заявки минув", "⌛ Claim expired"),
+    "task_retry": ("Проверка прервалась. Если анкета доступна, задание можно выполнить заново.", "Перевірка перервалася. Якщо анкета доступна, завдання можна виконати знову.", "The check was interrupted. If the listing is available, you can retry the task."),
+    "task_missing": ("Заявка не найдена.", "Заявку не знайдено.", "Claim not found."),
+    "task_created": ("Подана: {date}", "Подана: {date}", "Submitted: {date}"),
+    "task_author_due": ("Ожидаемый срок проверки автором: {date}", "Очікуваний строк перевірки автором: {date}", "Expected author review deadline: {date}"),
+    "task_admin_due": ("Срок рассмотрения спора: {date}", "Строк розгляду спору: {date}", "Dispute review deadline: {date}"),
+    "task_watch_due": ("Плановое окончание наблюдения: {date}", "Заплановане завершення нагляду: {date}", "Scheduled end of the subscription watch: {date}"),
+    "task_reserved": ("Зарезервировано у автора: {n} 🪙", "Зарезервовано в автора: {n} 🪙", "Reserved from the author: {n} 🪙"),
+    "task_paid_amount": ("Начислено: {n} 🪙", "Нараховано: {n} 🪙", "Paid: {n} 🪙"),
+    "task_reason": ("Причина спора: {reason}", "Причина спору: {reason}", "Dispute reason: {reason}"),
+    "tx_listing_ref": ("анкета #{n}", "анкета №{n}", "listing #{n}"),
 }
 
 # Coin transaction labels for the history screens
@@ -654,7 +687,14 @@ create table if not exists admin_log(id bigserial primary key, admin_id bigint n
 create index if not exists admin_log_id on admin_log(id desc);
 """
 
-MIGRATIONS = [M1_BASE, M2_COINS, M3_SAFETY, M4_WATCH]
+M5_LISTINGS = """
+alter table listings add column if not exists owner_paused boolean not null default false;
+alter table coin_tx add column if not exists listing_id int;
+create index if not exists listings_owner_live on listings(owner, id desc) where status<>'deleted';
+create index if not exists claims_giver_history on claims(giver, created desc, id desc);
+"""
+
+MIGRATIONS = [M1_BASE, M2_COINS, M3_SAFETY, M4_WATCH, M5_LISTINGS]
 
 
 async def migrate():
@@ -672,7 +712,7 @@ async def migrate():
 
 
 # Listing is visible in the catalog when it is active, the owner is not banned and has enough free coins.
-VISIBLE = "l.status='active' and not u.banned and free_coins(l.owner) >= l.price"
+VISIBLE = "l.status='active' and not l.owner_paused and not u.banned and free_coins(l.owner) >= l.price"
 
 
 async def ban_user(uid):
@@ -717,11 +757,11 @@ async def free_coins(uid, con=None):
     return await (con or db).fetchval("select free_coins($1)", uid) or 0
 
 
-async def add_coins(con, uid, delta, kind, claim_id=None, admin_id=None, note=None):
+async def add_coins(con, uid, delta, kind, claim_id=None, admin_id=None, note=None, *, listing_id=None):
     """Changes coins and writes the journal entry. Pass a connection to keep it inside a transaction."""
     await con.execute("update users set coins = coins + $2 where id=$1", uid, delta)
-    await con.execute("insert into coin_tx(uid, delta, kind, claim_id, admin_id, note) values($1,$2,$3,$4,$5,$6)",
-                      uid, delta, kind, claim_id, admin_id, note)
+    await con.execute("insert into coin_tx(uid, delta, kind, claim_id, admin_id, note, listing_id) values($1,$2,$3,$4,$5,$6,$7)",
+                      uid, delta, kind, claim_id, admin_id, note, listing_id)
 
 
 async def invite_due(con, uid, need):
@@ -771,7 +811,7 @@ async def notify(bot, uid, key, cat=None, kb=None, img=None, **kw):
 async def refresh_owner(uid, bot=None):
     """Tracks whether all of the owner's listings are paused (not enough free coins) and tells the owner once per change."""
     r = await db.fetchrow("""select u.locked, free_coins(u.id) f,
-        (select min(price) from listings l where l.owner=u.id and l.status='active') minp
+        (select min(price) from listings l where l.owner=u.id and l.status='active' and not l.owner_paused) minp
         from users u where u.id=$1""", uid)
     if not r:
         return
@@ -790,6 +830,18 @@ async def refresh_owner(uid, bot=None):
 
 # ---------- CLAIMS: reserve, confirm, reject ----------
 class _NoCoins(Exception):
+    pass
+
+
+class _ListingUnavailable(Exception):
+    pass
+
+
+class _DuplicateLink(Exception):
+    pass
+
+
+class _ListingLimit(Exception):
     pass
 
 
@@ -854,41 +906,47 @@ async def owner_state(uid, bot):
     await refresh_owner(uid, bot)
     r = await db.fetchrow("select locked, free_coins(id) f from users where id=$1", uid)
     if r and not r["locked"] and r["f"] == 1 and await db.fetchval(
-            "select exists(select 1 from listings where owner=$1 and status='active')", uid):
+            "select exists(select 1 from listings where owner=$1 and status='active' and not owner_paused)", uid):
         await notify(bot, uid, "n_low", cat="coins", f=1)
 
 
-async def apply_confirmed(bot, cid, auto=False, forced=False, verified=False):
-    """Pays for a task: the author's reserved coins go to the executor (minus the bot fee).
-    Guarded by status, so a double tap or a race cannot pay twice. forced = decided by an admin in a dispute."""
-    fee, bonus, need = await num("fee_pct"), await num("invite_bonus"), max(1, await num("invite_tasks"))
+async def payment_settings():
+    return await num("fee_pct"), await num("invite_bonus"), max(1, await num("invite_tasks"))
+
+
+async def confirm_claim_in_transaction(con, cid, fee, bonus, need, *, auto=False, watch_days=None):
+    """Confirm the matching claim and record the payout using the caller's transaction."""
+    verified = watch_days is not None
+    wd = watch_days or 0
+    row = await con.fetchrow("""update claims set status='confirmed', decided=now(), auto=$2,
+            watch_until = case when $4 > 0 then now() + make_interval(days => $4) end,
+            watch_checked = case when $4 > 0 then now() end,
+            watch_done = not ($4 > 0)
+        where id=$1 and status in ('pending','disputed') and verified=$3
+        returning giver, receiver, price, listing_id""", cid, auto, verified, wd)
+    if not row:
+        return None
+    g, rc, price = row["giver"], row["receiver"], row["price"]
+    reward = calc_reward(price, fee)
+    title = await con.fetchval("select title from listings where id=$1", row["listing_id"]) or "—"
+    await con.execute("update claims set reward=$2 where id=$1", cid, reward)
+    await add_coins(con, rc, -price, "pay", cid)
+    await add_coins(con, g, reward, "earn", cid)
+    await con.execute("update users set rating=rating+1 where id=$1", g)
     inviter = None
-    wd = await num("watch_days") if verified else 0  # verified = the bot checked the subscription; it keeps watching for wd days
-    async with db.acquire() as con:
-        async with con.transaction():
-            row = await con.fetchrow("""update claims set status='confirmed', decided=now(), auto=$2, verified=$3,
-                    watch_until = case when $4 > 0 then now() + make_interval(days => $4) end,
-                    watch_checked = case when $4 > 0 then now() end,
-                    watch_done = not ($4 > 0)
-                where id=$1 and status in ('pending','disputed') returning giver, receiver, price, listing_id""",
-                                     cid, auto, verified, wd)
-            if not row:
-                return False
-            g, rc, price = row["giver"], row["receiver"], row["price"]
-            reward = calc_reward(price, fee)
-            title = await con.fetchval("select title from listings where id=$1", row["listing_id"]) or "—"
-            await con.execute("update claims set reward=$2 where id=$1", cid, reward)
-            await add_coins(con, rc, -price, "pay", cid)
-            await add_coins(con, g, reward, "earn", cid)
-            await con.execute("update users set rating=rating+1 where id=$1", g)
-            if bonus > 0:
-                inviter = await invite_due(con, g, need)
-                # the guarded update makes sure the bonus is paid once, even if two confirmations race
-                if inviter and await con.fetchval(
-                        "update users set invite_paid=true where id=$1 and not invite_paid returning id", g):
-                    await add_coins(con, inviter, bonus, "invite", cid)
-                else:
-                    inviter = None
+    if bonus > 0:
+        inviter = await invite_due(con, g, need)
+        if inviter and await con.fetchval(
+                "update users set invite_paid=true where id=$1 and not invite_paid returning id", g):
+            await add_coins(con, inviter, bonus, "invite", cid)
+        else:
+            inviter = None
+    return g, rc, price, reward, title, inviter
+
+
+async def notify_confirmed(bot, payment, bonus, *, auto=False, forced=False, verified=False):
+    """Notify users only after the payment transaction has committed."""
+    g, rc, price, reward, title, inviter = payment
     if not verified:  # a verified executor sees the result on the screen of the claim itself
         await notify(bot, g, "claim_ok", cat=None if forced else "claims", t=esc(title), n=reward, f=await free_coins(g))
     lang_rc = await user_lang(rc)
@@ -900,6 +958,17 @@ async def apply_confirmed(bot, cid, auto=False, forced=False, verified=False):
         await refresh_owner(inviter, bot)
     await refresh_owner(g, bot)
     await owner_state(rc, bot)
+
+
+async def apply_confirmed(bot, cid, auto=False, forced=False):
+    """Pay for a claim handled by an author, moderator or the ordinary expiry job."""
+    fee, bonus, need = await payment_settings()
+    async with db.acquire() as con:
+        async with con.transaction():
+            payment = await confirm_claim_in_transaction(con, cid, fee, bonus, need, auto=auto)
+    if payment is None:
+        return False
+    await notify_confirmed(bot, payment, bonus, auto=auto, forced=forced)
     return True
 
 
@@ -971,13 +1040,21 @@ async def claims_expiry(bot):
     """Reminds the author two hours before the deadline, auto-counts unanswered claims,
     closes disputes nobody decided within 7 days (the reserve goes back to the author). Runs hourly."""
     try:
+        # Only old code can leave a verified claim pending after committing. Release its reserve
+        # and let the user retry the Telegram check. Allow time for the old instance to finish on deploy.
+        expired = await db.fetch("""update claims set status='expired', decided=now()
+            where status='pending' and verified and created < now() - interval '5 minutes' returning receiver""")
+        for uid in {row["receiver"] for row in expired}:
+            await refresh_owner(uid, bot)
         hours = await num("claim_hours")
         if hours > 2:
             for x in await db.fetch("""select c.id, c.receiver, c.price, l.title from claims c join listings l on l.id=c.listing_id
-                    where c.status='pending' and not c.reminded and c.created < now() - make_interval(hours => $1)""", hours - 2):
+                    where c.status='pending' and not c.verified and not c.reminded
+                      and c.created < now() - make_interval(hours => $1)""", hours - 2):
                 await db.execute("update claims set reminded=true where id=$1", x["id"])
                 await notify(bot, x["receiver"], "remind", t=esc(x["title"]), p=x["price"])
-        for x in await db.fetch("""select c.id from claims c where c.status='pending' and c.created < now() - make_interval(hours => $1)
+        for x in await db.fetch("""select c.id from claims c where c.status='pending' and not c.verified
+                and c.created < now() - make_interval(hours => $1)
                 and not exists (select 1 from fsm f where f.state=$2 and f.data->>'cid' = c.id::text
                                 and f.updated > now() - interval '30 minutes')""", hours, Reason.text.state):
             await apply_confirmed(bot, x["id"], auto=True)
@@ -992,7 +1069,12 @@ async def claims_expiry(bot):
 
 
 # ---------- SUBSCRIPTION CHECK (bot is an admin of the channel) ----------
-LINK_KEY_SQL = r"regexp_replace(lower(rtrim(link, '/')), '^https?://(www\.)?', '')"
+def listing_link_key_sql(value):
+    return rf"regexp_replace(lower(rtrim({value}, '/')), '^https?://(www\.)?', '')"
+
+
+LINK_KEY_SQL = listing_link_key_sql("link")
+INPUT_LINK_KEY_SQL = listing_link_key_sql("$1::text")
 _TME_HOSTS = ("t.me", "telegram.me", "telegram.dog", "www.t.me")
 _NOT_USERNAME = {"joinchat", "c", "s", "addstickers", "addemoji", "addtheme", "share", "proxy", "socks", "iv", "login",
                  "boost", "setlanguage", "bg", "invoice", "confirmphone"}
@@ -1003,9 +1085,12 @@ class _Repeat(Exception):
     pass
 
 
-def link_key(link):
-    """Same text as LINK_KEY_SQL: scheme, www, case and a trailing slash do not make a link 'different'."""
-    return re.sub(r"^https?://(www\.)?", "", link.lower().rstrip("/"))
+async def ensure_unique_listing_link(con, link, excluding=None):
+    """Serialize new or changed links without discarding any historical duplicates."""
+    await con.execute(f"select pg_advisory_xact_lock(hashtextextended({INPUT_LINK_KEY_SQL}, 32761))", link)
+    if await con.fetchval(f"""select exists(select 1 from listings where {LINK_KEY_SQL}={INPUT_LINK_KEY_SQL}
+            and status<>'deleted' and ($2::int is null or id<>$2))""", link, excluding):
+        raise _DuplicateLink()
 
 
 def channel_ref(link):
@@ -1176,6 +1261,36 @@ async def sub_note(lang, key):
     return t(lang, key, d=d, p=await num("unsub_penalty"), l=await num("unsub_limit"))
 
 
+async def require_claim_listing(con, listing, *, verified):
+    # Hold a shared row lock until the claim is committed so pause or link edits cannot pass it.
+    if not await con.fetchval("""select id from listings where id=$1 and owner=$2 and price=$3 and link=$4
+            and chan_id is not distinct from $5 and chan_check=$6 and status='active' and not owner_paused
+            for share""", listing["id"], listing["owner"], listing["price"], listing["link"], listing["chan_id"], verified):
+        raise _ListingUnavailable()
+
+
+async def pay_verified_subscription(uid, listing, fee, bonus, need, watch_days):
+    """Create a verified claim, pay it and start the watch, or roll back all three."""
+    owner, lid, price = listing["owner"], listing["id"], listing["price"]
+    async with db.acquire() as con:
+        async with con.transaction():
+            # Serialize checks and charges for the same author, even when clicks arrive together.
+            await con.fetch("select id from users where id in ($1,$2) order by id for update", uid, owner)
+            await require_claim_listing(con, listing, verified=True)
+            if await free_coins(owner, con) < price:
+                raise _NoCoins()
+            if await con.fetchval("select exists(select 1 from claims where giver=$1 and listing_id=$2 and status <> 'expired')",
+                                  uid, lid):
+                raise _Repeat()
+            cid = await con.fetchval(
+                """insert into claims(listing_id, giver, receiver, proof, price, verified, chan_id)
+                   values($1,$2,$3,'subscription',$4,true,$5) returning id""", lid, uid, owner, price, listing["chan_id"])
+            payment = await confirm_claim_in_transaction(con, cid, fee, bonus, need, watch_days=watch_days)
+            if payment is None:
+                raise RuntimeError("new verified claim could not be confirmed")
+    return payment
+
+
 async def claim_by_subscription(c: CallbackQuery, lang, x):
     """Listing with a channel where the bot is an admin: the bot checks the subscription itself and pays at once."""
     uid = c.from_user.id
@@ -1187,37 +1302,29 @@ async def claim_by_subscription(c: CallbackQuery, lang, x):
     if st != "in":
         return await c.answer(t(lang, "chan_not_sub"), show_alert=True)
     try:
-        async with db.acquire() as con:
-            async with con.transaction():
-                # the author's row is locked, so two quick taps can't both pass the checks below
-                await con.execute("select 1 from users where id=$1 for update", x["owner"])
-                if await free_coins(x["owner"], con) < x["price"]:
-                    raise _NoCoins()
-                if await con.fetchval("select exists(select 1 from claims where giver=$1 and listing_id=$2 and status <> 'expired')",
-                                      uid, x["id"]):
-                    raise _Repeat()
-                cid = await con.fetchval(
-                    """insert into claims(listing_id, giver, receiver, proof, price, verified, chan_id)
-                       values($1,$2,$3,'subscription',$4,true,$5) returning id""",
-                    x["id"], uid, x["owner"], x["price"], x["chan_id"])
+        fee, bonus, need = await payment_settings()
+        wd = await num("watch_days")
+        payment = await pay_verified_subscription(uid, x, fee, bonus, need, wd)
     except asyncpg.UniqueViolationError:
         return await c.answer(t(lang, "claim_pair"), show_alert=True)
     except _NoCoins:
         return await c.answer(t(lang, "claim_nocoins"), show_alert=True)
     except _Repeat:
         return await c.answer(t(lang, "claim_repeat"), show_alert=True)
-    try:
-        paid = await apply_confirmed(c.bot, cid, verified=True)
+    except _ListingUnavailable:
+        return await c.answer(t(lang, "claim_gone"), show_alert=True)
     except Exception:
         log.exception("paying a verified claim failed")
-        await db.execute("update claims set status='expired', decided=now() where id=$1 and status='pending'", cid)
         return await c.answer(t(lang, "chan_err"), show_alert=True)
-    if not paid:
-        return await c.answer(t(lang, "claim_done"), show_alert=True)
-    wd = await num("watch_days")
-    w = t(lang, "sub_watch", d=wd, p=await num("unsub_penalty")) if wd > 0 else ""
-    await send_menu(c, lang, t(lang, "sub_paid", n=calc_reward(x["price"], await num("fee_pct")), w=w))
-    await c.answer()
+    try:
+        w = t(lang, "sub_watch", d=wd, p=await num("unsub_penalty")) if wd > 0 else ""
+        await send_menu(c, lang, t(lang, "sub_paid", n=payment[3], w=w))
+        await c.answer()
+    finally:
+        try:
+            await notify_confirmed(c.bot, payment, bonus, verified=True)
+        except Exception:
+            log.exception("verified claim was paid, but post-payment notifications failed")
 
 
 async def alog(aid, kind, target=None, note=None):
@@ -1466,6 +1573,12 @@ class New(StatesGroup):
     title = State()
     desc = State()
     link = State()
+    preview = State()
+    preview_edit = State()
+
+
+class OwnListing(StatesGroup):
+    edit = State()
 
 
 class Adm(StatesGroup):
@@ -1570,7 +1683,7 @@ async def new(c: CallbackQuery, lang, state: FSMContext):
     await c.answer()
 
 
-@r.callback_query(F.data.startswith("nc:"))
+@r.callback_query(F.data.regexp(r"^nc:(bot|channel|other)$"))
 async def new_cat(c: CallbackQuery, lang, state: FSMContext):
     await storage.set_step(state.key, New.title, cat=c.data[3:])
     await c.message.answer(t(lang, "q_title"), reply_markup=cancel_kb(lang))
@@ -1599,44 +1712,146 @@ async def new_desc_skip(c: CallbackQuery, lang, state: FSMContext):
     await c.answer()
 
 
+EDIT_PROMPTS = {"t": "ask_title", "d": "ask_desc", "l": "ask_link"}
+DRAFT_FIELDS = {"t": "title", "d": "desc", "l": "draft_link"}
+
+
+def edit_value(raw, field):
+    value = raw.strip()
+    if field == "t":
+        return value[:60] or None
+    if field == "d":
+        return "" if value == "-" else value[:300]
+    return normalize_link(value)
+
+
+async def listing_preview(target, lang, draft):
+    token = draft["draft_token"]
+    kb = KB(inline_keyboard=[
+        [B(text=t(lang, "b_publish"), callback_data=f"npub:{token}")],
+        [B(text=t(lang, f"edit_{label}"), callback_data=f"npedit:{token}:{field}")
+         for field, label in (("t", "title"), ("d", "desc"), ("l", "link"))],
+        [B(text=t(lang, "b_cancel"), callback_data="cancel")],
+    ])
+    desc = f"\n{esc(draft['desc'])}" if draft.get("desc") else ""
+    text = (f"<b>{t(lang, 'draft_head')}</b>\n{t(lang, 'c_' + draft['cat'])}\n"
+            f"<b>{esc(draft['title'])}</b>{desc}\n🔗 {esc(draft['draft_link'])}\n\n{t(lang, 'draft_price', p=1)}")
+    await screen(target, "new", text, kb)
+
+
+async def update_listing_preview(target, lang, state, **fields):
+    await storage.set_step(state.key, New.preview, draft_token=os.urandom(6).hex(), **fields)
+    await listing_preview(target, lang, await state.get_data())
+
+
 @r.message(New.link, F.text)
 async def new_link(m: Message, lang, state: FSMContext):
     link = normalize_link(m.text)
     if not link:
         return await m.answer(t(lang, "bad"), reply_markup=cancel_kb(lang))
-    if await db.fetchval(f"select exists(select 1 from listings where {LINK_KEY_SQL}=$1 and status<>'deleted')", link_key(link)):
-        return await m.answer(t(lang, "dup_link"), reply_markup=cancel_kb(lang))
     d = await state.get_data()
-    if "cat" not in d or "title" not in d:
+    if d.get("cat") not in ("bot", "channel", "other") or not d.get("title"):
         await storage.clear(state.key)
         return await send_menu(m, lang)
+    await update_listing_preview(m, lang, state, draft_link=link)
+
+
+@r.callback_query(New.preview, F.data.regexp(r"^npedit:[a-f0-9]{12}:[tdl]$"))
+async def new_preview_edit(c: CallbackQuery, lang, state: FSMContext):
+    _, token, field = c.data.split(":")
+    d = await state.get_data()
+    if d.get("draft_token") != token:
+        return await c.answer(t(lang, "draft_old"), show_alert=True)
+    await storage.set_step(state.key, New.preview_edit, draft_field=field)
+    kb = KB(inline_keyboard=[
+        [B(text=t(lang, "b_back"), callback_data=f"npback:{token}")],
+        [B(text=t(lang, "b_cancel"), callback_data="cancel")],
+    ])
+    await screen(c, "new", t(lang, EDIT_PROMPTS[field]), kb)
+    await c.answer()
+
+
+@r.callback_query(New.preview_edit, F.data.regexp(r"^npback:[a-f0-9]{12}$"))
+async def new_preview_back(c: CallbackQuery, lang, state: FSMContext):
+    d = await state.get_data()
+    if d.get("draft_token") != c.data.split(":")[1]:
+        return await c.answer(t(lang, "draft_old"), show_alert=True)
+    await update_listing_preview(c, lang, state)
+    await c.answer()
+
+
+@r.message(New.preview_edit, F.text)
+async def new_preview_save(m: Message, lang, state: FSMContext):
+    field = (await state.get_data()).get("draft_field")
+    if field not in EDIT_PROMPTS:
+        await storage.clear(state.key)
+        return await send_menu(m, lang)
+    value = edit_value(m.text, field)
+    if value is None:
+        return await m.answer(t(lang, EDIT_PROMPTS[field]))
+    await update_listing_preview(m, lang, state, **{DRAFT_FIELDS[field]: value})
+
+
+async def publish_listing(uid, draft, max_listings, chan_id, chan_ok):
+    async with db.acquire() as con:
+        async with con.transaction():
+            owner = await con.fetchrow("select banned from users where id=$1 for update", uid)
+            if not owner or owner["banned"]:
+                raise _ListingUnavailable()
+            link = draft["draft_link"]
+            await ensure_unique_listing_link(con, link)
+            if max_listings and await con.fetchval(
+                    "select count(*) from listings where owner=$1 and status<>'deleted'", uid) >= max_listings:
+                raise _ListingLimit()
+            f = await free_coins(uid, con)
+            if f < 1:
+                raise _NoCoins()
+            await con.execute("""insert into listings(owner,category,title,descr,link,price,chan_id,chan_check)
+                values($1,$2,$3,$4,$5,1,$6,$7)""", uid, draft["cat"], draft["title"], draft.get("desc", ""), link, chan_id, chan_ok)
+            await con.execute("insert into events(uid, kind) values($1, 'create')", uid)
+
+
+@r.callback_query(New.preview, F.data.regexp(r"^npub:[a-f0-9]{12}$"))
+async def new_publish(c: CallbackQuery, lang, state: FSMContext):
+    token = c.data.split(":")[1]
+    draft = await state.get_data()
+    if draft.get("draft_token") != token:
+        return await c.answer(t(lang, "draft_old"), show_alert=True)
+    uid = c.from_user.id
     mx = await num("listings_max")
-    if mx and await db.fetchval("select count(*) from listings where owner=$1 and status in ('active','hidden')",
-                                m.from_user.id) >= mx:
+    chan_id, chan_ok = await probe_channel(c.bot, draft["draft_link"])
+    if await state.get_state() != New.preview.state or (await state.get_data()).get("draft_token") != token:
+        return await c.answer(t(lang, "draft_old"), show_alert=True)
+    try:
+        await publish_listing(uid, draft, mx, chan_id, chan_ok)
+    except _DuplicateLink:
+        return await c.answer(t(lang, "dup_link"), show_alert=True)
+    except _ListingLimit:
+        return await c.answer(t(lang, "listings_max", n=mx), show_alert=True)
+    except _NoCoins:
+        return await c.answer(t(lang, "draft_no_coins"), show_alert=True)
+    except _ListingUnavailable:
+        return await c.answer(t(lang, "listing_uneditable"), show_alert=True)
+    if (await state.get_data()).get("draft_token") == token:
         await storage.clear(state.key)
-        return await m.answer(t(lang, "listings_max", n=mx), reply_markup=home_kb())
-    f = await free_coins(m.from_user.id)
-    if f < 1:  # coins could have gone into a reserve while the form was being filled
-        await storage.clear(state.key)
-        return await send_screen(m.bot, m.chat.id, "nocoins", t(lang, "no_coins_new", f=f), no_coins_kb(lang))
-    # a link to a public channel where this bot is an admin gets the automatic subscription check
-    chan_id, chan_ok = await probe_channel(m.bot, link)
-    await db.execute("insert into listings(owner,category,title,descr,link,price,chan_id,chan_check) values($1,$2,$3,$4,$5,1,$6,$7)",
-                     m.from_user.id, d["cat"], d["title"], d.get("desc", ""), link, chan_id, chan_ok)
-    await log_event(m.from_user.id, "create")
-    await refresh_owner(m.from_user.id)
-    await storage.clear(state.key)
-    wd = await num("watch_days")
+    await c.answer()
+    await refresh_owner(uid)
     if chan_ok:
+        wd = await num("watch_days")
         text = t(lang, "saved_ver", p=1, w=t(lang, "ver_watch", d=wd) if wd > 0 else "")
     else:
         text = t(lang, "saved", p=1)
-        if d["cat"] == "channel" or chan_id:
+        if draft["cat"] == "channel" or chan_id:
             text += "\n\n" + t(lang, "chan_hint")
-    await send_menu(m, lang, text, "saved")
+    await send_menu(c, lang, text, "saved")
 
 
-@r.message(StateFilter(New.title, New.desc, New.link))
+@r.callback_query(F.data.regexp(r"^np(?:ub|edit|back):"))
+async def old_listing_preview(c: CallbackQuery, lang):
+    await c.answer(t(lang, "draft_old"), show_alert=True)
+
+
+@r.message(StateFilter(New.title, New.desc, New.link, New.preview_edit))
 async def new_not_text(m: Message, lang):
     await m.answer(t(lang, "need_text"), reply_markup=cancel_kb(lang))
 
@@ -1777,6 +1992,8 @@ async def listing_view(x, lang, free, p=0, n=1):
     st = []
     if x["status"] == "hidden":
         st.append(t(lang, "hidden"))
+    elif x["owner_paused"]:
+        st.append(t(lang, "owner_paused"))
     elif free < x["price"]:
         st.append(t(lang, "paused_tag", p=x["price"]))
     if x["boosted_until"] and x["boosted_until"] > datetime.now(timezone.utc):
@@ -1793,10 +2010,16 @@ async def listing_view(x, lang, free, p=0, n=1):
             [B(text=t(lang, "open_link"), url=x["link"])],
             [B(text=t(lang, "b_price", n=x["price"]), callback_data=f"lp:{x['id']}")]
             + ([] if x["chan_check"] else [B(text=t(lang, "b_pm", n=x["proof_mode"]), callback_data=f"pm:{x['id']}")])]
+    if x["status"] == "active":
+        action = "r" if x["owner_paused"] else "p"
+        rows.append([B(text=t(lang, "owner_resume" if action == "r" else "owner_pause"),
+                       callback_data=f"op:{x['id']}:{action}")])
+        rows.append([B(text=t(lang, f"edit_{label}"), callback_data=f"oe:{x['id']}:{field}")
+                     for field, label in (("t", "title"), ("d", "desc"), ("l", "link"))])
     if not x["chan_check"] and (x["category"] == "channel" or x["chan_id"] is not None):
         rows.append([B(text=t(lang, "b_recheck"), callback_data=f"lv:{x['id']}")])
     bp = await num("boost_price")
-    if bp > 0:
+    if bp > 0 and x["status"] == "active" and not x["owner_paused"]:
         rows.append([B(text=t(lang, "b_boost", n=bp), callback_data=f"lb:{x['id']}")])
     if n > 1:
         nav = []
@@ -1815,7 +2038,7 @@ async def my_rows(uid):
         from listings l where owner=$1 and status<>'deleted' order by id desc""", uid)
 
 
-async def show_my(c, lang, p=0, lid=None):
+async def show_my(c, lang, p=0, lid=None, notice=None):
     """Shows one of the user's listings in the current message. lid keeps the same listing on screen after a change."""
     uid = c.from_user.id
     rows = await my_rows(uid)
@@ -1826,6 +2049,8 @@ async def show_my(c, lang, p=0, lid=None):
         p = next((i for i, x in enumerate(rows) if x["id"] == lid), p)
     p = max(0, min(p, len(rows) - 1))
     text, kb = await listing_view(rows[p], lang, rows[p]["free"], p, len(rows))
+    if notice:
+        text = f"{notice}\n\n{text}"
     await screen(c, "my", text, kb)
 
 
@@ -1841,6 +2066,89 @@ async def my(c: CallbackQuery, lang):
 @r.callback_query(F.data.regexp(r"^my:\d+$"), flags={"navigation_feedback": True})
 async def my_page(c: CallbackQuery, lang):
     await show_my(c, lang, int(c.data[3:]))
+
+
+@r.callback_query(F.data.regexp(r"^op:\d+:[pr]$"))
+async def owner_pause_listing(c: CallbackQuery, lang):
+    _, lid, action = c.data.split(":")
+    lid, uid = int(lid), c.from_user.id
+    if not await db.fetchval("""update listings set owner_paused=$3 where id=$1 and owner=$2 and status='active'
+            returning id""", lid, uid, action == "p"):
+        return await c.answer(t(lang, "listing_uneditable"), show_alert=True)
+    await c.answer()
+    await refresh_owner(uid)
+    await show_my(c, lang, lid=lid)
+
+
+@r.callback_query(F.data.regexp(r"^oe:\d+:[tdl]$"))
+async def owner_edit_listing(c: CallbackQuery, lang, state: FSMContext):
+    _, lid, field = c.data.split(":")
+    lid = int(lid)
+    if not await db.fetchval("select id from listings where id=$1 and owner=$2 and status='active'", lid, c.from_user.id):
+        return await c.answer(t(lang, "listing_uneditable"), show_alert=True)
+    await storage.set_step(state.key, OwnListing.edit, edit_listing_id=lid, edit_field=field)
+    kb = KB(inline_keyboard=[[B(text=t(lang, "mine_button"), callback_data=f"oeback:{lid}")]])
+    await screen(c, "my", t(lang, EDIT_PROMPTS[field]), kb)
+    await c.answer()
+
+
+@r.callback_query(OwnListing.edit, F.data.regexp(r"^oeback:\d+$"))
+async def owner_edit_back(c: CallbackQuery, lang, state: FSMContext):
+    lid = (await state.get_data()).get("edit_listing_id")
+    if lid == int(c.data.split(":")[1]):
+        await storage.clear(state.key)
+        await show_my(c, lang, lid=lid)
+    await c.answer()
+
+
+class _ListingLinkBusy(Exception):
+    pass
+
+
+async def change_listing_link(lid, link, chan_id, chan_ok, *, owner=None):
+    async with db.acquire() as con:
+        async with con.transaction():
+            row = await con.fetchrow("""select link from listings where id=$1 and status<>'deleted'
+                and ($2::bigint is null or (owner=$2 and status='active')) for update""", lid, owner)
+            if not row:
+                raise _ListingUnavailable()
+            if row["link"] == link:
+                return
+            if await con.fetchval("select exists(select 1 from claims where listing_id=$1 and status in ('pending','disputed'))", lid):
+                raise _ListingLinkBusy()
+            await ensure_unique_listing_link(con, link, excluding=lid)
+            await con.execute("update listings set link=$2, chan_id=$3, chan_check=$4 where id=$1", lid, link, chan_id, chan_ok)
+
+
+@r.message(OwnListing.edit, F.text)
+async def owner_edit_save(m: Message, lang, state: FSMContext):
+    d = await state.get_data()
+    lid, field = d.get("edit_listing_id"), d.get("edit_field")
+    if not lid or field not in EDIT_PROMPTS:
+        await storage.clear(state.key)
+        return await send_menu(m, lang)
+    value = edit_value(m.text, field)
+    if value is None:
+        return await m.answer(t(lang, EDIT_PROMPTS[field]))
+    uid = m.from_user.id
+    try:
+        if field == "l":
+            chan_id, chan_ok = await probe_channel(m.bot, value)
+            await change_listing_link(lid, value, chan_id, chan_ok, owner=uid)
+        else:
+            column = "title" if field == "t" else "descr"
+            if not await db.fetchval(f"""update listings set {column}=$3 where id=$1 and owner=$2 and status='active'
+                    returning id""", lid, uid, value):
+                raise _ListingUnavailable()
+    except _DuplicateLink:
+        return await m.answer(t(lang, "dup_link"))
+    except _ListingLinkBusy:
+        return await m.answer(t(lang, "listing_link_busy"))
+    except _ListingUnavailable:
+        await storage.clear(state.key)
+        return await send_menu(m, lang, t(lang, "listing_uneditable"))
+    await storage.clear(state.key)
+    await show_my(m, lang, lid=lid, notice=t(lang, "listing_edited"))
 
 
 @r.callback_query(F.data.startswith("lr:"))
@@ -1908,9 +2216,9 @@ async def boost(c: CallbackQuery, lang):
             await con.execute("select 1 from users where id=$1 for update", uid)
             f = await free_coins(uid, con)
             ok = f >= price and await con.fetchval(
-                "select exists(select 1 from listings where id=$1 and owner=$2 and status='active')", lid, uid)
+                "select id from listings where id=$1 and owner=$2 and status='active' and not owner_paused for update", lid, uid)
             if ok:
-                await add_coins(con, uid, -price, "boost")
+                await add_coins(con, uid, -price, "boost", listing_id=lid)
                 await con.execute("""update listings set boosted_until = greatest(coalesce(boosted_until, now()), now())
                     + make_interval(hours => $2) where id=$1""", lid, hours)
     if not ok:
@@ -1927,7 +2235,9 @@ async def recheck_chan(c: CallbackQuery, lang):
     if not x:
         return await c.answer()
     chan_id, ok = await probe_channel(c.bot, x["link"])
-    await db.execute("update listings set chan_id=$2, chan_check=$3 where id=$1", lid, chan_id, ok)
+    if not await db.fetchval("""update listings set chan_id=$2, chan_check=$3
+            where id=$1 and link=$4 and status<>'deleted' returning id""", lid, chan_id, ok, x["link"]):
+        return await c.answer(t(lang, "listing_uneditable"), show_alert=True)
     await refresh_listing_msg(c, lid, lang)
     await c.answer(t(lang, "recheck_ok" if ok else "recheck_no"), show_alert=True)
 
@@ -1962,36 +2272,81 @@ def normalize_link(raw):
         if not re.match(r"[\w.-]+\.[a-z]{2,}(/\S*)?$", s, re.IGNORECASE):
             return None
         s = "https://" + s
-    p = urlparse(s)
+    try:
+        p = urlparse(s)
+    except ValueError:
+        return None
     if p.scheme not in ("http", "https") or "." not in p.netloc:
         return None
     return urlunparse(p._replace(scheme=p.scheme.lower(), netloc=p.netloc.lower()))
 
 
-# --- my tasks: what I did and what waits for the author ---
-async def tasks_text(uid, lang):
-    rows = await db.fetch("""select c.status, c.created, c.price, c.reward, coalesce(l.title, '—') title from claims c
-        left join listings l on l.id=c.listing_id where c.giver=$1 order by c.created desc limit 200""", uid)
-
-    def block(statuses, label):
-        items = [x for x in rows if x["status"] in statuses]
-        body = "\n".join(f"• {esc(x['title'][:30])} · {x['created']:%d.%m} · {x['reward'] or x['price']} {COIN}"
-                         for x in items[:4])
-        if not items:
-            body = t(lang, "tk_empty")
-        more = "\n" + t(lang, "tk_more", n=len(items) - 4) if len(items) > 4 else ""
-        return f"<b>{t(lang, label)} ({len(items)})</b>\n{body}{more}"
-
-    blocks = [block(("pending", "disputed"), "tk_pending"), block(("confirmed",), "tk_done")]
-    if any(x["status"] == "unsub" for x in rows):
-        blocks.append(block(("unsub",), "tk_unsub"))
-    blocks.append(block(("rejected", "expired"), "tk_rejected"))
-    return "\n\n".join(blocks)
+# --- my tasks: claim history and deadlines ---
+TASKS_PER_PAGE = 6
 
 
-@r.callback_query(F.data == "tasks", flags={"navigation_feedback": True})
+def task_status_key(claim):
+    status = claim["status"]
+    if status == "pending":
+        return "task_retry" if claim["verified"] else "tk_pending"
+    if status == "confirmed" and claim["verified"] and not claim["watch_done"]:
+        return "task_watching"
+    return {"disputed": "task_disputed", "confirmed": "tk_done", "unsub": "tk_unsub",
+            "expired": "task_expired"}.get(status, "tk_rejected")
+
+
+def task_date(ts):
+    return ts.astimezone(timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
+
+
+@r.callback_query(F.data.regexp(r"^tasks(?::[0-9]{1,7})?$"), flags={"navigation_feedback": True})
 async def tasks_view(c: CallbackQuery, lang):
-    await screen(c, "tasks", t(lang, "tasks_head") + "\n\n" + await tasks_text(c.from_user.id, lang), sub_kb(lang))
+    p = int(c.data.partition(":")[2] or "0")
+    rows = await db.fetch("""select c.id, coalesce(l.title, '—') title
+        from claims c left join listings l on l.id=c.listing_id where c.giver=$1
+        order by c.created desc, c.id desc offset $2 limit $3""", c.from_user.id, p * TASKS_PER_PAGE, TASKS_PER_PAGE + 1)
+    buttons = [[B(text=f"{row['title'][:35]} · {t(lang, 'task_id', n=row['id'])}",
+                  callback_data=f"td:{row['id']}:{p}")] for row in rows[:TASKS_PER_PAGE]]
+    nav = []
+    if p:
+        nav.append(B(text="◀️", callback_data=f"tasks:{p - 1}" if rows else "tasks"))
+    if len(rows) > TASKS_PER_PAGE:
+        nav.append(B(text="▶️", callback_data=f"tasks:{p + 1}"))
+    if nav:
+        buttons.append(nav)
+    buttons += sub_kb(lang).inline_keyboard
+    text = t(lang, "tasks_head") + ("\n\n" + t(lang, "tk_empty") if not rows else "")
+    await screen(c, "tasks", text, KB(inline_keyboard=buttons))
+
+
+@r.callback_query(F.data.regexp(r"^td:[0-9]{1,19}:[0-9]{1,7}$"))
+async def task_detail(c: CallbackQuery, lang):
+    _, cid, p = c.data.split(":")
+    claim = await db.fetchrow("""select c.id, c.status, c.created, c.price, c.reward, c.verified, c.watch_done,
+            c.watch_until, c.disputed_at, c.reason, coalesce(l.title, '—') title
+        from claims c left join listings l on l.id=c.listing_id where c.id=$1 and c.giver=$2""",
+                              int(cid), c.from_user.id)
+    if not claim:
+        return await c.answer(t(lang, "task_missing"), show_alert=True)
+    lines = [f"<b>{t(lang, 'task_id', n=claim['id'])} · {esc(claim['title'])}</b>",
+             t(lang, task_status_key(claim)), t(lang, "task_created", date=task_date(claim["created"]))]
+    if claim["status"] in ("pending", "disputed"):
+        lines.append(t(lang, "task_reserved", n=claim["price"]))
+    if claim["status"] == "pending" and not claim["verified"]:
+        deadline = claim["created"] + timedelta(hours=await num("claim_hours"))
+        lines.append(t(lang, "task_author_due", date=task_date(deadline)))
+    elif claim["status"] == "disputed" and claim["disputed_at"]:
+        lines.append(t(lang, "task_admin_due", date=task_date(claim["disputed_at"] + timedelta(days=7))))
+    elif claim["status"] == "confirmed" and claim["verified"] and not claim["watch_done"] and claim["watch_until"]:
+        lines.append(t(lang, "task_watch_due", date=task_date(claim["watch_until"])))
+    elif claim["status"] == "expired" and claim["verified"]:
+        lines.append(t(lang, "task_retry"))
+    if claim["status"] == "confirmed" and claim["reward"] is not None:
+        lines.append(t(lang, "task_paid_amount", n=claim["reward"]))
+    if claim["reason"]:
+        lines.append(t(lang, "task_reason", reason=esc(claim["reason"])))
+    await screen(c, "tasks", "\n".join(lines), sub_kb(lang, back=f"tasks:{p}"))
+    await c.answer()
 
 
 # --- rules and profile ---
@@ -2030,8 +2385,22 @@ async def rating_top(c: CallbackQuery, lang):
 
 # --- coins ---
 def tx_lines(rows, lang):
-    return "\n".join(f"{'🟢' if x['delta'] > 0 else '🔴'} {x['delta']:+d} · {x['created']:%d.%m} · {tx_label(lang, x['kind'])}"
-                     for x in rows if x["tx_id"] is not None) or t(lang, "tx_none")
+    lines = []
+    for x in rows:
+        if x["tx_id"] is None:
+            continue
+        info = [tx_label(lang, x["kind"])]
+        if x["claim_id"] is not None:
+            info.append(t(lang, "task_id", n=x["claim_id"]))
+        if x["listing_id"] is not None:
+            listing = t(lang, "tx_listing_ref", n=x["listing_id"])
+            if x["listing_title"]:
+                title = x["listing_title"]
+                listing += f" «{esc(title[:32])}{'…' if len(title) > 32 else ''}»"
+            info.append(listing)
+        icon = "🟢" if x["delta"] > 0 else "🔴"
+        lines.append(f"{icon} {x['delta']:+d} · {x['created']:%d.%m} · " + " · ".join(info))
+    return "\n".join(lines) or t(lang, "tx_none")
 
 
 @r.callback_query(F.data == "coins", flags={"navigation_feedback": True})
@@ -2039,10 +2408,13 @@ async def coins_view(c: CallbackQuery, lang):
     rows = await db.fetch("""with balance as materialized (
             select id, coins, free_coins(id) f from users where id=$1
         )
-        select u.coins, u.f, tx.id tx_id, tx.delta, tx.kind, tx.created
+        select u.coins, u.f, tx.id tx_id, tx.delta, tx.kind, tx.created, tx.claim_id,
+            coalesce(c.listing_id, tx.listing_id) listing_id, l.title listing_title
         from balance u left join lateral (
-            select id, delta, kind, created from coin_tx where uid=u.id order by id desc limit 6
+            select id, delta, kind, created, claim_id, listing_id from coin_tx where uid=u.id order by id desc limit 6
         ) tx on true
+        left join claims c on c.id=tx.claim_id
+        left join listings l on l.id=coalesce(c.listing_id, tx.listing_id)
         order by tx.id desc""", c.from_user.id)
     u = rows[0]
     text = t(lang, "coins_main", c=u["coins"], h=u["coins"] - u["f"], f=u["f"],
@@ -2115,9 +2487,11 @@ async def proof_used(file_uid):
         or exists(select 1 from claims where proof_before_uid=$1)""", file_uid)
 
 
-async def claim_create(m: Message, lang, lid, proof, mid, before=None, mid_before=None, proof_uid=None, before_uid=None):
-    x = await db.fetchrow("select id, owner, price, category, chan_id from listings where id=$1 and status='active'", lid)
-    if not x:
+async def claim_create(m: Message, lang, lid, proof, mid, before=None, mid_before=None, proof_uid=None, before_uid=None,
+                       *, expected_link=None):
+    x = await db.fetchrow("""select id, owner, price, category, chan_id, link from listings
+        where id=$1 and status='active' and not owner_paused and not chan_check""", lid)
+    if not x or (expected_link is not None and x["link"] != expected_link):
         return await m.answer(t(lang, "claim_gone"), reply_markup=home_kb())
     reason = await claim_block_reason(m.from_user.id, x, lang)
     if reason:
@@ -2127,6 +2501,7 @@ async def claim_create(m: Message, lang, lid, proof, mid, before=None, mid_befor
             async with con.transaction():
                 # lock the author's row: two claims at the same moment can't both take the last coin
                 await con.execute("select 1 from users where id=$1 for update", x["owner"])
+                await require_claim_listing(con, x, verified=False)
                 if await free_coins(x["owner"], con) < x["price"]:
                     raise _NoCoins()
                 cid = await con.fetchval(
@@ -2138,6 +2513,8 @@ async def claim_create(m: Message, lang, lid, proof, mid, before=None, mid_befor
         return await m.answer(t(lang, "claim_pair"), reply_markup=home_kb())
     except _NoCoins:
         return await m.answer(t(lang, "claim_nocoins"), reply_markup=home_kb())
+    except _ListingUnavailable:
+        return await m.answer(t(lang, "claim_gone"), reply_markup=home_kb())
     await m.answer(t(lang, "claim_sent", p=calc_reward(x["price"], await num("fee_pct")), d=await setting("claim_hours")),
                    reply_markup=home_kb())
     await send_claim_to_author(m.bot, cid)
@@ -2147,7 +2524,8 @@ async def claim_create(m: Message, lang, lid, proof, mid, before=None, mid_befor
 @r.callback_query(F.data.startswith("cl:"))
 async def claim_start(c: CallbackQuery, lang, state: FSMContext):
     lid = int(c.data[3:])
-    x = await db.fetchrow("select id, owner, proof_mode, price, category, chan_id, chan_check from listings where id=$1 and status='active'", lid)
+    x = await db.fetchrow("""select id, owner, proof_mode, price, category, chan_id, chan_check, link from listings
+        where id=$1 and status='active' and not owner_paused""", lid)
     if not x:
         return await c.answer(t(lang, "claim_gone"), show_alert=True)
     if x["owner"] == c.from_user.id:
@@ -2163,7 +2541,7 @@ async def claim_start(c: CallbackQuery, lang, state: FSMContext):
     else:
         step = Claim.proof
         ask = "claim_ask"
-    await storage.set_step(state.key, step, lid=lid)
+    await storage.set_step(state.key, step, lid=lid, claim_link=x["link"])
     await send_screen(c.bot, c.message.chat.id, "proof", t(lang, ask), cancel_kb(lang))
     await c.answer()
 
@@ -2190,7 +2568,7 @@ async def claim_after(m: Message, lang, state: FSMContext):
         return await m.answer(t(lang, "proof_dup"), reply_markup=cancel_kb(lang))
     await storage.clear(state.key)
     await claim_create(m, lang, d["lid"], m.photo[-1].file_id, m.message_id, d.get("before"), d.get("mid_before"),
-                       puid, d.get("before_uid"))
+                       puid, d.get("before_uid"), expected_link=d.get("claim_link"))
 
 
 @r.message(Claim.proof, F.photo)
@@ -2203,7 +2581,7 @@ async def claim_proof(m: Message, lang, state: FSMContext):
     if await proof_used(puid):
         return await m.answer(t(lang, "proof_dup"), reply_markup=cancel_kb(lang))
     await storage.clear(state.key)
-    await claim_create(m, lang, d["lid"], m.photo[-1].file_id, m.message_id, proof_uid=puid)
+    await claim_create(m, lang, d["lid"], m.photo[-1].file_id, m.message_id, proof_uid=puid, expected_link=d.get("claim_link"))
 
 
 @r.message(StateFilter(Claim.before, Claim.after, Claim.proof))
@@ -2411,7 +2789,7 @@ async def admin_show(c: CallbackQuery, text, kb):
 
 
 def lst_where(st, cat):
-    cond = {"v": "l.status='active'", "h": "l.status='hidden'"}.get(st, "l.status in ('active','hidden')")
+    cond = {"v": "l.status='active' and not l.owner_paused", "h": "l.status='hidden'"}.get(st, "l.status in ('active','hidden')")
     if cat in ("bot", "channel", "other"):  # cat is validated by the caller
         cond += f" and l.category='{cat}'"
     elif cat == "ver":
@@ -2421,7 +2799,7 @@ def lst_where(st, cat):
 
 def lst_btn(x):
     who = f"@{x['username']}" if x["username"] else str(x["owner"])
-    icon = ("🙈" if x["status"] == "hidden" else "🟢") + ("🤖" if x["chan_check"] else "")
+    icon = ("🙈" if x["status"] == "hidden" else ("⏸" if x["owner_paused"] else "🟢")) + ("🤖" if x["chan_check"] else "")
     return [B(text=f"#{x['id']} {icon} {x['title'][:22]} · {who}"[:60], callback_data=f"kv:{x['id']}")]
 
 
@@ -2433,7 +2811,7 @@ async def show_list(c: CallbackQuery, st, cat, p):
     pages = max(1, -(-total // LST_PAGE))
     p = max(0, min(p, pages - 1))
     _adm_ctx[c.from_user.id] = (st, cat, p)
-    rows = await db.fetch(f"""select l.id, l.title, l.status, l.chan_check, l.owner, u.username
+    rows = await db.fetch(f"""select l.id, l.title, l.status, l.owner_paused, l.chan_check, l.owner, u.username
         from listings l join users u on u.id=l.owner where {where}
         order by l.id desc offset {p * LST_PAGE} limit {LST_PAGE}""")
     kb = [lst_btn(x) for x in rows]
@@ -2459,7 +2837,7 @@ async def last_list(c: CallbackQuery):
 
 
 async def find_listings(q):
-    base = ("select l.id, l.title, l.status, l.chan_check, l.owner, u.username from listings l "
+    base = ("select l.id, l.title, l.status, l.owner_paused, l.chan_check, l.owner, u.username from listings l "
             "join users u on u.id=l.owner where l.status<>'deleted' and ")
     q = q.strip()
     if q.lstrip("-").isdigit():
@@ -2478,7 +2856,7 @@ async def listing_card(lid):
         from listings l join users u on u.id=l.owner where l.id=$1""", lid)
     if not x or x["status"] == "deleted":
         return None, None
-    st = "🙈 прихована" if x["status"] == "hidden" else "🟢 активна"
+    st = "🙈 прихована" if x["status"] == "hidden" else (t("uk", "owner_paused") if x["owner_paused"] else "🟢 активна")
     check = ("✅ підписку перевіряє бот" if x["chan_check"]
              else ("📸 скриншоти (бот не адмін каналу)" if x["category"] == "channel" or x["chan_id"] else "📸 скриншоти"))
     descr = f"{esc(x['descr'])}\n" if x["descr"] else ""
@@ -2611,12 +2989,16 @@ async def cat_edit_save(m: Message, state: FSMContext):
         link = normalize_link(v)
         if not link:
             return await m.answer("Не розпізнав посилання. Надішліть інше або «Відмінити».")
-        if await db.fetchval(f"select exists(select 1 from listings where {LINK_KEY_SQL}=$1 and status<>'deleted' and id<>$2)",
-                             link_key(link), lid):
-            return await m.answer("Анкета з таким посиланням уже є.")
         chan_id, ok = await probe_channel(m.bot, link)
-        await db.execute("update listings set link=$2, chan_id=$3, chan_check=$4 where id=$1 and status<>'deleted'",
-                         lid, link, chan_id, ok)
+        try:
+            await change_listing_link(lid, link, chan_id, ok)
+        except _DuplicateLink:
+            return await m.answer(t("uk", "dup_link"))
+        except _ListingLinkBusy:
+            return await m.answer(t("uk", "listing_link_busy"))
+        except _ListingUnavailable:
+            await storage.clear(state.key)
+            return await m.answer("Анкету не знайдено.", reply_markup=admin_kb())
         v = link
     await storage.clear(state.key)
     await alog(m.from_user.id, "listing_edit", lid, f"{ {'t': 'назва', 'd': 'опис', 'l': 'посилання'}[f] }: {v[:80]}")
@@ -2704,7 +3086,7 @@ async def stats_data():
             count(*) filter (where locked and not banned) paused
         from users
     ), listing_totals as (
-        select count(*) filter (where status='active') active,
+        select count(*) filter (where status='active' and not owner_paused) active,
             count(*) filter (where status='hidden') hidden,
             count(*) filter (where created > now()-interval '7 days') l7
         from listings
@@ -3155,7 +3537,7 @@ async def user_card(uid, aid):
     u = await db.fetchrow("select *, free_coins(id) f from users where id=$1", uid)
     if not u:
         return None, None
-    l = await db.fetchrow("""select count(*) n, count(*) filter (where status='active') a from listings
+    l = await db.fetchrow("""select count(*) n, count(*) filter (where status='active' and not owner_paused) a from listings
         where owner=$1 and status<>'deleted'""", uid)
     open_n = await db.fetchval("select count(*) from claims where giver=$1 and status in ('pending','disputed')", uid)
     invited = await db.fetchval("select count(*) from users where invited_by=$1", uid)
@@ -3392,7 +3774,7 @@ async def send_digests(bot):
         return
     rows = await db.fetch("""select u.id, u.lang, (select count(*) from listings l join users o on o.id=l.owner
             where l.created > coalesce(u.digest_at, now() - interval '1 day') and l.owner <> u.id
-              and l.status='active' and not o.banned and free_coins(l.owner) >= l.price) n
+              and l.status='active' and not l.owner_paused and not o.banned and free_coins(l.owner) >= l.price) n
         from users u where not u.banned and u.lang is not null and not ('digest' = any(u.notif_off))
           and coalesce(u.digest_at, '-infinity'::timestamptz) < now() - interval '23 hours'
           and u.last_seen > now() - interval '14 days' and u.created < now() - interval '1 day'
