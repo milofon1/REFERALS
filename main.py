@@ -858,37 +858,43 @@ async def owner_state(uid, bot):
         await notify(bot, uid, "n_low", cat="coins", f=1)
 
 
-async def apply_confirmed(bot, cid, auto=False, forced=False, verified=False):
-    """Pays for a task: the author's reserved coins go to the executor (minus the bot fee).
-    Guarded by status, so a double tap or a race cannot pay twice. forced = decided by an admin in a dispute."""
-    fee, bonus, need = await num("fee_pct"), await num("invite_bonus"), max(1, await num("invite_tasks"))
+async def payment_settings():
+    return await num("fee_pct"), await num("invite_bonus"), max(1, await num("invite_tasks"))
+
+
+async def confirm_claim_in_transaction(con, cid, fee, bonus, need, *, auto=False, watch_days=None):
+    """Confirm the matching claim and record the payout using the caller's transaction."""
+    verified = watch_days is not None
+    wd = watch_days or 0
+    row = await con.fetchrow("""update claims set status='confirmed', decided=now(), auto=$2,
+            watch_until = case when $4 > 0 then now() + make_interval(days => $4) end,
+            watch_checked = case when $4 > 0 then now() end,
+            watch_done = not ($4 > 0)
+        where id=$1 and status in ('pending','disputed') and verified=$3
+        returning giver, receiver, price, listing_id""", cid, auto, verified, wd)
+    if not row:
+        return None
+    g, rc, price = row["giver"], row["receiver"], row["price"]
+    reward = calc_reward(price, fee)
+    title = await con.fetchval("select title from listings where id=$1", row["listing_id"]) or "—"
+    await con.execute("update claims set reward=$2 where id=$1", cid, reward)
+    await add_coins(con, rc, -price, "pay", cid)
+    await add_coins(con, g, reward, "earn", cid)
+    await con.execute("update users set rating=rating+1 where id=$1", g)
     inviter = None
-    wd = await num("watch_days") if verified else 0  # verified = the bot checked the subscription; it keeps watching for wd days
-    async with db.acquire() as con:
-        async with con.transaction():
-            row = await con.fetchrow("""update claims set status='confirmed', decided=now(), auto=$2, verified=$3,
-                    watch_until = case when $4 > 0 then now() + make_interval(days => $4) end,
-                    watch_checked = case when $4 > 0 then now() end,
-                    watch_done = not ($4 > 0)
-                where id=$1 and status in ('pending','disputed') returning giver, receiver, price, listing_id""",
-                                     cid, auto, verified, wd)
-            if not row:
-                return False
-            g, rc, price = row["giver"], row["receiver"], row["price"]
-            reward = calc_reward(price, fee)
-            title = await con.fetchval("select title from listings where id=$1", row["listing_id"]) or "—"
-            await con.execute("update claims set reward=$2 where id=$1", cid, reward)
-            await add_coins(con, rc, -price, "pay", cid)
-            await add_coins(con, g, reward, "earn", cid)
-            await con.execute("update users set rating=rating+1 where id=$1", g)
-            if bonus > 0:
-                inviter = await invite_due(con, g, need)
-                # the guarded update makes sure the bonus is paid once, even if two confirmations race
-                if inviter and await con.fetchval(
-                        "update users set invite_paid=true where id=$1 and not invite_paid returning id", g):
-                    await add_coins(con, inviter, bonus, "invite", cid)
-                else:
-                    inviter = None
+    if bonus > 0:
+        inviter = await invite_due(con, g, need)
+        if inviter and await con.fetchval(
+                "update users set invite_paid=true where id=$1 and not invite_paid returning id", g):
+            await add_coins(con, inviter, bonus, "invite", cid)
+        else:
+            inviter = None
+    return g, rc, price, reward, title, inviter
+
+
+async def notify_confirmed(bot, payment, bonus, *, auto=False, forced=False, verified=False):
+    """Notify users only after the payment transaction has committed."""
+    g, rc, price, reward, title, inviter = payment
     if not verified:  # a verified executor sees the result on the screen of the claim itself
         await notify(bot, g, "claim_ok", cat=None if forced else "claims", t=esc(title), n=reward, f=await free_coins(g))
     lang_rc = await user_lang(rc)
@@ -900,6 +906,17 @@ async def apply_confirmed(bot, cid, auto=False, forced=False, verified=False):
         await refresh_owner(inviter, bot)
     await refresh_owner(g, bot)
     await owner_state(rc, bot)
+
+
+async def apply_confirmed(bot, cid, auto=False, forced=False):
+    """Pay for a claim handled by an author, moderator or the ordinary expiry job."""
+    fee, bonus, need = await payment_settings()
+    async with db.acquire() as con:
+        async with con.transaction():
+            payment = await confirm_claim_in_transaction(con, cid, fee, bonus, need, auto=auto)
+    if payment is None:
+        return False
+    await notify_confirmed(bot, payment, bonus, auto=auto, forced=forced)
     return True
 
 
@@ -971,13 +988,21 @@ async def claims_expiry(bot):
     """Reminds the author two hours before the deadline, auto-counts unanswered claims,
     closes disputes nobody decided within 7 days (the reserve goes back to the author). Runs hourly."""
     try:
+        # Only old code can leave a verified claim pending after committing. Release its reserve
+        # and let the user retry the Telegram check. Allow time for the old instance to finish on deploy.
+        expired = await db.fetch("""update claims set status='expired', decided=now()
+            where status='pending' and verified and created < now() - interval '5 minutes' returning receiver""")
+        for uid in {row["receiver"] for row in expired}:
+            await refresh_owner(uid, bot)
         hours = await num("claim_hours")
         if hours > 2:
             for x in await db.fetch("""select c.id, c.receiver, c.price, l.title from claims c join listings l on l.id=c.listing_id
-                    where c.status='pending' and not c.reminded and c.created < now() - make_interval(hours => $1)""", hours - 2):
+                    where c.status='pending' and not c.verified and not c.reminded
+                      and c.created < now() - make_interval(hours => $1)""", hours - 2):
                 await db.execute("update claims set reminded=true where id=$1", x["id"])
                 await notify(bot, x["receiver"], "remind", t=esc(x["title"]), p=x["price"])
-        for x in await db.fetch("""select c.id from claims c where c.status='pending' and c.created < now() - make_interval(hours => $1)
+        for x in await db.fetch("""select c.id from claims c where c.status='pending' and not c.verified
+                and c.created < now() - make_interval(hours => $1)
                 and not exists (select 1 from fsm f where f.state=$2 and f.data->>'cid' = c.id::text
                                 and f.updated > now() - interval '30 minutes')""", hours, Reason.text.state):
             await apply_confirmed(bot, x["id"], auto=True)
@@ -1176,6 +1201,27 @@ async def sub_note(lang, key):
     return t(lang, key, d=d, p=await num("unsub_penalty"), l=await num("unsub_limit"))
 
 
+async def pay_verified_subscription(uid, listing, fee, bonus, need, watch_days):
+    """Create a verified claim, pay it and start the watch, or roll back all three."""
+    owner, lid, price = listing["owner"], listing["id"], listing["price"]
+    async with db.acquire() as con:
+        async with con.transaction():
+            # Serialize checks and charges for the same author, even when clicks arrive together.
+            await con.fetch("select id from users where id in ($1,$2) order by id for update", uid, owner)
+            if await free_coins(owner, con) < price:
+                raise _NoCoins()
+            if await con.fetchval("select exists(select 1 from claims where giver=$1 and listing_id=$2 and status <> 'expired')",
+                                  uid, lid):
+                raise _Repeat()
+            cid = await con.fetchval(
+                """insert into claims(listing_id, giver, receiver, proof, price, verified, chan_id)
+                   values($1,$2,$3,'subscription',$4,true,$5) returning id""", lid, uid, owner, price, listing["chan_id"])
+            payment = await confirm_claim_in_transaction(con, cid, fee, bonus, need, watch_days=watch_days)
+            if payment is None:
+                raise RuntimeError("new verified claim could not be confirmed")
+    return payment
+
+
 async def claim_by_subscription(c: CallbackQuery, lang, x):
     """Listing with a channel where the bot is an admin: the bot checks the subscription itself and pays at once."""
     uid = c.from_user.id
@@ -1187,37 +1233,27 @@ async def claim_by_subscription(c: CallbackQuery, lang, x):
     if st != "in":
         return await c.answer(t(lang, "chan_not_sub"), show_alert=True)
     try:
-        async with db.acquire() as con:
-            async with con.transaction():
-                # the author's row is locked, so two quick taps can't both pass the checks below
-                await con.execute("select 1 from users where id=$1 for update", x["owner"])
-                if await free_coins(x["owner"], con) < x["price"]:
-                    raise _NoCoins()
-                if await con.fetchval("select exists(select 1 from claims where giver=$1 and listing_id=$2 and status <> 'expired')",
-                                      uid, x["id"]):
-                    raise _Repeat()
-                cid = await con.fetchval(
-                    """insert into claims(listing_id, giver, receiver, proof, price, verified, chan_id)
-                       values($1,$2,$3,'subscription',$4,true,$5) returning id""",
-                    x["id"], uid, x["owner"], x["price"], x["chan_id"])
+        fee, bonus, need = await payment_settings()
+        wd = await num("watch_days")
+        payment = await pay_verified_subscription(uid, x, fee, bonus, need, wd)
     except asyncpg.UniqueViolationError:
         return await c.answer(t(lang, "claim_pair"), show_alert=True)
     except _NoCoins:
         return await c.answer(t(lang, "claim_nocoins"), show_alert=True)
     except _Repeat:
         return await c.answer(t(lang, "claim_repeat"), show_alert=True)
-    try:
-        paid = await apply_confirmed(c.bot, cid, verified=True)
     except Exception:
         log.exception("paying a verified claim failed")
-        await db.execute("update claims set status='expired', decided=now() where id=$1 and status='pending'", cid)
         return await c.answer(t(lang, "chan_err"), show_alert=True)
-    if not paid:
-        return await c.answer(t(lang, "claim_done"), show_alert=True)
-    wd = await num("watch_days")
-    w = t(lang, "sub_watch", d=wd, p=await num("unsub_penalty")) if wd > 0 else ""
-    await send_menu(c, lang, t(lang, "sub_paid", n=calc_reward(x["price"], await num("fee_pct")), w=w))
-    await c.answer()
+    try:
+        w = t(lang, "sub_watch", d=wd, p=await num("unsub_penalty")) if wd > 0 else ""
+        await send_menu(c, lang, t(lang, "sub_paid", n=payment[3], w=w))
+        await c.answer()
+    finally:
+        try:
+            await notify_confirmed(c.bot, payment, bonus, verified=True)
+        except Exception:
+            log.exception("verified claim was paid, but post-payment notifications failed")
 
 
 async def alog(aid, kind, target=None, note=None):
