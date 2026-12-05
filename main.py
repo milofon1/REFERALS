@@ -1,4 +1,5 @@
 import asyncio, hashlib, html, json, logging, os, re, time
+from contextvars import ContextVar
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
@@ -7,12 +8,13 @@ import asyncpg
 from aiohttp import web
 from aiogram import BaseMiddleware, Bot, Dispatcher, F, Router
 from aiogram.client.default import DefaultBotProperties
+from aiogram.dispatcher.flags import get_flag
 from aiogram.enums import ParseMode
 from aiogram.filters import Command, CommandObject, CommandStart, StateFilter
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.storage.base import BaseStorage
-from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError, TelegramRetryAfter
+from aiogram.exceptions import TelegramAPIError, TelegramBadRequest, TelegramForbiddenError, TelegramRetryAfter
 from aiogram.types import (BufferedInputFile, CallbackQuery, FSInputFile, InlineKeyboardButton as B,
                            InlineKeyboardMarkup as KB, InputMediaPhoto, Message)
 from aiogram.webhook.aiohttp_server import SimpleRequestHandler, setup_application
@@ -40,6 +42,13 @@ DSN = clean_dsn(os.environ["DATABASE_URL"])
 db: asyncpg.Pool = None
 esc = html.escape
 COIN = "🪙"
+
+
+def statement_cache_size(dsn):
+    endpoint = urlparse(dsn)
+    if (endpoint.hostname or "").endswith(".pooler.supabase.com") and endpoint.port == 5432:
+        return 100  # Supabase session mode supports prepared statements.
+    return 0
 
 # ---------- TEXTS (ru, uk, en) ----------
 LANGS = ("ru", "uk", "en")
@@ -495,6 +504,13 @@ class PgStorage(BaseStorage):
 
     async def get_data(self, key):
         return dict((await self._row(self._k(key)))["data"])
+
+    async def clear(self, key):
+        k = self._k(key)
+        row = await self._row(k)
+        if row["state"] is not None or row["data"]:
+            await db.execute("delete from fsm where k=$1", k)
+            self._cache[k] = {"state": None, "data": {}}
 
     async def _save(self, k, row):
         if row["state"] is None and not row["data"]:
@@ -1259,6 +1275,7 @@ def menu_kb(lang, is_admin=False):
 ROOT_DIR = Path(__file__).parent
 IMG_DIRS = [ROOT_DIR / "img", ROOT_DIR]  # img/ first; images next to main.py keep working
 _file_ids = {}
+_callback_timing = ContextVar("callback_timing", default=None)
 
 
 def find_img(name):
@@ -1287,6 +1304,18 @@ async def send_screen(bot, chat_id, name, text, kb=None):
 
 
 async def screen(event, name, text, kb=None):
+    timing = _callback_timing.get() if isinstance(event, CallbackQuery) else None
+    started = time.monotonic()
+    if timing is not None:
+        timing.setdefault("before_screen_ms", round(1000 * (started - timing["started"])))
+    try:
+        return await _render_screen(event, name, text, kb)
+    finally:
+        if timing is not None:
+            timing["screen_ms"] = timing.get("screen_ms", 0) + round(1000 * (time.monotonic() - started))
+
+
+async def _render_screen(event, name, text, kb=None):
     """Updates the bot's current message in place: one API call, nothing deleted.
     Switching between photo and text can't be done in place, so those cases send a new message."""
     if not isinstance(event, CallbackQuery):
@@ -1326,6 +1355,37 @@ def home_kb():
 # ---------- MIDDLEWARE ----------
 _seen = {}  # uid -> (lang, banned, monotonic time of the last DB write, username)
 SEEN_TTL = 300  # last_seen is written at most once per 5 minutes per user
+
+
+class CallbackTiming(BaseMiddleware):
+    async def __call__(self, handler, event, data):
+        timing = {"started": time.monotonic()}
+        token = _callback_timing.set(timing)
+        try:
+            return await handler(event, data)
+        finally:
+            _callback_timing.reset(token)
+            elapsed = round(1000 * (time.monotonic() - timing["started"]))
+            if elapsed >= 500:
+                action = (event.data or "").partition(":")[0]
+                if not re.fullmatch(r"[a-z]{1,16}", action):
+                    action = "other"
+                log.info("slow callback action=%s total_ms=%s before_screen_ms=%s screen_ms=%s",
+                         action, elapsed, timing.get("before_screen_ms", "-"), timing.get("screen_ms", "-"))
+
+
+class NavigationFeedback(BaseMiddleware):
+    async def __call__(self, handler, event, data):
+        if not get_flag(data, "navigation_feedback"):
+            return await handler(event, data)
+        ack = asyncio.ensure_future(event.answer())
+        try:
+            return await handler(event, data)
+        finally:
+            try:
+                await ack
+            except TelegramAPIError:
+                log.debug("navigation callback could not be acknowledged", exc_info=True)
 
 
 class Mw(BaseMiddleware):
@@ -1429,6 +1489,7 @@ class Support(StatesGroup):
 
 # ---------- USER ROUTER ----------
 r = Router()
+r.callback_query.middleware(NavigationFeedback())
 
 
 async def send_menu(target, lang, text=None, img="welcome"):
@@ -1452,11 +1513,10 @@ async def cancel(m, lang, state: FSMContext):
     await send_menu(m, lang)
 
 
-@r.callback_query(F.data == "menu")
+@r.callback_query(F.data == "menu", flags={"navigation_feedback": True})
 async def menu(c: CallbackQuery, lang, state: FSMContext):
-    await state.clear()
+    await storage.clear(state.key)
     await send_menu(c, lang)
-    await c.answer()
 
 
 @r.callback_query(F.data == "noop")
@@ -1464,10 +1524,9 @@ async def noop(c: CallbackQuery):
     await c.answer()
 
 
-@r.callback_query(F.data == "lang")
+@r.callback_query(F.data == "lang", flags={"navigation_feedback": True})
 async def lang_choose(c: CallbackQuery):
     await screen(c, "lang", t("ru", "choose"), lang_kb())
-    await c.answer()
 
 
 @r.callback_query(F.data.startswith("sl:"))
@@ -1582,14 +1641,12 @@ async def new_not_text(m: Message, lang):
 
 
 # --- catalog ---
-@r.callback_query(F.data == "cat")
+@r.callback_query(F.data == "cat", flags={"navigation_feedback": True})
 async def cat(c: CallbackQuery, lang):
     if not await db.fetchval("select rules_ok from users where id=$1", c.from_user.id):
-        await screen(c, "rules", await rules_caption(lang), rules_kb(lang))
-        return await c.answer()
+        return await screen(c, "rules", await rules_caption(lang), rules_kb(lang))
     counts = await cat_counts()
     await screen(c, "catalog", t(lang, "cat_head"), cat_kb(lang, lambda k: f"p:{k}:0", counts))
-    await c.answer()
 
 
 async def show_page(c, lang, cat_, p):
@@ -1626,8 +1683,7 @@ async def show_page(c, lang, cat_, p):
             ) stats
             where card.page_number = least(${len(args)}::bigint, card.page_total)""", *args)
     if not x:
-        await screen(c, "empty", t(lang, "empty"), home_kb())
-        return await c.answer()
+        return await screen(c, "empty", t(lang, "empty"), home_kb())
     p, n = x["page_number"] - 1, x["page_total"]
     total = x["ok"] + x["nope"]
     pct = t(lang, "pct_fmt", p=round(100 * x["ok"] / total), n=total) if total else t(lang, "pct_none")
@@ -1660,10 +1716,10 @@ async def show_page(c, lang, cat_, p):
         nav.append(B(text="▶️", callback_data=f"p:{cat_}:{p + 1}"))
     kb = KB(inline_keyboard=rows + [nav, [B(text="🏠", callback_data="menu")]])
     await screen(c, "browse", text, kb)
-    await asyncio.gather(c.answer(), log_event(c.from_user.id, "view"))
+    await log_event(c.from_user.id, "view")
 
 
-@r.callback_query(F.data.startswith("p:"))
+@r.callback_query(F.data.startswith("p:"), flags={"navigation_feedback": True})
 async def page(c: CallbackQuery, lang):
     _, cat_, p = c.data.split(":")
     if int(p) > 0:
@@ -1673,12 +1729,11 @@ async def page(c: CallbackQuery, lang):
             if ch.startswith("@"):
                 rows.append([B(text=t(lang, "b_sub"), url=f"https://t.me/{ch[1:]}")])
             rows.append([B(text=t(lang, "check"), callback_data=f"p:{cat_}:{p}")])
-            await screen(c, "sub", t(lang, "sub", ch=esc(ch)), KB(inline_keyboard=rows))
-            return await c.answer()
+            return await screen(c, "sub", t(lang, "sub", ch=esc(ch)), KB(inline_keyboard=rows))
     await show_page(c, lang, cat_, int(p))
 
 
-@r.callback_query(F.data.startswith("sk:"))
+@r.callback_query(F.data.startswith("sk:"), flags={"navigation_feedback": True})
 async def skip_listing(c: CallbackQuery, lang):
     _, lid, cat_, p = c.data.split(":")
     await db.execute("insert into skips(uid, listing_id) select $1, id from listings where id=$2 on conflict do nothing",
@@ -1772,16 +1827,14 @@ async def refresh_listing_msg(c, lid, lang):
     await show_my(c, lang, lid=lid)
 
 
-@r.callback_query(F.data == "my")
+@r.callback_query(F.data == "my", flags={"navigation_feedback": True})
 async def my(c: CallbackQuery, lang):
     await show_my(c, lang)
-    await c.answer()
 
 
-@r.callback_query(F.data.regexp(r"^my:\d+$"))
+@r.callback_query(F.data.regexp(r"^my:\d+$"), flags={"navigation_feedback": True})
 async def my_page(c: CallbackQuery, lang):
     await show_my(c, lang, int(c.data[3:]))
-    await c.answer()
 
 
 @r.callback_query(F.data.startswith("lr:"))
@@ -1930,10 +1983,9 @@ async def tasks_text(uid, lang):
     return "\n\n".join(blocks)
 
 
-@r.callback_query(F.data == "tasks")
+@r.callback_query(F.data == "tasks", flags={"navigation_feedback": True})
 async def tasks_view(c: CallbackQuery, lang):
     await screen(c, "tasks", t(lang, "tasks_head") + "\n\n" + await tasks_text(c.from_user.id, lang), sub_kb(lang))
-    await c.answer()
 
 
 # --- rules and profile ---
@@ -1941,6 +1993,7 @@ async def tasks_view(c: CallbackQuery, lang):
 async def rules_accept(c: CallbackQuery, lang):
     await db.execute("update users set rules_ok=true where id=$1", c.from_user.id)
     await cat(c, lang)
+    await c.answer()
 
 
 @r.callback_query(F.data == "rules:view")
@@ -1949,10 +2002,9 @@ async def rules_view(c: CallbackQuery, lang):
     await c.answer()
 
 
-@r.callback_query(F.data == "rt")
+@r.callback_query(F.data == "rt", flags={"navigation_feedback": True})
 async def rating_main(c: CallbackQuery, lang):
     await screen(c, "rating", await rating_text(c.from_user.id, lang), rating_kb(lang))
-    await c.answer()
 
 
 @r.callback_query(F.data == "rt:what")
@@ -1971,22 +2023,27 @@ async def rating_top(c: CallbackQuery, lang):
 
 
 # --- coins ---
-async def tx_lines(uid, lang, limit):
-    rows = await db.fetch("select delta, kind, created from coin_tx where uid=$1 order by id desc limit $2", uid, limit)
+def tx_lines(rows, lang):
     return "\n".join(f"{'🟢' if x['delta'] > 0 else '🔴'} {x['delta']:+d} · {x['created']:%d.%m} · {tx_label(lang, x['kind'])}"
-                     for x in rows) or t(lang, "tx_none")
+                     for x in rows if x["tx_id"] is not None) or t(lang, "tx_none")
 
 
-@r.callback_query(F.data == "coins")
+@r.callback_query(F.data == "coins", flags={"navigation_feedback": True})
 async def coins_view(c: CallbackQuery, lang):
-    uid = c.from_user.id
-    u = await db.fetchrow("select coins, free_coins(id) f from users where id=$1", uid)
+    rows = await db.fetch("""with balance as materialized (
+            select id, coins, free_coins(id) f from users where id=$1
+        )
+        select u.coins, u.f, tx.id tx_id, tx.delta, tx.kind, tx.created
+        from balance u left join lateral (
+            select id, delta, kind, created from coin_tx where uid=u.id order by id desc limit 6
+        ) tx on true
+        order by tx.id desc""", c.from_user.id)
+    u = rows[0]
     text = t(lang, "coins_main", c=u["coins"], h=u["coins"] - u["f"], f=u["f"],
-             warn=t(lang, "coins_warn") if u["f"] <= 0 else "", tx=await tx_lines(uid, lang, 6))
+             warn=t(lang, "coins_warn") if u["f"] <= 0 else "", tx=tx_lines(rows, lang))
     kb = KB(inline_keyboard=[[B(text=t(lang, "b_what"), callback_data="coins:how"), B(text=t(lang, "b_cat"), callback_data="cat")],
                              [B(text=t(lang, "b_invite"), callback_data="inv")], [B(text="🏠", callback_data="menu")]])
     await screen(c, "coins", text, kb)
-    await c.answer()
 
 
 @r.callback_query(F.data == "coins:how")
@@ -3391,7 +3448,7 @@ async def cleanup_loop(bot: Bot):
 # ---------- STARTUP ----------
 async def on_startup(bot: Bot, dispatcher: Dispatcher):
     global db
-    db = await asyncpg.create_pool(DSN, min_size=1, max_size=5, statement_cache_size=0)
+    db = await asyncpg.create_pool(DSN, min_size=1, max_size=5, statement_cache_size=statement_cache_size(DSN))
     await migrate()
     await _load_settings()
     # Keep updates that came while Render was asleep or restarting: they are processed after start.
@@ -3424,6 +3481,7 @@ def main():
     bot = Bot(TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML, link_preview_is_disabled=True))
     dp = Dispatcher(storage=storage)
     dp.message.outer_middleware(Mw())
+    dp.callback_query.outer_middleware(CallbackTiming())
     dp.callback_query.outer_middleware(Mw())
     dp.include_router(ar)
     dp.include_router(r)
