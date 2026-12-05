@@ -412,6 +412,38 @@ T = {
     "task_paid_amount": ("Начислено: {n} 🪙", "Нараховано: {n} 🪙", "Paid: {n} 🪙"),
     "task_reason": ("Причина спора: {reason}", "Причина спору: {reason}", "Dispute reason: {reason}"),
     "tx_listing_ref": ("анкета #{n}", "анкета №{n}", "listing #{n}"),
+    "cat_back": ("◀️ К анкете", "◀️ До анкети", "◀️ Back to listing"),
+    "cat_wallet": ("🪙 Мой баланс", "🪙 Мій баланс", "🪙 My balance"),
+    "cat_author": ("👤 Об авторе", "👤 Про автора", "👤 About the author"),
+    "author_summary": ("👤 <b>Автор анкеты</b> · {who}\n🏆 Рейтинг: {r}\n👍 Подтверждает: {p}", "👤 <b>Автор анкети</b> · {who}\n🏆 Рейтинг: {r}\n👍 Підтверджує: {p}", "👤 <b>Listing author</b> · {who}\n🏆 Rating: {r}\n👍 Approval rate: {p}"),
+    "card_task": ("1. <b>Задание</b>\n{d}", "1. <b>Завдання</b>\n{d}", "1. <b>Task</b>\n{d}"),
+    "card_no_desc": ("Откройте ссылку и выполните задание сервиса.", "Відкрийте посилання й виконайте завдання сервісу.", "Open the link and complete the service’s task."),
+    "card_sub_desc": ("Откройте канал и подпишитесь.", "Відкрийте канал і підпишіться.", "Open the channel and subscribe."),
+    "card_proof": ("2. <b>Подтверждение</b> · {s}", "2. <b>Підтвердження</b> · {s}", "2. <b>Proof</b> · {s}"),
+    "card_proof_one": ("1 скриншот после выполнения", "1 скриншот після виконання", "1 screenshot after completion"),
+    "card_proof_two": ("2 скриншота: до и после выполнения", "2 скриншоти: до й після виконання", "2 screenshots: before and after completion"),
+    "card_proof_bot": ("бот проверит подписку", "бот перевірить підписку", "the bot checks your subscription"),
+    "card_pay": ("3. <b>Оплата</b> · {n} 🪙", "3. <b>Оплата</b> · {n} 🪙", "3. <b>Reward</b> · {n} 🪙"),
+    "card_sub_watch": ("4. <b>Наблюдение</b> · сохраняйте подписку {d} дн. после оплаты", "4. <b>Нагляд</b> · залишайтеся підписаними {d} дн. після оплати", "4. <b>Subscription watch</b> · stay subscribed for {d} days after payment"),
+    "card_author_info": ("🏆 Рейтинг автора: {r} · 👍 Подтверждает: {p}", "🏆 Рейтинг автора: {r} · 👍 Підтверджує: {p}", "🏆 Author rating: {r} · 👍 Approval rate: {p}"),
+    "proof_review": ("📸 <b>Скриншот {n} из {total}</b>\nПроверьте доказательства. Автор получит их после нажатия «Отправить заявку».", "📸 <b>Скриншот {n} із {total}</b>\nПеревірте докази. Автор отримає їх після натискання «Надіслати заявку».", "📸 <b>Screenshot {n} of {total}</b>\nCheck your proof. The author receives it when you tap “Submit claim”."),
+    "proof_replace": ("🔄 Заменить этот скриншот", "🔄 Замінити цей скриншот", "🔄 Replace this screenshot"),
+    "proof_replace_ask": ("Пришлите новый скриншот {n} из {total}.", "Надішліть новий скриншот {n} із {total}.", "Send a new screenshot for {n} of {total}."),
+    "proof_prev": ("◀️ К скриншоту", "◀️ До скриншота", "◀️ Back to screenshot"),
+    "proof_submit": ("✅ Отправить заявку", "✅ Надіслати заявку", "✅ Submit claim"),
+    "proof_stale": ("Этот просмотр больше не актуален.", "Цей перегляд уже неактуальний.", "This preview is no longer current."),
+    "claim_open": ("📋 Открыть заявку", "📋 Відкрити заявку", "📋 Open claim"),
+    "claim_charge": ("Оплачено из ваших монет: {n} 🪙", "Оплачено з ваших монет: {n} 🪙", "Paid from your balance: {n} 🪙"),
+    "wallet_held": ("🔒 Монеты в резерве", "🔒 Монети в резерві", "🔒 Reserved coins"),
+    "wallet_held_title": ("🔒 <b>Монеты в резерве</b> · {n} 🪙\nОткройте заявку, чтобы увидеть статус и сроки.", "🔒 <b>Монети в резерві</b> · {n} 🪙\nВідкрийте заявку, щоб побачити статус і строки.", "🔒 <b>Reserved coins</b> · {n} 🪙\nOpen a claim to see its status and deadlines."),
+    "wallet_held_empty": ("Сейчас нет монет в резерве.", "Зараз немає монет у резерві.", "You have no coins reserved right now."),
+    "wallet_back": ("◀️ К монетам", "◀️ До монет", "◀️ Back to coins"),
+    "hold_back": ("◀️ К резерву", "◀️ До резерву", "◀️ Back to reserved coins"),
+    "find_task": ("🔎 Найти задание", "🔎 Знайти завдання", "🔎 Find a task"),
+    "open_channel": ("📢 Открыть канал", "📢 Відкрити канал", "📢 Open channel"),
+    "check_again": ("🔄 Проверить ещё раз", "🔄 Перевірити ще раз", "🔄 Check again"),
+    "edit_link_now": ("✏️ Изменить ссылку", "✏️ Змінити посилання", "✏️ Change link"),
+    "resume_draft": ("📝 К черновику", "📝 До чернетки", "📝 Back to draft"),
 }
 
 # Coin transaction labels for the history screens
@@ -787,7 +819,15 @@ async def user_lang(uid):
     return lang if lang in LANGS else "ru"
 
 
-async def notify(bot, uid, key, cat=None, kb=None, img=None, **kw):
+def claim_open_kb(lang, cid, origin=None):
+    suffix = f":{origin}" if origin else ""
+    rows = [[B(text=t(lang, "claim_open"), callback_data=f"tc:{cid}{suffix}")]]
+    if origin:
+        rows.append([catalog_back(lang, origin)])
+    return KB(inline_keyboard=rows)
+
+
+async def notify(bot, uid, key, cat=None, kb=None, img=None, *, claim_id=None, **kw):
     """Sends a localized message. cat is the notification category the user may have turned off; None = always."""
     u = await db.fetchrow("select lang, notif_off, banned from users where id=$1", uid)
     if not u or u["banned"]:
@@ -795,6 +835,8 @@ async def notify(bot, uid, key, cat=None, kb=None, img=None, **kw):
     if cat and cat in (u["notif_off"] or []):
         return False
     lang = u["lang"] if u["lang"] in LANGS else "ru"
+    if claim_id is not None and kb is None:
+        kb = claim_open_kb(lang, claim_id)
     try:
         if img:
             await send_screen(bot, uid, img, t(lang, key, **kw), kb)
@@ -941,17 +983,18 @@ async def confirm_claim_in_transaction(con, cid, fee, bonus, need, *, auto=False
             await add_coins(con, inviter, bonus, "invite", cid)
         else:
             inviter = None
-    return g, rc, price, reward, title, inviter
+    return g, rc, price, reward, title, inviter, cid
 
 
 async def notify_confirmed(bot, payment, bonus, *, auto=False, forced=False, verified=False):
     """Notify users only after the payment transaction has committed."""
-    g, rc, price, reward, title, inviter = payment
+    g, rc, price, reward, title, inviter, cid = payment
     if not verified:  # a verified executor sees the result on the screen of the claim itself
-        await notify(bot, g, "claim_ok", cat=None if forced else "claims", t=esc(title), n=reward, f=await free_coins(g))
+        await notify(bot, g, "claim_ok", cat=None if forced else "claims", claim_id=cid,
+                     t=esc(title), n=reward, f=await free_coins(g))
     lang_rc = await user_lang(rc)
     note = t(lang_rc, "auto_note") if auto else (t(lang_rc, "ver_note") if verified else "")
-    await notify(bot, rc, "claim_paid", cat=None if forced else "coins", n=price, who=await who_label(g), t=esc(title),
+    await notify(bot, rc, "claim_paid", cat=None if forced else "coins", claim_id=cid, n=price, who=await who_label(g), t=esc(title),
                  auto=note, f=await free_coins(rc))
     if inviter:
         await notify(bot, inviter, "n_invite", cat="coins", n=bonus)
@@ -985,8 +1028,8 @@ async def reject_claim(bot, cid):
             await con.execute("update users set fakes=fakes+1 where id=$1", row["giver"])
             if per:
                 await add_coins(con, row["giver"], -per, "fake", cid)
-    await notify(bot, row["giver"], "claim_fake", t=esc(title), n=per)
-    await notify(bot, row["receiver"], "claim_refund", t=esc(title), n=row["price"])
+    await notify(bot, row["giver"], "claim_fake", claim_id=cid, t=esc(title), n=per)
+    await notify(bot, row["receiver"], "claim_refund", claim_id=cid, t=esc(title), n=row["price"])
     await refresh_owner(row["giver"], bot)
     await refresh_owner(row["receiver"], bot)
     return True
@@ -1004,7 +1047,7 @@ async def send_claim_to_author(bot, cid):
             await forward_proof(bot, card["receiver"], card["giver"], card["mid_before"], card["proof_before"])
         await forward_proof(bot, card["receiver"], card["giver"], card["mid"], card["proof"])
         kb = KB(inline_keyboard=[[B(text=t(lang, "yes_btn"), callback_data=f"cf:{cid}"),
-                                  B(text=t(lang, "no_btn"), callback_data=f"cd:{cid}")]])
+                                  B(text=t(lang, "no_btn"), callback_data=f"cd:{cid}")]] + claim_open_kb(lang, cid).inline_keyboard)
         await bot.send_message(card["receiver"], t(lang, "claim_author", who=who, t=esc(card["title"]), p=card["price"],
                                                    d=await setting("claim_hours")), reply_markup=kb)
     except Exception:
@@ -1052,7 +1095,7 @@ async def claims_expiry(bot):
                     where c.status='pending' and not c.verified and not c.reminded
                       and c.created < now() - make_interval(hours => $1)""", hours - 2):
                 await db.execute("update claims set reminded=true where id=$1", x["id"])
-                await notify(bot, x["receiver"], "remind", t=esc(x["title"]), p=x["price"])
+                await notify(bot, x["receiver"], "remind", claim_id=x["id"], t=esc(x["title"]), p=x["price"])
         for x in await db.fetch("""select c.id from claims c where c.status='pending' and not c.verified
                 and c.created < now() - make_interval(hours => $1)
                 and not exists (select 1 from fsm f where f.state=$2 and f.data->>'cid' = c.id::text
@@ -1060,9 +1103,9 @@ async def claims_expiry(bot):
             await apply_confirmed(bot, x["id"], auto=True)
         for x in await db.fetch("""update claims c set status='expired', decided=now()
                 where status='disputed' and disputed_at < now() - interval '7 days'
-                returning c.giver, c.receiver, (select title from listings where id=c.listing_id) title"""):
+                returning c.id, c.giver, c.receiver, (select title from listings where id=c.listing_id) title"""):
             for uid in (x["giver"], x["receiver"]):
-                await notify(bot, uid, "claim_expired", t=esc(x["title"] or "—"))
+                await notify(bot, uid, "claim_expired", claim_id=x["id"], t=esc(x["title"] or "—"))
             await refresh_owner(x["receiver"], bot)
     except Exception:
         log.exception("claims expiry failed")
@@ -1208,8 +1251,8 @@ async def unsub_reverse(bot, cid):
                                    row["giver"])
     lang = await user_lang(row["giver"])
     extra = t(lang, "n_unsub_block", n=lim) if lim and n >= lim else ""
-    await notify(bot, row["giver"], "n_unsub", t=esc(title), r=reward, p=pen, f=await free_coins(row["giver"]), x=extra)
-    await notify(bot, row["receiver"], "n_unsub_refund", cat="coins", t=esc(title), n=row["price"],
+    await notify(bot, row["giver"], "n_unsub", claim_id=cid, t=esc(title), r=reward, p=pen, f=await free_coins(row["giver"]), x=extra)
+    await notify(bot, row["receiver"], "n_unsub_refund", cat="coins", claim_id=cid, t=esc(title), n=row["price"],
                  f=await free_coins(row["receiver"]))
     await refresh_owner(row["giver"], bot)
     await refresh_owner(row["receiver"], bot)
@@ -1265,7 +1308,9 @@ async def require_claim_listing(con, listing, *, verified):
     # Hold a shared row lock until the claim is committed so pause or link edits cannot pass it.
     if not await con.fetchval("""select id from listings where id=$1 and owner=$2 and price=$3 and link=$4
             and chan_id is not distinct from $5 and chan_check=$6 and status='active' and not owner_paused
-            for share""", listing["id"], listing["owner"], listing["price"], listing["link"], listing["chan_id"], verified):
+            and ($7::int is null or proof_mode=$7)
+            for share""", listing["id"], listing["owner"], listing["price"], listing["link"], listing["chan_id"], verified,
+                              listing.get("proof_mode")):
         raise _ListingUnavailable()
 
 
@@ -1291,16 +1336,24 @@ async def pay_verified_subscription(uid, listing, fee, bonus, need, watch_days):
     return payment
 
 
-async def claim_by_subscription(c: CallbackQuery, lang, x):
+async def subscription_retry(c, lang, listing, origin, message):
+    rows = [[B(text=t(lang, "open_channel"), url=listing["link"])],
+            [B(text=t(lang, "check_again"), callback_data=claim_action(listing["id"], origin))],
+            [catalog_back(lang, origin)]]
+    await screen(c, "sub", t(lang, message), KB(inline_keyboard=rows))
+    await c.answer()
+
+
+async def claim_by_subscription(c: CallbackQuery, lang, x, origin=None):
     """Listing with a channel where the bot is an admin: the bot checks the subscription itself and pays at once."""
     uid = c.from_user.id
     st = await check_member(c.bot, x["chan_id"], uid)
     if st == "lost":
-        return await c.answer(t(lang, "chan_off_now"), show_alert=True)
+        return await subscription_retry(c, lang, x, origin, "chan_off_now")
     if st == "error":
-        return await c.answer(t(lang, "chan_err"), show_alert=True)
+        return await subscription_retry(c, lang, x, origin, "chan_err")
     if st != "in":
-        return await c.answer(t(lang, "chan_not_sub"), show_alert=True)
+        return await subscription_retry(c, lang, x, origin, "chan_not_sub")
     try:
         fee, bonus, need = await payment_settings()
         wd = await num("watch_days")
@@ -1315,10 +1368,11 @@ async def claim_by_subscription(c: CallbackQuery, lang, x):
         return await c.answer(t(lang, "claim_gone"), show_alert=True)
     except Exception:
         log.exception("paying a verified claim failed")
-        return await c.answer(t(lang, "chan_err"), show_alert=True)
+        return await subscription_retry(c, lang, x, origin, "chan_err")
     try:
         w = t(lang, "sub_watch", d=wd, p=await num("unsub_penalty")) if wd > 0 else ""
-        await send_menu(c, lang, t(lang, "sub_paid", n=payment[3], w=w))
+        rows = claim_open_kb(lang, payment[-1], origin).inline_keyboard + home_kb().inline_keyboard
+        await screen(c, "saved", t(lang, "sub_paid", n=payment[3], w=w), KB(inline_keyboard=rows))
         await c.answer()
     finally:
         try:
@@ -1373,10 +1427,11 @@ def lang_kb():
                                 B(text="🇬🇧 English", callback_data="sl:en")]])
 
 
-def menu_kb(lang, is_admin=False):
+def menu_kb(lang, is_admin=False, *, resume_draft=False):
     def b(k, cb):
         return B(text=t(lang, k), callback_data=cb)
-    rows = [[b("b_cat", "cat")], [b("b_new", "new"), b("b_my", "my")], [b("b_coins", "coins"), b("b_rating", "rt")],
+    rows = [[b("b_cat", "cat")], [b("resume_draft" if resume_draft else "b_new", "new"), b("b_my", "my")],
+            [b("b_coins", "coins"), b("b_rating", "rt")],
             [b("b_notif", "nt"), b("b_lang", "lang")], [b("b_support", "sup")]]
     if is_admin:
         rows.append([b("b_admin", "adm")])
@@ -1595,6 +1650,8 @@ class Claim(StatesGroup):
     before = State()
     after = State()
     proof = State()
+    review = State()
+    replace = State()
 
 
 class Reason(StatesGroup):
@@ -1610,12 +1667,12 @@ r = Router()
 r.callback_query.middleware(NavigationFeedback())
 
 
-async def send_menu(target, lang, text=None, img="welcome"):
+async def send_menu(target, lang, text=None, img="welcome", *, resume_draft=False):
     uid = target.from_user.id
     body = t(lang, "menu", f=await free_coins(uid))
     if text:
         body = f"{text}\n\n{body}"
-    await screen(target, img, body, menu_kb(lang, uid in ADMIN_IDS))
+    await screen(target, img, body, menu_kb(lang, uid in ADMIN_IDS, resume_draft=resume_draft))
 
 
 @r.message(CommandStart())
@@ -1633,8 +1690,10 @@ async def cancel(m, lang, state: FSMContext):
 
 @r.callback_query(F.data == "menu", flags={"navigation_feedback": True})
 async def menu(c: CallbackQuery, lang, state: FSMContext):
-    await storage.clear(state.key)
-    await send_menu(c, lang)
+    resume = await state.get_state() == New.preview.state
+    if not resume:
+        await storage.clear(state.key)
+    await send_menu(c, lang, resume_draft=resume)
 
 
 @r.callback_query(F.data == "noop")
@@ -1664,12 +1723,15 @@ async def lang_set(c: CallbackQuery):
 
 # --- create listing (needs at least one free coin) ---
 def no_coins_kb(lang):
-    return KB(inline_keyboard=[[B(text=t(lang, "b_cat"), callback_data="cat")],
+    return KB(inline_keyboard=[[B(text=t(lang, "find_task"), callback_data="cat")],
                                [B(text=t(lang, "b_coins"), callback_data="coins"), B(text="🏠", callback_data="menu")]])
 
 
 @r.callback_query(F.data == "new")
 async def new(c: CallbackQuery, lang, state: FSMContext):
+    if await state.get_state() == New.preview.state:
+        await listing_preview(c, lang, await state.get_data())
+        return await c.answer()
     await state.clear()
     f = await free_coins(c.from_user.id)
     if f < 1:
@@ -1725,18 +1787,24 @@ def edit_value(raw, field):
     return normalize_link(value)
 
 
-async def listing_preview(target, lang, draft):
+async def listing_preview(target, lang, draft, issue=None):
     token = draft["draft_token"]
-    kb = KB(inline_keyboard=[
+    rows = [
         [B(text=t(lang, "b_publish"), callback_data=f"npub:{token}")],
         [B(text=t(lang, f"edit_{label}"), callback_data=f"npedit:{token}:{field}")
-         for field, label in (("t", "title"), ("d", "desc"), ("l", "link"))],
+         for field, label in (("t", "title"), ("d", "desc"), ("l", "link")) if issue != "dup_link" or field != "l"],
         [B(text=t(lang, "b_cancel"), callback_data="cancel")],
-    ])
+    ]
+    if issue == "dup_link":
+        rows.insert(0, [B(text=t(lang, "edit_link_now"), callback_data=f"npedit:{token}:l")])
+    elif issue == "draft_no_coins":
+        rows.insert(0, [B(text=t(lang, "find_task"), callback_data="cat")])
     desc = f"\n{esc(draft['desc'])}" if draft.get("desc") else ""
     text = (f"<b>{t(lang, 'draft_head')}</b>\n{t(lang, 'c_' + draft['cat'])}\n"
             f"<b>{esc(draft['title'])}</b>{desc}\n🔗 {esc(draft['draft_link'])}\n\n{t(lang, 'draft_price', p=1)}")
-    await screen(target, "new", text, kb)
+    if issue:
+        text += f"\n\n⚠️ {t(lang, issue)}"
+    await screen(target, "new", text, KB(inline_keyboard=rows))
 
 
 async def update_listing_preview(target, lang, state, **fields):
@@ -1825,11 +1893,13 @@ async def new_publish(c: CallbackQuery, lang, state: FSMContext):
     try:
         await publish_listing(uid, draft, mx, chan_id, chan_ok)
     except _DuplicateLink:
-        return await c.answer(t(lang, "dup_link"), show_alert=True)
+        await listing_preview(c, lang, draft, "dup_link")
+        return await c.answer()
     except _ListingLimit:
         return await c.answer(t(lang, "listings_max", n=mx), show_alert=True)
     except _NoCoins:
-        return await c.answer(t(lang, "draft_no_coins"), show_alert=True)
+        await listing_preview(c, lang, draft, "draft_no_coins")
+        return await c.answer()
     except _ListingUnavailable:
         return await c.answer(t(lang, "listing_uneditable"), show_alert=True)
     if (await state.get_data()).get("draft_token") == token:
@@ -1857,6 +1927,17 @@ async def new_not_text(m: Message, lang):
 
 
 # --- catalog ---
+CAT_ORIGIN = r"(?:all|bot|channel|other):[0-9]{1,9}:[0-9]{1,10}"
+
+
+def catalog_back(lang, origin):
+    return B(text=t(lang, "cat_back"), callback_data=f"cb:{origin}" if origin else "cat")
+
+
+def claim_action(lid, origin):
+    return f"cl:{lid}:{origin.rsplit(':', 1)[0]}" if origin else f"cl:{lid}"
+
+
 @r.callback_query(F.data == "cat", flags={"navigation_feedback": True})
 async def cat(c: CallbackQuery, lang):
     rows = await db.fetch(f"""select viewer.rules_ok, counts.category, counts.n
@@ -1869,21 +1950,22 @@ async def cat(c: CallbackQuery, lang):
     await screen(c, "catalog", t(lang, "cat_head"), cat_kb(lang, lambda k: f"p:{k}:0", counts))
 
 
-async def show_page(c, lang, cat_, p):
+async def show_page(c, lang, cat_, p, listing_id=None):
     cond, args = VISIBLE, []
     if cat_ != "all":
         args.append(cat_)
         cond += f" and l.category=${len(args)}"
     args.append(c.from_user.id)
     n_uid = len(args)
-    cond += (f" and not exists (select 1 from skips s where s.uid=${n_uid} and s.listing_id=l.id)"
-             f" and not exists (select 1 from claims cl where cl.giver=${n_uid} and cl.listing_id=l.id and cl.status <> 'expired')")
+    cond += f" and not exists (select 1 from skips s where s.uid=${n_uid} and s.listing_id=l.id)"
     ulim = await num("unsub_limit")
     if ulim:
         args.append(ulim)
         cond += (f" and ((select unsubs from users where id=${n_uid}) < ${len(args)}"
                  " or (l.category <> 'channel' and l.chan_id is null))")
-    args.append(max(0, p) + 1)
+    args.extend((max(0, p) + 1, listing_id))
+    cond += (f" and (l.id=${len(args)}::bigint or not exists (select 1 from claims cl"
+             f" where cl.giver=${n_uid} and cl.listing_id=l.id and cl.status<>'expired'))")
     # Select the requested card and its totals from the same database snapshot.
     x = await db.fetchrow(
         f"""with visible as (
@@ -1894,26 +1976,32 @@ async def show_page(c, lang, cat_, p):
                        row_number() over (order by boosted desc, price desc, updated desc, id) as page_number
                 from visible
             )
-            select card.*, stats.ok, stats.nope
+            select card.*, stats.ok, stats.nope,
+                (select c.id from claims c where c.giver=${n_uid} and c.listing_id=card.id
+                    and c.status<>'expired' order by c.id desc limit 1) submitted_id
             from ranked card
             cross join lateral (
                 select count(*) filter (where status='confirmed' and disputed_at is null and not auto and not verified) ok,
                        count(*) filter (where disputed_at is not null) nope
                 from claims where receiver=card.owner
             ) stats
-            where card.page_number = least(${len(args)}::bigint, card.page_total)""", *args)
+            where card.page_number = coalesce((select page_number from ranked where id=${len(args)}::bigint),
+                least(${len(args) - 1}::bigint, card.page_total))""", *args)
     if not x:
         return await screen(c, "empty", t(lang, "empty"), home_kb())
     p, n = x["page_number"] - 1, x["page_total"]
     total = x["ok"] + x["nope"]
     pct = t(lang, "pct_fmt", p=round(100 * x["ok"] / total), n=total) if total else t(lang, "pct_none")
-    shots = t(lang, "shots_bot") if x["chan_check"] else (t(lang, "shots_2") if x["proof_mode"] == 2 else t(lang, "shots_1"))
+    proof_key = "card_proof_bot" if x["chan_check"] else ("card_proof_two" if x["proof_mode"] == 2 else "card_proof_one")
     reward = calc_reward(x["price"], await num("fee_pct"))
-    info = t(lang, "card_info", n=reward, r=x["rating"], p=pct, s=shots)
+    default_desc = "card_sub_desc" if x["chan_check"] else "card_no_desc"
+    steps = [t(lang, "card_task", d=esc(x["descr"]) if x["descr"] else t(lang, default_desc)),
+             t(lang, "card_proof", s=t(lang, proof_key)), t(lang, "card_pay", n=reward)]
+    if x["chan_check"] and (wd := await num("watch_days")) > 0:
+        steps.append(t(lang, "card_sub_watch", d=wd))
     text = f"{'🚀 ' if x['boosted'] else ''}{t(lang, 'c_' + x['category'])}\n<b>{esc(x['title'])}</b>"
-    if x["descr"]:
-        text += f"\n{esc(x['descr'])}"
-    text += f"\n\n{info}"
+    text += "\n\n" + "\n".join(steps) + "\n\n" + t(lang, "card_author_info", r=x["rating"], p=pct)
+    origin = f"{cat_}:{p}:{x['id']}"
     rows = []
     if x["owner"] == c.from_user.id:
         text += f"\n\n<i>{t(lang, 'yours')}</i>"
@@ -1923,17 +2011,22 @@ async def show_page(c, lang, cat_, p):
         else:
             url = f"tg://user?id={x['owner']}"
             text += f"\n\n<i>{t(lang, 'hint')}</i>"
-        rows += [[B(text=t(lang, "open_link"), url=x["link"])],
-                 [B(text=t(lang, "claim", n=reward), callback_data=f"cl:{x['id']}")],
-                 [B(text=t(lang, "skip"), callback_data=f"sk:{x['id']}:{cat_}:{p}")],
-                 [B(text=t(lang, "write"), url=url)],
+        rows.append([B(text=t(lang, "open_link"), url=x["link"])])
+        if x["submitted_id"] is not None:
+            rows.append(claim_open_kb(lang, x["submitted_id"], origin).inline_keyboard[0])
+        else:
+            rows.extend([[B(text=t(lang, "claim", n=reward), callback_data=claim_action(x["id"], origin))],
+                         [B(text=t(lang, "skip"), callback_data=f"sk:{x['id']}:{cat_}:{p}")]])
+        rows += [[B(text=t(lang, "write"), url=url), B(text=t(lang, "cat_author"), callback_data=f"ca:{origin}")],
                  [B(text=t(lang, "report"), callback_data=f"rp:{x['id']}")]]
+    rows.append([B(text=t(lang, "cat_wallet"), callback_data=f"cw:{origin}")])
     nav = []
     if p > 0:
         nav.append(B(text="◀️", callback_data=f"p:{cat_}:{p - 1}"))
     nav.append(B(text=f"{p + 1}/{n}", callback_data="noop"))
     if p < n - 1:
-        nav.append(B(text="▶️", callback_data=f"p:{cat_}:{p + 1}"))
+        next_page = p if x["submitted_id"] is not None else p + 1
+        nav.append(B(text="▶️", callback_data=f"p:{cat_}:{next_page}"))
     kb = KB(inline_keyboard=rows + [nav, [B(text="🏠", callback_data="menu")]])
     await screen(c, "browse", text, kb)
     await log_event(c.from_user.id, "view")
@@ -1942,15 +2035,42 @@ async def show_page(c, lang, cat_, p):
 @r.callback_query(F.data.startswith("p:"), flags={"navigation_feedback": True})
 async def page(c: CallbackQuery, lang):
     _, cat_, p = c.data.split(":")
-    if int(p) > 0:
+    await catalog_page(c, lang, cat_, int(p))
+
+
+@r.callback_query(F.data.regexp(rf"^cb:{CAT_ORIGIN}$"), flags={"navigation_feedback": True})
+async def catalog_return(c: CallbackQuery, lang):
+    _, cat_, p, lid = c.data.split(":")
+    await catalog_page(c, lang, cat_, int(p), int(lid))
+
+
+async def catalog_page(c, lang, cat_, p, lid=None):
+    if p > 0:
         ch = await sub_gate(c.bot, c.from_user.id)
         if ch:
             rows = []
             if ch.startswith("@"):
                 rows.append([B(text=t(lang, "b_sub"), url=f"https://t.me/{ch[1:]}")])
-            rows.append([B(text=t(lang, "check"), callback_data=f"p:{cat_}:{p}")])
+            back = f"cb:{cat_}:{p}:{lid}" if lid is not None else f"p:{cat_}:{p}"
+            rows.append([B(text=t(lang, "check"), callback_data=back)])
             return await screen(c, "sub", t(lang, "sub", ch=esc(ch)), KB(inline_keyboard=rows))
-    await show_page(c, lang, cat_, int(p))
+    await show_page(c, lang, cat_, p, lid)
+
+
+@r.callback_query(F.data.regexp(rf"^ca:{CAT_ORIGIN}$"))
+async def catalog_author(c: CallbackQuery, lang):
+    origin = c.data[3:]
+    lid = int(origin.rsplit(":", 1)[1])
+    row = await db.fetchrow(f"""select l.owner, u.username, u.rating from listings l
+        join users u on u.id=l.owner where l.id=$1 and {VISIBLE}""", lid)
+    if not row:
+        return await c.answer(t(lang, "claim_gone"), show_alert=True)
+    s = await owner_stats(row["owner"])
+    pct = t(lang, "pct_fmt", p=s["pct"], n=s["total"]) if s["total"] else t(lang, "pct_none")
+    who = f"@{esc(row['username'])}" if row["username"] else f"<code>{row['owner']}</code>"
+    kb = KB(inline_keyboard=[[catalog_back(lang, origin)], [B(text="🏠", callback_data="menu")]])
+    await screen(c, "rating", t(lang, "author_summary", who=who, r=row["rating"], p=pct), kb)
+    await c.answer()
 
 
 @r.callback_query(F.data.startswith("sk:"), flags={"navigation_feedback": True})
@@ -2322,12 +2442,27 @@ async def tasks_view(c: CallbackQuery, lang):
 @r.callback_query(F.data.regexp(r"^td:[0-9]{1,19}:[0-9]{1,7}$"))
 async def task_detail(c: CallbackQuery, lang):
     _, cid, p = c.data.split(":")
-    claim = await db.fetchrow("""select c.id, c.status, c.created, c.price, c.reward, c.verified, c.watch_done,
+    await show_claim_details(c, lang, int(cid), f"tasks:{p}", role="giver")
+
+
+@r.callback_query(F.data.regexp(rf"^tc:[0-9]{{1,19}}(?::{CAT_ORIGIN})?$"))
+async def open_claim(c: CallbackQuery, lang):
+    _, cid, *origin = c.data.split(":", 2)
+    await show_claim_details(c, lang, int(cid), f"cb:{origin[0]}" if origin else None)
+
+
+async def show_claim_details(c, lang, cid, back=None, *, role=None):
+    uid = c.from_user.id
+    if cid > 2**63 - 1:
+        return await c.answer(t(lang, "task_missing"), show_alert=True)
+    claim = await db.fetchrow("""select c.id, c.giver, c.receiver, c.status, c.created, c.price, c.reward, c.verified, c.watch_done,
             c.watch_until, c.disputed_at, c.reason, coalesce(l.title, '—') title
-        from claims c left join listings l on l.id=c.listing_id where c.id=$1 and c.giver=$2""",
-                              int(cid), c.from_user.id)
+        from claims c left join listings l on l.id=c.listing_id
+        where c.id=$1 and (($3::text is distinct from 'receiver' and c.giver=$2)
+            or ($3 is distinct from 'giver' and c.receiver=$2))""", cid, uid, role)
     if not claim:
         return await c.answer(t(lang, "task_missing"), show_alert=True)
+    is_author = claim["receiver"] == uid
     lines = [f"<b>{t(lang, 'task_id', n=claim['id'])} · {esc(claim['title'])}</b>",
              t(lang, task_status_key(claim)), t(lang, "task_created", date=task_date(claim["created"]))]
     if claim["status"] in ("pending", "disputed"):
@@ -2342,10 +2477,15 @@ async def task_detail(c: CallbackQuery, lang):
     elif claim["status"] == "expired" and claim["verified"]:
         lines.append(t(lang, "task_retry"))
     if claim["status"] == "confirmed" and claim["reward"] is not None:
-        lines.append(t(lang, "task_paid_amount", n=claim["reward"]))
+        lines.append(t(lang, "claim_charge" if is_author else "task_paid_amount", n=claim["price"] if is_author else claim["reward"]))
     if claim["reason"]:
         lines.append(t(lang, "task_reason", reason=esc(claim["reason"])))
-    await screen(c, "tasks", "\n".join(lines), sub_kb(lang, back=f"tasks:{p}"))
+    back = back or ("coins" if is_author else "tasks")
+    kb = sub_kb(lang, back=back)
+    if is_author and claim["status"] == "pending" and not claim["verified"]:
+        kb = KB(inline_keyboard=[[B(text=t(lang, "yes_btn"), callback_data=f"cf:{cid}"),
+                                  B(text=t(lang, "no_btn"), callback_data=f"cd:{cid}")]] + kb.inline_keyboard)
+    await screen(c, "tasks", "\n".join(lines), kb)
     await c.answer()
 
 
@@ -2405,6 +2545,15 @@ def tx_lines(rows, lang):
 
 @r.callback_query(F.data == "coins", flags={"navigation_feedback": True})
 async def coins_view(c: CallbackQuery, lang):
+    await show_wallet(c, lang)
+
+
+@r.callback_query(F.data.regexp(rf"^cw:{CAT_ORIGIN}$"), flags={"navigation_feedback": True})
+async def catalog_wallet(c: CallbackQuery, lang):
+    await show_wallet(c, lang, c.data[3:])
+
+
+async def show_wallet(c, lang, origin=None):
     rows = await db.fetch("""with balance as materialized (
             select id, coins, free_coins(id) f from users where id=$1
         )
@@ -2419,9 +2568,47 @@ async def coins_view(c: CallbackQuery, lang):
     u = rows[0]
     text = t(lang, "coins_main", c=u["coins"], h=u["coins"] - u["f"], f=u["f"],
              warn=t(lang, "coins_warn") if u["f"] <= 0 else "", tx=tx_lines(rows, lang))
-    kb = KB(inline_keyboard=[[B(text=t(lang, "b_what"), callback_data="coins:how"), B(text=t(lang, "b_cat"), callback_data="cat")],
-                             [B(text=t(lang, "b_invite"), callback_data="inv")], [B(text="🏠", callback_data="menu")]])
+    rows = [[B(text=t(lang, "wallet_held"), callback_data=f"rh:0:{origin}" if origin else "rh:0")],
+            [B(text=t(lang, "b_what"), callback_data="coins:how"), B(text=t(lang, "b_cat"), callback_data="cat")],
+            [B(text=t(lang, "b_invite"), callback_data="inv")]]
+    if origin:
+        rows.append([catalog_back(lang, origin)])
+    rows.append([B(text="🏠", callback_data="menu")])
+    kb = KB(inline_keyboard=rows)
     await screen(c, "coins", text, kb)
+
+
+@r.callback_query(F.data.regexp(rf"^rh:[0-9]{{1,7}}(?::{CAT_ORIGIN})?$"), flags={"navigation_feedback": True})
+async def reserved_coins(c: CallbackQuery, lang):
+    _, page, *origin = c.data.split(":", 2)
+    p = int(page)
+    suffix = f":{origin[0]}" if origin else ""
+    rows = await db.fetch("""with held as (
+            select c.id, c.price, coalesce(l.title, '—') title, sum(c.price) over () total
+            from claims c left join listings l on l.id=c.listing_id
+            where c.receiver=$1 and c.status in ('pending','disputed')
+        ) select * from held order by id desc offset $2 limit $3""", c.from_user.id, p * TASKS_PER_PAGE, TASKS_PER_PAGE + 1)
+    if not rows and p:
+        kb = sub_kb(lang, back=f"rh:0{suffix}")
+        return await screen(c, "coins", t(lang, "wallet_held_empty"), kb)
+    buttons = [[B(text=f"{r['title'][:32]} · {r['price']} 🪙 · #{r['id']}", callback_data=f"rd:{r['id']}:{p}{suffix}")]
+               for r in rows[:TASKS_PER_PAGE]]
+    nav = []
+    if p:
+        nav.append(B(text="◀️", callback_data=f"rh:{p - 1}{suffix}"))
+    if len(rows) > TASKS_PER_PAGE:
+        nav.append(B(text="▶️", callback_data=f"rh:{p + 1}{suffix}"))
+    if nav:
+        buttons.append(nav)
+    buttons.append([B(text=t(lang, "wallet_back"), callback_data=f"cw:{origin[0]}" if origin else "coins")])
+    body = t(lang, "wallet_held_title", n=rows[0]["total"]) if rows else t(lang, "wallet_held_empty")
+    await screen(c, "coins", body, KB(inline_keyboard=buttons))
+
+
+@r.callback_query(F.data.regexp(rf"^rd:[0-9]{{1,19}}:[0-9]{{1,7}}(?::{CAT_ORIGIN})?$"))
+async def reserved_claim(c: CallbackQuery, lang):
+    _, cid, page_and_origin = c.data.split(":", 2)
+    await show_claim_details(c, lang, int(cid), f"rh:{page_and_origin}", role="receiver")
 
 
 @r.callback_query(F.data == "coins:how")
@@ -2481,49 +2668,82 @@ async def forward_proof(bot, to_uid, from_uid, mid, fid):
         await bot.send_photo(to_uid, fid)
 
 
-async def proof_used(file_uid):
-    """True when this exact picture was already sent as proof in any claim (Telegram keeps file_unique_id per file)."""
-    return await db.fetchval("""select exists(select 1 from claims where proof_uid=$1)
+async def proof_used(file_uid, con=None):
+    """Check both proof slots for the same Telegram file."""
+    return await (con or db).fetchval("""select exists(select 1 from claims where proof_uid=$1)
         or exists(select 1 from claims where proof_before_uid=$1)""", file_uid)
 
 
-async def claim_create(m: Message, lang, lid, proof, mid, before=None, mid_before=None, proof_uid=None, before_uid=None,
-                       *, expected_link=None):
-    x = await db.fetchrow("""select id, owner, price, category, chan_id, link from listings
+class _ProofUsed(Exception):
+    pass
+
+
+async def claim_create(uid, lang, draft):
+    lid = draft["lid"]
+    x = await db.fetchrow("""select id, owner, price, category, chan_id, link, proof_mode from listings
         where id=$1 and status='active' and not owner_paused and not chan_check""", lid)
-    if not x or (expected_link is not None and x["link"] != expected_link):
-        return await m.answer(t(lang, "claim_gone"), reply_markup=home_kb())
-    reason = await claim_block_reason(m.from_user.id, x, lang)
-    if reason:
-        return await m.answer(reason, reply_markup=home_kb())
+    if (not x or x["owner"] == uid or (draft.get("claim_link") is not None and x["link"] != draft["claim_link"])
+            or (x["proof_mode"] == 2) != bool(draft.get("before"))):
+        return None, t(lang, "claim_gone")
+    if (reason := await claim_block_reason(uid, x, lang)):
+        return None, reason
+    last_uid, before_uid = draft["proof_uid"], draft.get("before_uid")
+    if last_uid == before_uid:
+        return None, t(lang, "proof_same")
     try:
         async with db.acquire() as con:
             async with con.transaction():
-                # lock the author's row: two claims at the same moment can't both take the last coin
+                # Serialize reservations and any concurrent reuse of either screenshot.
                 await con.execute("select 1 from users where id=$1 for update", x["owner"])
                 await require_claim_listing(con, x, verified=False)
                 if await free_coins(x["owner"], con) < x["price"]:
                     raise _NoCoins()
+                if await con.fetchval("""select exists(select 1 from claims
+                        where giver=$1 and listing_id=$2 and status<>'expired')""", uid, lid):
+                    return None, t(lang, "claim_repeat")
+                for file_uid in sorted({f for f in (last_uid, before_uid) if f}):
+                    await con.execute("select pg_advisory_xact_lock(hashtextextended($1, 32762))", file_uid)
+                    if await proof_used(file_uid, con):
+                        raise _ProofUsed()
                 cid = await con.fetchval(
                     """insert into claims(listing_id, giver, receiver, proof, mid, proof_before, mid_before, price,
                                           proof_uid, proof_before_uid)
                        values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) returning id""",
-                    lid, m.from_user.id, x["owner"], proof, mid, before, mid_before, x["price"], proof_uid, before_uid)
+                    lid, uid, x["owner"], draft["proof"], draft["proof_mid"], draft.get("before"), draft.get("mid_before"),
+                    x["price"], last_uid, before_uid)
     except asyncpg.UniqueViolationError:
-        return await m.answer(t(lang, "claim_pair"), reply_markup=home_kb())
+        return None, t(lang, "claim_pair")
     except _NoCoins:
-        return await m.answer(t(lang, "claim_nocoins"), reply_markup=home_kb())
+        return None, t(lang, "claim_nocoins")
     except _ListingUnavailable:
-        return await m.answer(t(lang, "claim_gone"), reply_markup=home_kb())
-    await m.answer(t(lang, "claim_sent", p=calc_reward(x["price"], await num("fee_pct")), d=await setting("claim_hours")),
-                   reply_markup=home_kb())
-    await send_claim_to_author(m.bot, cid)
-    await owner_state(x["owner"], m.bot)
+        return None, t(lang, "claim_gone")
+    except _ProofUsed:
+        return None, t(lang, "proof_dup")
+    return (cid, x), None
 
 
-@r.callback_query(F.data.startswith("cl:"))
+def proof_flow_kb(lang, origin, rows=None):
+    buttons = list(rows or [])
+    if origin:
+        buttons.append([B(text=t(lang, "cat_back"), callback_data=f"qb:{origin}")])
+    buttons += cancel_kb(lang).inline_keyboard
+    return KB(inline_keyboard=buttons)
+
+
+@r.callback_query(F.data.regexp(rf"^qb:{CAT_ORIGIN}$"), flags={"navigation_feedback": True})
+async def proof_back_to_catalog(c: CallbackQuery, lang, state: FSMContext):
+    _, cat_, p, lid = c.data.split(":")
+    if (await state.get_state() in Claim.__all_states_names__
+            and (await state.get_data()).get("claim_origin") == c.data[3:]):
+        await storage.clear(state.key)
+    await catalog_page(c, lang, cat_, int(p), int(lid))
+
+
+@r.callback_query(F.data.regexp(r"^cl:[0-9]{1,10}(?::(?:all|bot|channel|other):[0-9]{1,9})?$"))
 async def claim_start(c: CallbackQuery, lang, state: FSMContext):
-    lid = int(c.data[3:])
+    _, raw, *position = c.data.split(":")
+    lid = int(raw)
+    origin = f"{position[0]}:{position[1]}:{lid}" if position else None
     x = await db.fetchrow("""select id, owner, proof_mode, price, category, chan_id, chan_check, link from listings
         where id=$1 and status='active' and not owner_paused""", lid)
     if not x:
@@ -2533,60 +2753,135 @@ async def claim_start(c: CallbackQuery, lang, state: FSMContext):
     reason = await claim_block_reason(c.from_user.id, x, lang)
     if reason:
         return await c.answer(reason, show_alert=True)
-    if x["chan_check"]:  # the bot checks the subscription itself: no screenshots, no author confirmation
-        return await claim_by_subscription(c, lang, x)
-    if x["proof_mode"] == 2:
-        step = Claim.before
-        ask = "claim_before_ask"
-    else:
-        step = Claim.proof
-        ask = "claim_ask"
-    await storage.set_step(state.key, step, lid=lid, claim_link=x["link"])
-    await send_screen(c.bot, c.message.chat.id, "proof", t(lang, ask), cancel_kb(lang))
+    if x["chan_check"]:
+        return await claim_by_subscription(c, lang, x, origin)
+    step, ask = (Claim.before, "claim_before_ask") if x["proof_mode"] == 2 else (Claim.proof, "claim_ask")
+    await storage.set_step(state.key, step, lid=lid, claim_link=x["link"], claim_origin=origin,
+                           before=None, before_uid=None, mid_before=None, proof=None, proof_uid=None, proof_mid=None,
+                           review_token=None, proof_slot=None)
+    await send_screen(c.bot, c.message.chat.id, "proof", t(lang, ask), proof_flow_kb(lang, origin))
     await c.answer()
 
 
-@r.message(Claim.before, F.photo)
-async def claim_before(m: Message, lang, state: FSMContext):
-    puid = m.photo[-1].file_unique_id
-    if await proof_used(puid):
-        return await m.answer(t(lang, "proof_dup"), reply_markup=cancel_kb(lang))
-    await storage.set_step(state.key, Claim.after, before=m.photo[-1].file_id, before_uid=puid, mid_before=m.message_id)
-    await m.answer(t(lang, "claim_after_ask"), reply_markup=cancel_kb(lang))
+def proof_slots(draft):
+    return ("b", "a") if draft.get("before") else ("a",)
 
 
-@r.message(Claim.after, F.photo)
-async def claim_after(m: Message, lang, state: FSMContext):
-    d = await state.get_data()
-    if "lid" not in d:
+async def show_proof_preview(target, lang, draft, slot):
+    slots = proof_slots(draft)
+    if slot not in slots:
+        slot = slots[0]
+    token = draft["review_token"]
+    photo = draft["before"] if slot == "b" else draft["proof"]
+    caption = t(lang, "proof_review", n=slots.index(slot) + 1, total=len(slots))
+    rows = [[B(text="📸 " + str(i + 1), callback_data=f"qview:{token}:{s}") for i, s in enumerate(slots)]] if len(slots) > 1 else []
+    rows += [[B(text=t(lang, "proof_replace"), callback_data=f"qedit:{token}:{slot}")],
+             [B(text=t(lang, "proof_submit"), callback_data=f"qsend:{token}")]]
+    kb = proof_flow_kb(lang, draft.get("claim_origin"), rows)
+    if isinstance(target, CallbackQuery):
+        msg = target.message
+        try:
+            return await msg.edit_media(InputMediaPhoto(media=photo, caption=caption), reply_markup=kb)
+        except TelegramBadRequest as e:
+            if "message is not modified" in str(e):
+                return msg
+    else:
+        msg = target
+    return await target.bot.send_photo(msg.chat.id, photo, caption=caption, reply_markup=kb)
+
+
+@r.message(StateFilter(Claim.before, Claim.after, Claim.proof, Claim.replace), F.photo)
+async def claim_collect_proof(m: Message, lang, state: FSMContext):
+    draft = await state.get_data()
+    if "lid" not in draft:
         await storage.clear(state.key)
         return await send_menu(m, lang)
-    puid = m.photo[-1].file_unique_id
-    if puid == d.get("before_uid"):
-        return await m.answer(t(lang, "proof_same"), reply_markup=cancel_kb(lang))
-    if await proof_used(puid):
-        return await m.answer(t(lang, "proof_dup"), reply_markup=cancel_kb(lang))
-    await storage.clear(state.key)
-    await claim_create(m, lang, d["lid"], m.photo[-1].file_id, m.message_id, d.get("before"), d.get("mid_before"),
-                       puid, d.get("before_uid"), expected_link=d.get("claim_link"))
+    current = await state.get_state()
+    slot = "b" if current == Claim.before.state else (draft.get("proof_slot") if current == Claim.replace.state else "a")
+    kb = proof_flow_kb(lang, draft.get("claim_origin"))
+    if slot not in ("b", "a") or (current == Claim.replace.state and slot not in proof_slots(draft)):
+        return await m.answer(t(lang, "proof_stale"), reply_markup=kb)
+    photo = m.photo[-1]
+    other = draft.get("before_uid" if slot == "a" else "proof_uid")
+    if other and photo.file_unique_id == other:
+        return await m.answer(t(lang, "proof_same"), reply_markup=kb)
+    if await proof_used(photo.file_unique_id):
+        return await m.answer(t(lang, "proof_dup"), reply_markup=kb)
+    fields = ({"before": photo.file_id, "before_uid": photo.file_unique_id, "mid_before": m.message_id} if slot == "b"
+              else {"proof": photo.file_id, "proof_uid": photo.file_unique_id, "proof_mid": m.message_id})
+    if current == Claim.before.state:
+        await storage.set_step(state.key, Claim.after, **fields)
+        return await m.answer(t(lang, "claim_after_ask"), reply_markup=kb)
+    if current == Claim.after.state and not draft.get("before"):
+        return await m.answer(t(lang, "claim_before_ask"), reply_markup=kb)
+    await storage.set_step(state.key, Claim.review, review_token=os.urandom(6).hex(), **fields)
+    await show_proof_preview(m, lang, await state.get_data(), slot)
 
 
-@r.message(Claim.proof, F.photo)
-async def claim_proof(m: Message, lang, state: FSMContext):
-    d = await state.get_data()
-    if "lid" not in d:
-        await storage.clear(state.key)
-        return await send_menu(m, lang)
-    puid = m.photo[-1].file_unique_id
-    if await proof_used(puid):
-        return await m.answer(t(lang, "proof_dup"), reply_markup=cancel_kb(lang))
-    await storage.clear(state.key)
-    await claim_create(m, lang, d["lid"], m.photo[-1].file_id, m.message_id, proof_uid=puid, expected_link=d.get("claim_link"))
+@r.callback_query(Claim.review, F.data.regexp(r"^qview:[a-f0-9]{12}:[ab]$"))
+async def claim_preview_view(c: CallbackQuery, lang, state: FSMContext):
+    _, token, slot = c.data.split(":")
+    draft = await state.get_data()
+    if draft.get("review_token") != token or slot not in proof_slots(draft):
+        return await c.answer(t(lang, "proof_stale"), show_alert=True)
+    await show_proof_preview(c, lang, draft, slot)
+    await c.answer()
 
 
-@r.message(StateFilter(Claim.before, Claim.after, Claim.proof))
-async def claim_need_photo_msg(m: Message, lang):
-    await m.answer(t(lang, "claim_need_photo"), reply_markup=cancel_kb(lang))
+@r.callback_query(Claim.review, F.data.regexp(r"^qedit:[a-f0-9]{12}:[ab]$"))
+async def claim_preview_edit(c: CallbackQuery, lang, state: FSMContext):
+    _, token, slot = c.data.split(":")
+    draft = await state.get_data()
+    slots = proof_slots(draft)
+    if draft.get("review_token") != token or slot not in slots:
+        return await c.answer(t(lang, "proof_stale"), show_alert=True)
+    await storage.set_step(state.key, Claim.replace, proof_slot=slot)
+    rows = [[B(text=t(lang, "proof_prev"), callback_data=f"qprev:{token}")]]
+    await c.message.answer(t(lang, "proof_replace_ask", n=slots.index(slot) + 1, total=len(slots)),
+                           reply_markup=proof_flow_kb(lang, draft.get("claim_origin"), rows))
+    await c.answer()
+
+
+@r.callback_query(Claim.replace, F.data.regexp(r"^qprev:[a-f0-9]{12}$"))
+async def claim_preview_back(c: CallbackQuery, lang, state: FSMContext):
+    draft = await state.get_data()
+    if draft.get("review_token") != c.data.split(":")[1]:
+        return await c.answer(t(lang, "proof_stale"), show_alert=True)
+    await storage.set_step(state.key, Claim.review, review_token=os.urandom(6).hex())
+    await show_proof_preview(c, lang, await state.get_data(), draft["proof_slot"])
+    await c.answer()
+
+
+@r.callback_query(Claim.review, F.data.regexp(r"^qsend:[a-f0-9]{12}$"))
+async def claim_preview_submit(c: CallbackQuery, lang, state: FSMContext):
+    draft = await state.get_data()
+    token = c.data.split(":")[1]
+    if draft.get("review_token") != token:
+        return await c.answer(t(lang, "proof_stale"), show_alert=True)
+    result, error = await claim_create(c.from_user.id, lang, draft)
+    if not result:
+        return await c.answer(error, show_alert=True)
+    cid, listing = result
+    try:
+        if (await state.get_data()).get("review_token") == token:
+            await storage.clear(state.key)
+        text = t(lang, "claim_sent", p=calc_reward(listing["price"], await num("fee_pct")), d=await setting("claim_hours"))
+        rows = claim_open_kb(lang, cid, draft.get("claim_origin")).inline_keyboard + home_kb().inline_keyboard
+        await screen(c, "saved", text, KB(inline_keyboard=rows))
+        await c.answer()
+    finally:
+        await send_claim_to_author(c.bot, cid)
+        await owner_state(listing["owner"], c.bot)
+
+
+@r.callback_query(F.data.regexp(r"^q(?:view|edit|prev|send):"))
+async def old_proof_preview(c: CallbackQuery, lang):
+    await c.answer(t(lang, "proof_stale"), show_alert=True)
+
+
+@r.message(StateFilter(Claim.before, Claim.after, Claim.proof, Claim.replace))
+async def claim_need_photo_msg(m: Message, lang, state: FSMContext):
+    await m.answer(t(lang, "claim_need_photo"), reply_markup=proof_flow_kb(lang, (await state.get_data()).get("claim_origin")))
 
 
 @r.callback_query(F.data.regexp(r"^c[fd]:\d+$"))
@@ -2599,7 +2894,7 @@ async def claim_answer(c: CallbackQuery, lang, state: FSMContext):
         await apply_confirmed(c.bot, cid)
         await c.answer(t(lang, "done"))
         try:
-            await c.message.edit_reply_markup(reply_markup=None)
+            await c.message.edit_reply_markup(reply_markup=claim_open_kb(lang, cid))
         except Exception:
             pass
         return
@@ -2628,13 +2923,15 @@ async def reason_text(m: Message, lang, state: FSMContext):
         where id=$1 and status='pending' and receiver=$3 returning giver""", cid, reason, m.from_user.id)
     if amid:  # the claim is decided either way now: remove its buttons
         try:
-            await m.bot.edit_message_reply_markup(chat_id=m.chat.id, message_id=amid, reply_markup=None)
+            await m.bot.edit_message_reply_markup(chat_id=m.chat.id, message_id=amid, reply_markup=claim_open_kb(lang, cid))
         except Exception:
             pass
     if not row:
         return await m.answer(t(lang, "claim_done"), reply_markup=home_kb())
     try:
-        await send_screen(m.bot, row["giver"], "dispute", t(await user_lang(row["giver"]), "claim_disputed", r=esc(reason)))
+        giver_lang = await user_lang(row["giver"])
+        await send_screen(m.bot, row["giver"], "dispute", t(giver_lang, "claim_disputed", r=esc(reason)),
+                          claim_open_kb(giver_lang, cid))
     except Exception as e:
         log.warning("dispute notice to %s failed: %s", row["giver"], e)
     await notify_admins_dispute(m.bot, cid)
