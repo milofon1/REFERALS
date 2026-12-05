@@ -249,9 +249,9 @@ T = {
                    "По цьому автору заявка вже відкрита. Дочекайтесь відповіді.",
                    "A claim for this author is already open. Wait for the answer."),
     "claim_repeat": ("Вы уже выполняли это задание.", "Ви вже виконували це завдання.", "You have already done this task."),
-    "claim_cool": ("Вы недавно выполняли задание этого автора. Следующее можно через {d} дн.",
-                   "Ви нещодавно виконували завдання цього автора. Наступне можна через {d} дн.",
-                   "You recently did a task for this author. The next one opens in {d} days."),
+    "claim_cool": ("Лимит для этого автора: {n} за {d} дн. Следующее задание можно выполнить с {until}.",
+                   "Ліміт для цього автора: {n} за {d} дн. Наступне завдання можна виконати з {until}.",
+                   "Limit for this author: {n} in {d} days. You can do another task from {until}."),
     "claim_newbie": ("Новые аккаунты могут подать не больше {n} заявок в сутки. Попробуйте завтра.",
                      "Нові акаунти можуть подати не більше {n} заявок на добу. Спробуйте завтра.",
                      "New accounts can send up to {n} claims a day. Try again tomorrow."),
@@ -477,12 +477,12 @@ def tx_label(lang, kind):
 # ---------- SETTINGS (cached for 60 s) ----------
 DEFAULTS = {"ttl_days": "30", "report_threshold": "3", "sub_required": "0", "sub_channel": "",
             "welcome_ru": "", "welcome_uk": "", "welcome_en": "",
-            "claim_hours": "12", "open_claims_max": "3", "pair_cooldown_days": "7",
+            "claim_hours": "12", "open_claims_max": "3", "pair_cooldown_days": "7", "pair_claims_max": "3",
             "penalty_per_strike": "3", "disputes_per_10": "5",
             "price_max": "3", "start_coins": "0", "fee_pct": "0", "boost_price": "3", "boost_hours": "24",
             "invite_bonus": "1", "invite_tasks": "3", "new_days": "3", "new_daily_claims": "5",
             "watch_days": "3", "unsub_penalty": "2", "unsub_limit": "3", "listings_max": "5"}
-NUM_KEYS = ("ttl_days", "report_threshold", "claim_hours", "open_claims_max", "pair_cooldown_days",
+NUM_KEYS = ("ttl_days", "report_threshold", "claim_hours", "open_claims_max", "pair_cooldown_days", "pair_claims_max",
             "penalty_per_strike", "disputes_per_10", "price_max", "start_coins", "fee_pct", "boost_price",
             "boost_hours", "invite_bonus", "invite_tasks", "new_days", "new_daily_claims",
             "watch_days", "unsub_penalty", "unsub_limit", "listings_max")
@@ -892,17 +892,45 @@ async def who_label(uid):
     return f"@{esc(name)}" if name else f"<code>{uid}</code>"
 
 
-async def claim_block_reason(uid, x, lang):
+# The Nth newest confirmation sets the next available slot, even if an admin just lowered the limit.
+PAIR_RETRY_SQL = """select decided + make_interval(days => $3::int)
+    from claims where giver=$1 and receiver=$2 and status='confirmed'
+      and $3 > 0 and $4::bigint > 0 and decided > now() - make_interval(days => $3)
+    order by decided desc limit 1 offset greatest($4 - 1, 0)"""
+
+
+async def pair_task_limits():
+    return await num("pair_cooldown_days"), await num("pair_claims_max")
+
+
+def pair_limit_text(lang, retry_at, days, limit):
+    return t(lang, "claim_cool", n=limit, d=days, until=task_date(retry_at))
+
+
+class _PairTaskLimit(Exception):
+    pass
+
+
+async def ensure_pair_task_slot(con, uid, owner, days, limit):
+    """Recheck under the same owner lock used to create the claim."""
+    if days > 0 and limit > 0:
+        retry_at = await con.fetchval(PAIR_RETRY_SQL, uid, owner, days, limit)
+        if retry_at:
+            raise _PairTaskLimit(retry_at, days, limit)
+
+
+async def claim_block_reason(uid, x, lang, *, pair_limits=None):
     """Why this user can't claim listing x right now (None = allowed). Also the anti-farm checks."""
-    r = await db.fetchrow("""select
+    days, limit = pair_limits if pair_limits is not None else await pair_task_limits()
+    r = await db.fetchrow(f"""select
         exists(select 1 from claims where giver=$1 and receiver=$2 and status in ('pending','disputed')) pair,
-        exists(select 1 from claims where giver=$1 and listing_id=$3 and status <> 'expired') rep,
+        exists(select 1 from claims where giver=$1 and listing_id=$5 and status <> 'expired') rep,
         (select count(*) from claims where giver=$1 and status in ('pending','disputed')) open_n,
-        (select max(decided) from claims where giver=$1 and receiver=$2 and status='confirmed') last_ok,
+        ({PAIR_RETRY_SQL}) retry_at,
         (select created from users where id=$1) ucreated,
         (select count(*) from claims where giver=$1 and created > now() - interval '1 day') day_n,
         (select unsubs from users where id=$1) unsubs""",
-                          uid, x["owner"], x["id"])
+                          uid, x["owner"], days, limit, x["id"])
     ulim = await num("unsub_limit")
     if ulim and (x["category"] == "channel" or x["chan_id"] is not None) and (r["unsubs"] or 0) >= ulim:
         return t(lang, "claim_unsub_block", n=ulim)
@@ -913,11 +941,9 @@ async def claim_block_reason(uid, x, lang):
     mx = await num("open_claims_max")
     if mx and r["open_n"] >= mx:
         return t(lang, "claim_limit", n=mx)
-    cd = await num("pair_cooldown_days")
+    if r["retry_at"]:
+        return pair_limit_text(lang, r["retry_at"], days, limit)
     now = datetime.now(timezone.utc)
-    if cd and r["last_ok"] and r["last_ok"] > now - timedelta(days=cd):
-        left = (r["last_ok"] + timedelta(days=cd) - now).total_seconds() / 86400
-        return t(lang, "claim_cool", d=max(1, int(left + 0.999)))
     nd, nl = await num("new_days"), await num("new_daily_claims")
     if nl and r["ucreated"] and r["ucreated"] > now - timedelta(days=nd) and r["day_n"] >= nl:
         return t(lang, "claim_newbie", n=nl)
@@ -1317,6 +1343,7 @@ async def require_claim_listing(con, listing, *, verified):
 async def pay_verified_subscription(uid, listing, fee, bonus, need, watch_days):
     """Create a verified claim, pay it and start the watch, or roll back all three."""
     owner, lid, price = listing["owner"], listing["id"], listing["price"]
+    limits = await pair_task_limits()
     async with db.acquire() as con:
         async with con.transaction():
             # Serialize checks and charges for the same author, even when clicks arrive together.
@@ -1327,6 +1354,7 @@ async def pay_verified_subscription(uid, listing, fee, bonus, need, watch_days):
             if await con.fetchval("select exists(select 1 from claims where giver=$1 and listing_id=$2 and status <> 'expired')",
                                   uid, lid):
                 raise _Repeat()
+            await ensure_pair_task_slot(con, uid, owner, *limits)
             cid = await con.fetchval(
                 """insert into claims(listing_id, giver, receiver, proof, price, verified, chan_id)
                    values($1,$2,$3,'subscription',$4,true,$5) returning id""", lid, uid, owner, price, listing["chan_id"])
@@ -1364,6 +1392,8 @@ async def claim_by_subscription(c: CallbackQuery, lang, x, origin=None):
         return await c.answer(t(lang, "claim_nocoins"), show_alert=True)
     except _Repeat:
         return await c.answer(t(lang, "claim_repeat"), show_alert=True)
+    except _PairTaskLimit as e:
+        return await c.answer(pair_limit_text(lang, *e.args), show_alert=True)
     except _ListingUnavailable:
         return await c.answer(t(lang, "claim_gone"), show_alert=True)
     except Exception:
@@ -2685,7 +2715,8 @@ async def claim_create(uid, lang, draft):
     if (not x or x["owner"] == uid or (draft.get("claim_link") is not None and x["link"] != draft["claim_link"])
             or (x["proof_mode"] == 2) != bool(draft.get("before"))):
         return None, t(lang, "claim_gone")
-    if (reason := await claim_block_reason(uid, x, lang)):
+    limits = await pair_task_limits()
+    if (reason := await claim_block_reason(uid, x, lang, pair_limits=limits)):
         return None, reason
     last_uid, before_uid = draft["proof_uid"], draft.get("before_uid")
     if last_uid == before_uid:
@@ -2701,6 +2732,7 @@ async def claim_create(uid, lang, draft):
                 if await con.fetchval("""select exists(select 1 from claims
                         where giver=$1 and listing_id=$2 and status<>'expired')""", uid, lid):
                     return None, t(lang, "claim_repeat")
+                await ensure_pair_task_slot(con, uid, x["owner"], *limits)
                 for file_uid in sorted({f for f in (last_uid, before_uid) if f}):
                     await con.execute("select pg_advisory_xact_lock(hashtextextended($1, 32762))", file_uid)
                     if await proof_used(file_uid, con):
@@ -2715,6 +2747,8 @@ async def claim_create(uid, lang, draft):
         return None, t(lang, "claim_pair")
     except _NoCoins:
         return None, t(lang, "claim_nocoins")
+    except _PairTaskLimit as e:
+        return None, pair_limit_text(lang, *e.args)
     except _ListingUnavailable:
         return None, t(lang, "claim_gone")
     except _ProofUsed:
@@ -3005,7 +3039,8 @@ SET_NAMES = {"ttl_days": "Термін життя анкети (дні)", "repor
              "boost_price": "Ціна підняття анкети в топ (0 = вимкнено)",
              "boost_hours": "Скільки годин анкета в топі",
              "open_claims_max": "Макс. відкритих заявок у виконавця (0 = без ліміту)",
-             "pair_cooldown_days": "Пауза між завданнями тому самому автору, днів (0 = вимк.)",
+             "pair_cooldown_days": "Період ліміту для одного автора, днів (0 = вимк.)",
+             "pair_claims_max": "Завдань від одного автора за період (0 = без ліміту)",
              "new_days": "Скільки днів акаунт вважається новим",
              "new_daily_claims": "Ліміт заявок на добу для нових акаунтів (0 = вимк.)",
              "disputes_per_10": "Макс. спорів автора на 10 останніх заявок (0 = вимк.)",
@@ -3604,6 +3639,11 @@ async def setting_save(m, state: FSMContext):
     v = "" if m.text.strip() == "-" else m.text.strip()
     if k in NUM_KEYS and not v.isdigit():
         return await m.answer("Потрібне ціле число (0 або більше).")
+    if k == "pair_claims_max":
+        if not v.isdecimal():
+            return await m.answer("Потрібне ціле число (0 або більше).")
+        if len(v) > 19 or int(v) > 2**63 - 1:
+            return await m.answer("Число завелике. Введіть менше значення або 0, щоб вимкнути ліміт.")
     if k == "sub_required" and v not in ("0", "1"):
         return await m.answer("Надішліть 0 або 1.")
     if k == "fee_pct" and int(v) > 90:
